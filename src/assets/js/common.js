@@ -75,14 +75,20 @@
 
   /* Menu mobile */
   var mb = document.querySelector('.menu-btn');
-  var nav = document.getElementById('nav');
-  if (mb && nav) {
-    mb.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+  var mn = document.getElementById('mnav');
+  if (mb && mn) {
+    var setMenu = function (open) {
+      if (open) { mn.hidden = false; requestAnimationFrame(function () { mn.classList.add('open'); }); }
+      else { mn.classList.remove('open'); setTimeout(function () { if (!mn.classList.contains('open')) mn.hidden = true; }, 260); }
+      mb.classList.toggle('x', open);
       mb.setAttribute('aria-expanded', String(open));
-      mb.textContent = open ? 'Chiudi' : 'Menu';
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
+      mb.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+    mb.addEventListener('click', function () { setMenu(!mn.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mn.classList.contains('open')) { setMenu(false); mb.focus(); } });
+    mn.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900 && mn.classList.contains('open')) setMenu(false); });
   }
 
   /* Ricerca dei calcolatori */
@@ -193,6 +199,7 @@
     if (a.closest('.side')) return track('correlato', { verso: dest, da: location.pathname });
     if (a.closest('.src')) return track('fonte-ufficiale', { verso: href, calcolatore: calcName });
     if (a.closest('.cat-cols')) return track('argomenti', { verso: dest });
+    if (a.closest('#mnav')) return track('menu-mobile', { verso: dest });
     if (/^mailto:/.test(href)) return track('email', { da: location.pathname });
   }, true);
   window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll };

@@ -40,8 +40,26 @@ function header(p) {
 <a class="logo" href="/" aria-label="creditrix.it, home">${LOGO}creditrix</a>
 <nav class="nav" id="nav" aria-label="Principale">${FIND('find', 'Cerca un calcolatore')}${nav}<a href="/calcolatori/">Tutti</a></nav>
 ${p.url === '/' ? '' : FIND('find', 'Cerca un calcolatore')}
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-</div></header>`;
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Apri il menu"><span></span><span></span><span></span></button>
+</div></header>
+${mobileNav(p)}`;
+}
+/* Menu mobile: pannello a tutto schermo fuori dall'header (il backdrop-filter dell'header blocca i position:fixed interni) */
+function mobileNav(p) {
+  const hot = site.calculators.find(c => c.key === 'forfettario');
+  const row = c => `<a class="mrow" href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}><span class="mic">${IC[c.key] || ''}</span><span class="mtx"><b>${c.short}</b><small>${c.desc}</small></span><i aria-hidden="true">→</i></a>`;
+  const groups = site.categories.map(cat => {
+    const items = site.calculators.filter(c => c.live && c.cat === cat.key && c.key !== 'forfettario');
+    if (!items.length) return '';
+    return `<section class="mgrp"><a class="mcat" href="${cat.url}">${cat.name}<span>Vedi tutti</span></a>${items.map(row).join('')}</section>`;
+  }).join('');
+  return `<div class="mnav" id="mnav" hidden><div class="mnav-in">
+${FIND('find mfind', 'Cosa vuoi calcolare?')}
+<a class="mhot" href="${hot.url}"><span class="badge">Il più usato</span><b>${hot.name}</b><small>${hot.desc}</small><span class="go">${hot.cta}<i aria-hidden="true">→</i></span></a>
+${groups}
+<a class="mall" href="/calcolatori/">Tutti i calcolatori<i aria-hidden="true">→</i></a>
+<p class="mfoot"><a href="/metodologia/">Metodologia e fonti</a><a href="/contatti/">Contatti</a></p>
+</div></div>`;
 }
 
 function footer() {
