@@ -15,10 +15,11 @@
 <meta property="og:url" content="https://creditrix.it/lavoro/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<link rel="stylesheet" href="/assets/css/style.css?v=12">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://creditrix.it/"},{"@type":"ListItem","position":2,"name":"Lavoro","item":"https://creditrix.it/lavoro/"}]}]}</script>
 </head>
-<body>
+<body class="is-hub">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="icg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#2438ff"/><stop offset="1" stop-color="#6b86ff"/></linearGradient></defs></svg>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="creditrix.it, home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>creditrix</a>
@@ -31,7 +32,7 @@
 <h1>Calcolatori per il lavoro</h1>
 <p class="lead">Liquidazione e busta paga, con coefficienti ISTAT e scaglioni IRPEF aggiornati.</p>
 </div>
-<div class="grid"><a class="tile" href="/calcolo-tfr/"><span class="cat">Lavoro</span><b>Calcolo TFR</b><span>Liquidazione lorda e netta con rivalutazione ISTAT</span><div class="ex">30.000 € lordi per 10 anni → circa <em>18.800 € netti</em></div></a><a class="tile" href="/calcolo-stipendio-netto/"><span class="cat">Lavoro</span><b>Calcolo stipendio netto 2026</b><span>Dalla RAL al netto in busta paga, con addizionali e cuneo fiscale</span><div class="ex">RAL 30.000 € in Lombardia → circa <em>1.670 € al mese</em></div></a></div>
+<div class="feat"><a class="fcard" href="/calcolo-tfr/"><span class="fic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32"/><path class="a-grow" d="M14 34V24"/><path class="a-grow a-d2" d="M24 34V16"/><path class="a-grow" style="animation-delay:.6s" d="M34 34V10"/></svg></span><span class="cat">Lavoro</span><b>Calcolo TFR</b><span class="d">Liquidazione lorda e netta con rivalutazione ISTAT</span><span class="ex">30.000 € lordi per 10 anni → circa <em>18.800 € netti</em></span><span class="go">Calcola il tuo TFR<i aria-hidden="true">→</i></span></a><a class="fcard" href="/calcolo-stipendio-netto/"><span class="fic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="14" width="36" height="24" rx="5"/><path d="M6 21h36"/><g class="a-rise"><circle cx="34" cy="30" r="3" fill="currentColor" stroke="none"/></g><path class="a-slide" d="M12 8h22" stroke-linecap="round"/></svg></span><span class="cat">Lavoro</span><b>Calcolo stipendio netto 2026</b><span class="d">Dalla RAL al netto in busta paga, con addizionali e cuneo fiscale</span><span class="ex">RAL 30.000 € in Lombardia → circa <em>1.670 € al mese</em></span><span class="go">Scopri il tuo netto<i aria-hidden="true">→</i></span></a></div>
 </div></main>
 <footer class="ftr"><div class="wrap">
 <div class="top">
@@ -43,6 +44,6 @@
 <div class="id"><p>© 2026 Fabio Fregoni · P.IVA 04573400985 · <a href="mailto:info@creditrix.it">info@creditrix.it</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
 </div></footer>
 <script type="application/json" id="calcs">[{"n":"Calcolo IVA","d":"Aggiungi l'IVA a un importo, con tutte le aliquote","u":"/calcolo-iva/","k":"iva aggiungere aliquota 22 prezzo fattura"},{"n":"Scorporo IVA","d":"Togli l'IVA da un prezzo e trova l'imponibile","u":"/scorporo-iva/","k":"iva togliere scorporare imponibile netto"},{"n":"Calcolo fattura professionista","d":"Ritenuta d’acconto, cassa previdenziale, rivalsa INPS e IVA","u":"/calcolo-fattura/","k":"ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"},{"n":"Calcolo tasse regime forfettario 2026","d":"Imposta sostitutiva 15% o 5%, contributi INPS e netto in tasca","u":"/calcolo-forfettario/","k":"partita iva forfettario tasse imposta sostitutiva inps gestione separata artigiani commercianti coefficiente redditività netto"},{"n":"Calcolo TFR","d":"Liquidazione lorda e netta con rivalutazione ISTAT","u":"/calcolo-tfr/","k":"liquidazione trattamento fine rapporto dimissioni"},{"n":"Calcolo stipendio netto 2026","d":"Dalla RAL al netto in busta paga, con addizionali e cuneo fiscale","u":"/calcolo-stipendio-netto/","k":"stipendio netto busta paga lordo netto ral mensile cuneo fiscale addizionale regionale comunale irpef dipendente calcolo lordo da netto"},{"n":"Calcolo interessi","d":"Interesse semplice, composto e tasso legale","u":"/calcolo-interessi/","k":"interesse composto semplice tasso legale rendimento"},{"n":"Calcolo percentuale","d":"Percentuali, sconti, aumenti, variazioni, ricarico e margine","u":"/calcolo-percentuale/","k":"percentuale per cento sconto aumento variazione ricarico margine calcolatrice percentuali"},{"n":"Calcolo giorni tra due date","d":"Giorni di calendario e lavorativi, con le festività italiane","u":"/calcolo-giorni-tra-date/","k":"giorni tra due date differenza date giorni lavorativi festivi calendario aggiungere giorni scadenza"}]</script>
-<script src="/assets/js/common.js?v=4" defer></script>
+<script src="/assets/js/common.js?v=12" defer></script>
 </body>
 </html>

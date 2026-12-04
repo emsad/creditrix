@@ -123,5 +123,47 @@
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) ul.hidden = true; });
   });
 
-  window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn };
+
+  /* Slider sotto i campi con data-range="min|max|passo". Il campo di testo resta la fonte del valore. */
+  var ranges = [];
+  function decs(step) { var s = String(step); return s.indexOf('.') > -1 ? s.split('.')[1].length : 0; }
+  function fmtR(v, d, plain) { return plain ? String(v) : num(v, d); }
+  function setupRange(inp) {
+    var a = inp.dataset.range.split('|').map(Number);
+    var fld = inp.closest('.fld') || inp;
+    var w = document.createElement('div'); w.className = 'rng-w';
+    var r = document.createElement('input'); r.type = 'range'; r.className = 'rng'; r.tabIndex = -1;
+    r.setAttribute('aria-hidden', 'true');
+    var l = document.createElement('div'); l.className = 'rng-l';
+    w.appendChild(r); w.appendChild(l);
+    fld.parentNode.insertBefore(w, fld.nextSibling);
+    var o = { inp: inp, r: r, l: l, plain: inp.inputMode === 'numeric' };
+    o.conf = function (min, max, step) {
+      o.min = min; o.max = max; o.step = step; o.d = decs(step);
+      r.min = min; r.max = max; r.step = step;
+      var u = fld.querySelector('span'); u = u ? ' ' + u.textContent.trim() : '';
+      l.innerHTML = '<span>' + fmtR(min, 0, o.plain) + u + '</span><span>' + fmtR(max, 0, o.plain) + u + '</span>';
+      sync(o);
+    };
+    r.addEventListener('input', function () {
+      inp.value = fmtR(+r.value, o.d, o.plain);
+      paint(o);
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    o.conf(a[0], a[1], a[2] || 1);
+    ranges.push(o); inp._rng = o;
+  }
+  function paint(o) { o.r.style.setProperty('--p', ((o.r.value - o.min) / (o.max - o.min) * 100) + '%'); }
+  function sync(o) {
+    var v = parse(o.inp.value);
+    if (isFinite(v)) o.r.value = Math.min(o.max, Math.max(o.min, v));
+    paint(o);
+  }
+  function syncAll() { ranges.forEach(sync); }
+  function range(inp, min, max, step) { if (inp && inp._rng) inp._rng.conf(min, max, step); }
+  document.querySelectorAll('input[data-range]').forEach(setupRange);
+  ['input', 'change'].forEach(function (t) { document.addEventListener(t, function (e) { if (!e.target.classList || !e.target.classList.contains('rng')) syncAll(); }); });
+  document.addEventListener('click', function () { setTimeout(syncAll, 0); });
+  window.addEventListener('load', syncAll);
+  window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll };
 })();

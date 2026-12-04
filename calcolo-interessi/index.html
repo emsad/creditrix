@@ -15,10 +15,11 @@
 <meta property="og:url" content="https://creditrix.it/calcolo-interessi/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<link rel="stylesheet" href="/assets/css/style.css?v=12">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://creditrix.it/"},{"@type":"ListItem","position":2,"name":"Risparmio","item":"https://creditrix.it/risparmio/"},{"@type":"ListItem","position":3,"name":"Calcolo interessi","item":"https://creditrix.it/calcolo-interessi/"}]},{"@type":"WebApplication","name":"Calcolo interessi","url":"https://creditrix.it/calcolo-interessi/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"it-IT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-04","author":{"@type":"Person","name":"Fabio Fregoni","url":"https://creditrix.it/metodologia/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Come si calcolano gli interessi su una somma?","acceptedAnswer":{"@type":"Answer","text":"Con l’interesse semplice moltiplico capitale, tasso e durata in anni. Su 10.000 € al 3% per 2 anni gli interessi sono 600 €."}},{"@type":"Question","name":"Qual è la differenza tra interesse semplice e composto?","acceptedAnswer":{"@type":"Answer","text":"Nel semplice gli interessi si calcolano solo sul capitale iniziale. Nel composto si calcolano anche sugli interessi già maturati, quindi su periodi lunghi il risultato è più alto."}},{"@type":"Question","name":"Qual è il tasso di interesse legale 2026?","acceptedAnswer":{"@type":"Answer","text":"L’1,6% annuo, in vigore dal 1° gennaio 2026."}},{"@type":"Question","name":"Come si calcolano gli interessi giornalieri?","acceptedAnswer":{"@type":"Answer","text":"Divido l’interesse annuo per 365 e lo moltiplico per i giorni. Su 5.000 € all’1,6% per 90 giorni ottengo 19,73 €."}},{"@type":"Question","name":"Come si calcolano gli interessi legali tra due date?","acceptedAnswer":{"@type":"Answer","text":"Divido il periodo nei tratti in cui è rimasto in vigore lo stesso tasso legale. Per ogni tratto moltiplico capitale, tasso e giorni e divido per 365, poi sommo. Il calcolatore lo fa da solo e mostra il dettaglio di ogni tratto."}},{"@type":"Question","name":"Quanto diventano 200 € al mese per 20 anni?","acceptedAnswer":{"@type":"Answer","text":"Versando 200 € al mese per 20 anni metti da parte 48.000 €. Con un rendimento costante del 4% annuo, al lordo delle tasse, il capitale arriva a circa 73.000 €. Prova i tuoi numeri nella modalità Risparmio."}},{"@type":"Question","name":"Quanto si paga di tasse sugli interessi?","acceptedAnswer":{"@type":"Answer","text":"Il 26% sugli interessi di conti correnti, conti deposito e obbligazioni. Il 12,5% sugli interessi dei titoli di Stato italiani e di alcuni emittenti assimilati."}}]}]}</script>
 </head>
-<body>
+<body class="is-calc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="icg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#2438ff"/><stop offset="1" stop-color="#6b86ff"/></linearGradient></defs></svg>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="creditrix.it, home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>creditrix</a>
@@ -41,7 +42,7 @@
     </div>
     <div>
       <label class="lbl" for="cap" id="cap-l">Capitale</label>
-      <div class="fld" id="cap-f"><input id="cap" inputmode="decimal" autocomplete="off" value="10.000"><span>€</span></div>
+      <div class="fld" id="cap-f"><input id="cap" data-range="1000|200000|500" inputmode="decimal" autocomplete="off" value="10.000"><span>€</span></div>
     </div>
     <div class="grp" data-k="base">
       <div class="seg sm" id="mode" role="group" aria-label="Tipo di interesse">
@@ -50,7 +51,7 @@
       </div>
       <div>
         <label class="lbl" for="rate">Tasso annuo</label>
-        <div class="fld"><input id="rate" inputmode="decimal" autocomplete="off" value="3"><span>%</span></div>
+        <div class="fld"><input id="rate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="3"><span>%</span></div>
         <p class="hint"><button type="button" class="linkbtn" id="legal">Usa il tasso legale 2026, 1,6%</button></p>
       </div>
       <div>
@@ -77,11 +78,11 @@
     <div class="grp" data-k="pac" hidden>
       <div>
         <label class="lbl" for="dep">Versamento ogni mese</label>
-        <div class="fld sm"><input id="dep" inputmode="decimal" autocomplete="off" value="200"><span>€ al mese</span></div>
+        <div class="fld sm"><input id="dep" data-range="0|2000|10" inputmode="decimal" autocomplete="off" value="200"><span>€ al mese</span></div>
       </div>
       <div class="mini">
-        <div><label class="lbl" for="prate">Rendimento annuo</label><div class="fld sm"><input id="prate" inputmode="decimal" autocomplete="off" value="4"><span>%</span></div></div>
-        <div><label class="lbl" for="pyy">Durata</label><div class="fld sm"><input id="pyy" inputmode="numeric" autocomplete="off" value="20"><span>anni</span></div></div>
+        <div><label class="lbl" for="prate">Rendimento annuo</label><div class="fld sm"><input id="prate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="4"><span>%</span></div></div>
+        <div><label class="lbl" for="pyy">Durata</label><div class="fld sm"><input id="pyy" data-range="1|50|1" inputmode="numeric" autocomplete="off" value="20"><span>anni</span></div></div>
       </div>
       <div>
         <label class="lbl" for="infl">Inflazione media prevista</label>
@@ -208,7 +209,7 @@
 <div class="id"><p>© 2026 Fabio Fregoni · P.IVA 04573400985 · <a href="mailto:info@creditrix.it">info@creditrix.it</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
 </div></footer>
 <script type="application/json" id="calcs">[{"n":"Calcolo IVA","d":"Aggiungi l'IVA a un importo, con tutte le aliquote","u":"/calcolo-iva/","k":"iva aggiungere aliquota 22 prezzo fattura"},{"n":"Scorporo IVA","d":"Togli l'IVA da un prezzo e trova l'imponibile","u":"/scorporo-iva/","k":"iva togliere scorporare imponibile netto"},{"n":"Calcolo fattura professionista","d":"Ritenuta d’acconto, cassa previdenziale, rivalsa INPS e IVA","u":"/calcolo-fattura/","k":"ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"},{"n":"Calcolo tasse regime forfettario 2026","d":"Imposta sostitutiva 15% o 5%, contributi INPS e netto in tasca","u":"/calcolo-forfettario/","k":"partita iva forfettario tasse imposta sostitutiva inps gestione separata artigiani commercianti coefficiente redditività netto"},{"n":"Calcolo TFR","d":"Liquidazione lorda e netta con rivalutazione ISTAT","u":"/calcolo-tfr/","k":"liquidazione trattamento fine rapporto dimissioni"},{"n":"Calcolo stipendio netto 2026","d":"Dalla RAL al netto in busta paga, con addizionali e cuneo fiscale","u":"/calcolo-stipendio-netto/","k":"stipendio netto busta paga lordo netto ral mensile cuneo fiscale addizionale regionale comunale irpef dipendente calcolo lordo da netto"},{"n":"Calcolo interessi","d":"Interesse semplice, composto e tasso legale","u":"/calcolo-interessi/","k":"interesse composto semplice tasso legale rendimento"},{"n":"Calcolo percentuale","d":"Percentuali, sconti, aumenti, variazioni, ricarico e margine","u":"/calcolo-percentuale/","k":"percentuale per cento sconto aumento variazione ricarico margine calcolatrice percentuali"},{"n":"Calcolo giorni tra due date","d":"Giorni di calendario e lavorativi, con le festività italiane","u":"/calcolo-giorni-tra-date/","k":"giorni tra due date differenza date giorni lavorativi festivi calendario aggiungere giorni scadenza"}]</script>
-<script src="/assets/js/common.js?v=4" defer></script>
-<script src="/assets/js/interessi.js?v=4" defer></script>
+<script src="/assets/js/common.js?v=12" defer></script>
+<script src="/assets/js/interessi.js?v=12" defer></script>
 </body>
 </html>
