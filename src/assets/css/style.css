@@ -562,3 +562,23 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
 .is-hub .fcard .ex{margin-top:12px}
 .is-hub .fcard .go{margin-top:6px}
 @media (max-width:700px){.is-hub .feat{grid-template-columns:minmax(0,1fr)}.is-hub .fcard{grid-template-columns:minmax(0,1fr)}.is-hub .fcard .fic{grid-row:auto;margin-bottom:14px}.is-hub .fcard>:not(.fic){grid-column:1}}
+
+/* ---------- v3.4 colore accent giallo caldo ---------- */
+:root{--acc1:#f2a900;--acc2:#ffd84d;--acc:linear-gradient(135deg,var(--acc1) 0%,var(--acc2) 100%);--acc-ink:#2a1f00}
+.fcard .go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:12px 20px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:15px;box-shadow:0 12px 24px -14px rgba(242,169,0,.9);transition:box-shadow .2s,transform .2s}
+.fcard .go i{font-style:normal;transition:transform .2s}
+.fcard:hover .go{box-shadow:0 16px 28px -12px rgba(242,169,0,.95)}
+.fcard:hover .go i{transform:translateX(4px)}
+.fcard .ex{margin-top:auto}
+.is-hub .fcard .go{margin-top:14px}
+/* il più usato */
+.fcard{position:relative}
+.fcard.hot{background:var(--grad);box-shadow:var(--glow);color:#fff}
+.fcard.hot:hover{color:#fff;box-shadow:0 40px 80px -24px rgba(36,56,255,.6)}
+.fcard.hot .fic{background:var(--acc);color:var(--acc-ink);box-shadow:0 16px 30px -14px rgba(242,169,0,.9)}
+.fcard.hot .cat{color:var(--acc2)}
+.fcard.hot .d{color:rgba(255,255,255,.82)}
+.fcard.hot .ex{color:rgba(255,255,255,.85);border-top-color:rgba(255,255,255,.25)}
+.fcard.hot .ex em{color:#fff}
+.badge{position:absolute;top:24px;right:24px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--acc-ink);background:var(--acc);border-radius:999px;padding:6px 12px}
+.demo .bar .c2,.calc-out .bar .c2{background:var(--acc)}

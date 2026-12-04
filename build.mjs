@@ -122,11 +122,11 @@ const IC = {
   interessi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38c10 0 14-4 20-12s10-14 16-16"/><path class="a-draw" d="M34 10h8v8"/></svg>`,
   scorporo: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 24h28"/><circle class="a-pop" cx="24" cy="14" r="3" fill="currentColor"/><circle class="a-pop a-d2" cx="24" cy="34" r="3" fill="currentColor"/></svg>`
 };
-function feat(keys) {
+function feat(keys, hot) {
   return `<div class="feat">${keys.map(k => {
     const c = site.calculators.find(x => x.key === k);
     if (!c) throw new Error('Calcolatore sconosciuto ' + k);
-    return `<a class="fcard" href="${c.url}"><span class="fic">${IC[k] || ''}</span><span class="cat">${catName(c.cat)}</span><b>${c.name}</b><span class="d">${c.desc}</span>${c.ex ? `<span class="ex">${c.ex}</span>` : ''}<span class="go">Calcola ora →</span></a>`;
+    return `<a class="fcard${hot && c.key === hot ? ' hot' : ''}" href="${c.url}">${hot && c.key === hot ? '<span class="badge">Il più usato</span>' : ''}<span class="fic">${IC[k] || ''}</span><span class="cat">${catName(c.cat)}</span><b>${c.name}</b><span class="d">${c.desc}</span>${c.ex ? `<span class="ex">${c.ex}</span>` : ''}<span class="go">${c.cta || 'Calcola ora'}<i aria-hidden="true">→</i></span></a>`;
   }).join('')}</div>`;
 }
 function catList(key) { return feat(site.calculators.filter(c => c.cat === key).map(c => c.key)); }
@@ -156,7 +156,7 @@ function render(body, p) {
     .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
     .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
     .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
-    .replace(/\{\{feat:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
+    .replace(/\{\{feat:([\w,-]+)\}\}/g, (_, k) => { const a = k.split(','); return feat(a, a[0]); })
     .replace(/\{\{category:([\w-]+)\}\}/g, (_, k) => catList(k))
     .replace(/\{\{trust\}\}/g, TRUST)
     .replace(/\{\{copy\}\}/g, COPY)

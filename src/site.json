@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "8",
+  "version": "9",
   "categories": [
     {
       "key": "fisco",
@@ -30,6 +30,7 @@
   "calculators": [
     {
       "key": "iva",
+      "cta": "Calcola l’IVA",
       "cat": "fisco",
       "live": true,
       "url": "/calcolo-iva/",
@@ -41,6 +42,7 @@
     },
     {
       "key": "scorporo",
+      "cta": "Scorpora l’IVA",
       "cat": "fisco",
       "live": true,
       "url": "/scorporo-iva/",
@@ -52,6 +54,7 @@
     },
     {
       "key": "fattura",
+      "cta": "Calcola la fattura",
       "cat": "fisco",
       "live": true,
       "url": "/calcolo-fattura/",
@@ -63,6 +66,7 @@
     },
     {
       "key": "forfettario",
+      "cta": "Calcola le tue tasse",
       "cat": "fisco",
       "live": true,
       "url": "/calcolo-forfettario/",
@@ -74,6 +78,7 @@
     },
     {
       "key": "tfr",
+      "cta": "Calcola il tuo TFR",
       "cat": "lavoro",
       "live": true,
       "url": "/calcolo-tfr/",
@@ -85,6 +90,7 @@
     },
     {
       "key": "stipendio",
+      "cta": "Scopri il tuo netto",
       "cat": "lavoro",
       "live": true,
       "url": "/calcolo-stipendio-netto/",
@@ -96,6 +102,7 @@
     },
     {
       "key": "interessi",
+      "cta": "Calcola gli interessi",
       "cat": "risparmio",
       "live": true,
       "url": "/calcolo-interessi/",
@@ -107,6 +114,7 @@
     },
     {
       "key": "percentuale",
+      "cta": "Calcola la percentuale",
       "cat": "utility",
       "live": true,
       "url": "/calcolo-percentuale/",
@@ -118,6 +126,7 @@
     },
     {
       "key": "giorni",
+      "cta": "Conta i giorni",
       "cat": "utility",
       "live": true,
       "url": "/calcolo-giorni-tra-date/",
