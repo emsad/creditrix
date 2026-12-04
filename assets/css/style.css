@@ -592,3 +592,8 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
   transition:background-size .2s ease,color .2s}
 :where(.article p,.article ul:not(.src) li,.article ol li,.prose p,.prose li,.faq p,.phead p,.sec>p,p.hint,p.note,p.disc)>a:not([class]):hover{background-size:100% 100%;color:var(--blue-d)}
 .calc-out .note a,.calc-out .say a{color:#fff;background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3))}
+
+/* v3.7 risposta in breve (AEO) */
+.tldr{background:#f4f6fd;border-radius:20px;padding:18px 22px;margin:0 0 28px}
+.tldr b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#2438ff;margin-bottom:6px}
+.tldr p{margin:0;font-size:17px;line-height:1.55}

@@ -1,0 +1,20 @@
+# creditrix.it
+
+> Calcolatori fiscali e finanziari gratuiti per l'Italia, aggiornati al 2026: IVA, scorporo IVA, fattura di avvocati e professionisti, regime forfettario, stipendio netto, TFR, interessi legali e composti, percentuali e giorni tra date. Formule e aliquote controllate su fonti ufficiali (Agenzia delle Entrate, INPS, Normattiva, Banca d'Italia). I calcoli avvengono nel browser. A cura di Fabio Fregoni.
+
+## Calcolatori
+
+- [Calcolo IVA](https://creditrix.it/calcolo-iva/): Aggiungi l'IVA a un importo, con tutte le aliquote. Per aggiungere l’IVA al 22% moltiplico l’imponibile per 1,22. Su 1.000 € l’IVA è 220 € e il totale 1.220 €. Al 10% moltiplico per 1,10, al 4% per 1,04.
+- [Scorporo IVA](https://creditrix.it/scorporo-iva/): Togli l'IVA da un prezzo e trova l'imponibile. Per scorporare l’IVA al 22% divido il prezzo con IVA per 1,22. Da 1.220 € ottengo 1.000 € di imponibile e 220 € di IVA. Al 10% divido per 1,10, al 4% per 1,04.
+- [Calcolo fattura avvocato e professionista](https://creditrix.it/calcolo-fattura/): Spese generali 15%, CPA, rivalsa INPS, IVA e ritenuta d’acconto. Per un avvocato con 1.000 € di compenso la fattura è di 1.459,12 €: 150 € di spese generali, 46 € di CPA e 263,12 € di IVA. Se il cliente è un’azienda trattiene 230 € di ritenuta e incassi 1.229,12 €.
+- [Calcolo tasse regime forfettario 2026](https://creditrix.it/calcolo-forfettario/): Imposta sostitutiva 15% o 5%, contributi INPS e netto in tasca. Con 40.000 € di compensi da professionista senza cassa paghi 8.133,84 € di contributi INPS e 3.459,92 € di imposta al 15%. Ti restano 28.406,24 € l’anno, circa 2.367 € al mese.
+- [Calcolo TFR](https://creditrix.it/calcolo-tfr/): Liquidazione lorda e netta con rivalutazione ISTAT. Ogni anno il TFR matura circa il 6,91% della retribuzione lorda: la retribuzione divisa per 13,5, meno lo 0,50% di contributo. Con 30.000 € lordi sono circa 2.072 € l’anno, più la rivalutazione.
+- [Calcolo stipendio netto 2026](https://creditrix.it/calcolo-stipendio-netto/): Dalla RAL al netto in busta paga, con addizionali e cuneo fiscale. Con 30.000 € di RAL nel 2026 il netto è circa 23.400 € l’anno, cioè circa 1.800 € al mese su 13 mensilità o 1.670 € su 14. Il valore esatto dipende da regione, comune e famiglia.
+- [Calcolo interessi](https://creditrix.it/calcolo-interessi/): Interesse semplice, composto e tasso legale. Il tasso di interesse legale nel 2026 è l’1,6%. Su 10.000 € per un anno gli interessi legali sono 160 €. Per periodi diversi moltiplico capitale, tasso e giorni e divido per 365.
+- [Calcolo percentuale](https://creditrix.it/calcolo-percentuale/): Percentuali, sconti, aumenti, variazioni, ricarico e margine. Per calcolare il 20% di 150 moltiplico 150 per 20 e divido per 100: fa 30. Per sapere che percentuale è 30 su 150 divido 30 per 150 e moltiplico per 100: fa 20%.
+- [Calcolo giorni tra due date](https://creditrix.it/calcolo-giorni-tra-date/): Giorni di calendario e lavorativi, con le festività italiane. Per contare i giorni tra due date sottraggo la data iniziale da quella finale, senza contare il primo giorno. Nel 2026 i giorni lavorativi dal lunedì al venerdì sono 254, tolte le festività nazionali.
+
+## Informazioni
+
+- [Metodologia e fonti](https://creditrix.it/metodologia/): come verifico formule e aliquote
+- [Tutti i calcolatori](https://creditrix.it/calcolatori/)
