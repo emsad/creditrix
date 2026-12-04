@@ -1,0 +1,138 @@
+<!--meta {
+  "title": "Calcolo interessi di mora 2026 su fatture: tasso 10,40%",
+  "description": "Calcola gli interessi moratori su una fattura pagata in ritardo: tasso BCE + 8 punti semestre per semestre, 40 € di risarcimento e dettaglio da allegare al sollecito.",
+  "section": "fisco",
+  "crumbs": [
+    [
+      "Fisco",
+      "/fisco/"
+    ],
+    [
+      "Calcolo interessi di mora",
+      "/calcolo-interessi-moratori/"
+    ]
+  ],
+  "app": "Calcolo interessi di mora",
+  "updated": "2026-12-04",
+  "scripts": [
+    "/assets/js/mora.js"
+  ],
+  "related": [
+    "interessi",
+    "fattura",
+    "giorni"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo interessi di mora 2026</h1>
+<p class="lead">Un cliente o la pubblica amministrazione ti paga una fattura in ritardo? Inserisci importo, scadenza e data del pagamento. Ti mostro gli interessi moratori che puoi chiedere, semestre per semestre, con il tasso ufficiale in vigore in quei giorni.</p>
+<p class="upd">Aggiornato il {{updated}} con il tasso del 2° semestre 2026</p>
+</div>
+
+<section class="calc" id="calc-mora" aria-label="Calcolatore interessi di mora">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="amt">Importo della fattura</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="100|100000|100" inputmode="decimal" autocomplete="off" value="10.000"><span>€</span></div>
+      <p class="hint">Il totale da pagare, IVA compresa.</p>
+    </div>
+    <div id="d-f">
+      <div class="mini">
+        <div><label class="lbl" for="scad">Scadenza della fattura</label><div class="fld sm"><input id="scad" type="date" value="2026-06-30" min="2002-08-08" max="2099-12-31"></div></div>
+        <div><label class="lbl" for="pag">Data del pagamento</label><div class="fld sm"><input id="pag" type="date" value="2026-12-04" min="2002-08-08" max="2099-12-31"></div></div>
+      </div>
+      <p class="hint"><button type="button" class="linkbtn" id="today">Non ha ancora pagato, calcola fino a oggi</button></p>
+    </div>
+    <div>
+      <span class="lbl" id="t-l">Cosa hai venduto</span>
+      <div class="seg sm" id="tipo" role="group" aria-labelledby="t-l">
+        <button type="button" data-v="std" aria-pressed="true">Beni o servizi</button>
+        <button type="button" data-v="agri" aria-pressed="false">Prodotti agricoli e alimentari</button>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="forf" checked> Aggiungo i 40 € di risarcimento forfettario per le spese di recupero</label>
+    <label class="chk"><input type="checkbox" id="old"> Il contratto è stato firmato prima del 1° gennaio 2013</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Interessi di mora e risarcimento</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<details class="yr" id="yr" hidden><summary>Vedi il calcolo semestre per semestre</summary>
+<div class="tw"><table><thead><tr><th>Dal</th><th>Al</th><th class="r">Giorni</th><th class="r">Tasso BCE</th><th class="r">Tasso di mora</th><th class="r">Interessi</th></tr></thead><tbody id="tbl"></tbody></table></div>
+</details>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Dal 1° luglio al 31 dicembre 2026 il tasso degli interessi di mora tra imprese e verso la pubblica amministrazione è il 10,40% annuo: il 2,40% della BCE più 8 punti. Su una fattura da 10.000 € pagata con 100 giorni di ritardo sono 284,93 €, più 40 € di risarcimento forfettario.</p></div>
+
+<h2 id="quando">Quando spettano gli interessi di mora</h2>
+<p>Gli interessi di mora del D.Lgs. 231/2002 valgono per i pagamenti tra imprese, tra professionisti e imprese e verso la pubblica amministrazione. Non valgono quando il debitore è un consumatore privato: in quel caso spettano gli interessi legali, che puoi calcolare con il <a href="/calcolo-interessi/?calcolo=legal">calcolatore degli interessi legali</a>.</p>
+<p>Gli interessi decorrono in automatico dal giorno dopo la scadenza, senza bisogno di una diffida o di una messa in mora formale. Se la fattura non indica una scadenza, il termine è di 30 giorni dal ricevimento della fattura o della merce. Tra imprese si può concordare un termine fino a 60 giorni, e anche più lungo solo se pattuito in modo espresso e non gravemente iniquo per il creditore. Con la pubblica amministrazione il termine resta di 30 giorni, 60 per gli enti del servizio sanitario.</p>
+
+<h2 id="come">Come si calcolano</h2>
+<p>Il tasso cambia ogni sei mesi. È il tasso di riferimento della BCE in vigore il primo giorno del semestre, più 8 punti percentuali. Per i contratti firmati fino al 31 dicembre 2012 la maggiorazione è di 7 punti. Il calcolatore divide il ritardo nei semestri che attraversa e applica a ognuno il suo tasso.</p>
+<p class="formula">Interessi del tratto = importo × tasso di mora ÷ 100 × giorni ÷ 365<br>Tasso di mora = tasso BCE del semestre + 8 punti</p>
+<p>A questi si aggiungono 40 € di risarcimento forfettario per i costi di recupero, dovuti senza bisogno di dimostrarli. Se le spese reali sono più alte, per esempio un avvocato, puoi chiederle a parte.</p>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Caso</th><th class="r">Interessi di mora</th></tr></thead>
+<tbody>
+<tr><td>1.000 € pagati con 30 giorni di ritardo, 2° semestre 2026</td><td class="r">8,55 €</td></tr>
+<tr><td>10.000 € pagati con 100 giorni di ritardo, 2° semestre 2026</td><td class="r">284,93 €</td></tr>
+<tr><td>5.000 € scaduti il 31/12/2025 e pagati il 30/09/2026</td><td class="r">382,73 €</td></tr>
+<tr><td>Prodotti alimentari, 10.000 € con 100 giorni di ritardo, 2° semestre 2026</td><td class="r">394,52 €</td></tr>
+</tbody></table></div>
+
+<h2 id="tassi">Tassi di mora 2026 e degli anni passati</h2>
+<p>Il Ministero dell’Economia pubblica il tasso di riferimento in Gazzetta Ufficiale entro pochi giorni dall’inizio di ogni semestre. Per il 2° semestre 2026 il comunicato è uscito nella Gazzetta Ufficiale n. 163 del 16 luglio 2026.</p>
+<div class="tw"><table><thead><tr><th>Semestre</th><th class="r">Tasso BCE</th><th class="r">Mora</th><th class="r">Agroalimentare</th></tr></thead><tbody>
+<tr><td>2° semestre 2026</td><td class="r">2,40%</td><td class="r">10,40%</td><td class="r">14,40%</td></tr>
+<tr><td>1° semestre 2026</td><td class="r">2,15%</td><td class="r">10,15%</td><td class="r">14,15%</td></tr>
+<tr><td>2° semestre 2025</td><td class="r">2,15%</td><td class="r">10,15%</td><td class="r">14,15%</td></tr>
+<tr><td>1° semestre 2025</td><td class="r">3,15%</td><td class="r">11,15%</td><td class="r">15,15%</td></tr>
+<tr><td>2° semestre 2024</td><td class="r">4,25%</td><td class="r">12,25%</td><td class="r">16,25%</td></tr>
+<tr><td>1° semestre 2024</td><td class="r">4,50%</td><td class="r">12,50%</td><td class="r">16,50%</td></tr>
+<tr><td>2° semestre 2023</td><td class="r">4,00%</td><td class="r">12,00%</td><td class="r">16,00%</td></tr>
+<tr><td>1° semestre 2023</td><td class="r">2,50%</td><td class="r">10,50%</td><td class="r">14,50%</td></tr>
+<tr><td>dal 2° semestre 2016 al 2022</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">12,00%</td></tr>
+</tbody></table></div>
+<details class="yr"><summary>Tutti i tassi dal 2002 a oggi</summary>
+<div class="tw"><table><thead><tr><th>Dal</th><th class="r">Tasso BCE</th><th class="r">Mora +8</th><th class="r">Mora +7</th></tr></thead><tbody><tr><td>01/07/2026</td><td class="r">2,40%</td><td class="r">10,40%</td><td class="r">9,40%</td></tr><tr><td>01/01/2026</td><td class="r">2,15%</td><td class="r">10,15%</td><td class="r">9,15%</td></tr><tr><td>01/07/2025</td><td class="r">2,15%</td><td class="r">10,15%</td><td class="r">9,15%</td></tr><tr><td>01/01/2025</td><td class="r">3,15%</td><td class="r">11,15%</td><td class="r">10,15%</td></tr><tr><td>01/07/2024</td><td class="r">4,25%</td><td class="r">12,25%</td><td class="r">11,25%</td></tr><tr><td>01/01/2024</td><td class="r">4,50%</td><td class="r">12,50%</td><td class="r">11,50%</td></tr><tr><td>01/07/2023</td><td class="r">4,00%</td><td class="r">12,00%</td><td class="r">11,00%</td></tr><tr><td>01/01/2023</td><td class="r">2,50%</td><td class="r">10,50%</td><td class="r">9,50%</td></tr><tr><td>01/07/2022</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/01/2022</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/07/2021</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/01/2021</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/07/2020</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/01/2020</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/07/2019</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/01/2019</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/07/2018</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/01/2018</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/07/2017</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/01/2017</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/07/2016</td><td class="r">0,00%</td><td class="r">8,00%</td><td class="r">7,00%</td></tr><tr><td>01/01/2016</td><td class="r">0,05%</td><td class="r">8,05%</td><td class="r">7,05%</td></tr><tr><td>01/07/2015</td><td class="r">0,05%</td><td class="r">8,05%</td><td class="r">7,05%</td></tr><tr><td>01/01/2015</td><td class="r">0,05%</td><td class="r">8,05%</td><td class="r">7,05%</td></tr><tr><td>01/07/2014</td><td class="r">0,15%</td><td class="r">8,15%</td><td class="r">7,15%</td></tr><tr><td>01/01/2014</td><td class="r">0,25%</td><td class="r">8,25%</td><td class="r">7,25%</td></tr><tr><td>01/07/2013</td><td class="r">0,50%</td><td class="r">8,50%</td><td class="r">7,50%</td></tr><tr><td>01/01/2013</td><td class="r">0,75%</td><td class="r">8,75%</td><td class="r">7,75%</td></tr><tr><td>01/07/2012</td><td class="r">1,00%</td><td class="r">–</td><td class="r">8,00%</td></tr><tr><td>01/01/2012</td><td class="r">1,00%</td><td class="r">–</td><td class="r">8,00%</td></tr><tr><td>01/07/2011</td><td class="r">1,25%</td><td class="r">–</td><td class="r">8,25%</td></tr><tr><td>01/01/2011</td><td class="r">1,00%</td><td class="r">–</td><td class="r">8,00%</td></tr><tr><td>01/07/2010</td><td class="r">1,00%</td><td class="r">–</td><td class="r">8,00%</td></tr><tr><td>01/01/2010</td><td class="r">1,00%</td><td class="r">–</td><td class="r">8,00%</td></tr><tr><td>01/07/2009</td><td class="r">1,00%</td><td class="r">–</td><td class="r">8,00%</td></tr><tr><td>01/01/2009</td><td class="r">2,50%</td><td class="r">–</td><td class="r">9,50%</td></tr><tr><td>01/07/2008</td><td class="r">4,10%</td><td class="r">–</td><td class="r">11,10%</td></tr><tr><td>01/01/2008</td><td class="r">4,20%</td><td class="r">–</td><td class="r">11,20%</td></tr><tr><td>01/07/2007</td><td class="r">4,07%</td><td class="r">–</td><td class="r">11,07%</td></tr><tr><td>01/01/2007</td><td class="r">3,58%</td><td class="r">–</td><td class="r">10,58%</td></tr><tr><td>01/07/2006</td><td class="r">2,83%</td><td class="r">–</td><td class="r">9,83%</td></tr><tr><td>01/01/2006</td><td class="r">2,25%</td><td class="r">–</td><td class="r">9,25%</td></tr><tr><td>01/07/2005</td><td class="r">2,05%</td><td class="r">–</td><td class="r">9,05%</td></tr><tr><td>01/01/2005</td><td class="r">2,09%</td><td class="r">–</td><td class="r">9,09%</td></tr><tr><td>01/07/2004</td><td class="r">2,01%</td><td class="r">–</td><td class="r">9,01%</td></tr><tr><td>01/01/2004</td><td class="r">2,02%</td><td class="r">–</td><td class="r">9,02%</td></tr><tr><td>01/07/2003</td><td class="r">2,10%</td><td class="r">–</td><td class="r">9,10%</td></tr><tr><td>01/01/2003</td><td class="r">2,85%</td><td class="r">–</td><td class="r">9,85%</td></tr><tr><td>08/08/2002</td><td class="r">3,35%</td><td class="r">–</td><td class="r">10,35%</td></tr></tbody></table></div>
+<p>Mora +7 vale per i contratti firmati fino al 31 dicembre 2012. Fonte: comunicati del Ministero dell’Economia e delle Finanze in Gazzetta Ufficiale.</p>
+</details>
+
+<h2 id="sollecito">Come chiederli al cliente</h2>
+<p>Manda un sollecito scritto, meglio via PEC, con il conteggio degli interessi. Puoi copiare il riepilogo con il pulsante sotto il risultato e allegare il dettaglio semestre per semestre. Gli interessi di mora non sono soggetti a IVA, quindi se li fatturi o li indichi nella nota di debito li esponi fuori campo IVA ai sensi dell’art. 15 del DPR 633/1972.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Qual è il tasso degli interessi di mora nel 2026?</summary><div><p>Il 10,15% dal 1° gennaio al 30 giugno 2026 e il 10,40% dal 1° luglio al 31 dicembre 2026. Per i prodotti agricoli e alimentari si aggiungono altri 4 punti, quindi 14,15% e 14,40%.</p></div></details>
+<details><summary>Da quando decorrono gli interessi di mora?</summary><div><p>Dal giorno dopo la scadenza della fattura, in automatico, senza bisogno di una diffida.</p></div></details>
+<details><summary>Gli interessi di mora valgono anche verso i privati?</summary><div><p>No. Verso un consumatore spettano gli interessi legali, l’1,6% nel 2026, salvo un tasso diverso scritto nel contratto.</p></div></details>
+<details><summary>Cos’è il risarcimento forfettario di 40 €?</summary><div><p>È un importo fisso che puoi chiedere per ogni fattura pagata in ritardo, a copertura dei costi di recupero, senza dimostrare di averli sostenuti.</p></div></details>
+<details><summary>Che differenza c’è tra interessi moratori e interessi legali?</summary><div><p>Gli interessi legali sono il tasso base fissato ogni anno dal Ministero. Quelli moratori puniscono il ritardo nei pagamenti commerciali e sono molto più alti, perché partono dal tasso BCE e aggiungono 8 punti.</p></div></details>
+<details><summary>Si può rinunciare agli interessi di mora nel contratto?</summary><div><p>No. La legge considera gravemente iniqua, e quindi nulla, la clausola che esclude gli interessi di mora, senza possibilità di prova contraria.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2002-10-09;231" rel="noopener"><span><b>D.Lgs. 9 ottobre 2002, n. 231</b><span>ritardi di pagamento nelle transazioni commerciali, artt. 4, 5 e 6, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2012-11-09;192" rel="noopener"><span><b>D.Lgs. 9 novembre 2012, n. 192</b><span>maggiorazione di 8 punti per i contratti dal 1° gennaio 2013</span></span></a></li>
+<li><a href="https://www.gazzettaufficiale.it/eli/gu/2026/07/16/163/sg/html" rel="noopener"><span><b>Comunicato MEF, 2° semestre 2026</b><span>tasso di riferimento 2,40%, Gazzetta Ufficiale n. 163 del 16 luglio 2026</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2021-11-08;198" rel="noopener"><span><b>D.Lgs. 8 novembre 2021, n. 198</b><span>pratiche commerciali nella filiera agricola e alimentare</span></span></a></li>
+</ul>
+<p class="small muted">Tassi controllati il {{updated}}. Li aggiorno a gennaio e a luglio.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

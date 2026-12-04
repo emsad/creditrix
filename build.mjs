@@ -38,7 +38,7 @@ function header(p) {
   return `<a class="skip" href="#main">Vai al contenuto</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="creditrix.it, home">${LOGO}creditrix</a>
-<nav class="nav" id="nav" aria-label="Principale">${FIND('find', 'Cerca un calcolatore')}${nav}<a href="/calcolatori/">Tutti</a></nav>
+<nav class="nav" id="nav" aria-label="Principale">${nav}<a href="/calcolatori/">Tutti</a></nav>
 ${p.url === '/' ? '' : FIND('find', 'Cerca un calcolatore')}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 </div></header>
@@ -130,6 +130,7 @@ function grid(keys) {
 
 // ---------- icone animate per la home ----------
 const IC = {
+  mora: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 4v2"/><path class="a-spin" d="M24 24v-10"/><path d="M24 24h6"/></svg>`,
   iva: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="a-slash" d="M34 12 14 36"/><circle class="a-pop" cx="15" cy="15" r="5"/><circle class="a-pop a-d2" cx="33" cy="33" r="5"/></svg>`,
   stipendio: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="14" width="36" height="24" rx="5"/><path d="M6 21h36"/><g class="a-rise"><circle cx="34" cy="30" r="3" fill="currentColor" stroke="none"/></g><path class="a-slide" d="M12 8h22" stroke-linecap="round"/></svg>`,
   forfettario: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path class="a-write" d="M18 24h14M18 31h10"/></svg>`,
