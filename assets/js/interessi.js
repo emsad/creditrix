@@ -181,7 +181,7 @@
     var st = kind === 'base' ? calcBase(cap) : kind === 'legal' ? calcLegal(cap) : calcPac(cap);
     if (!st) return;
     C.next(kind === 'legal' ? 'Per un credito tra imprese o con la pubblica amministrazione possono spettare interessi di mora più alti di quelli legali.' : 'Ecco altri modi di guardare questi numeri.', [
-      kind !== 'legal' ? { t: 'Interessi legali tra due date', d: 'Per crediti, depositi cauzionali e risarcimenti', u: '/calcolo-interessi/?calcolo=legal' } : { t: 'Quanto crescono i risparmi?', d: 'Versamenti mensili, tasse e inflazione', u: '/calcolo-interessi/?calcolo=pac' },
+      kind !== 'legal' ? { t: 'Interessi legali tra due date', d: 'Per crediti, depositi cauzionali e risarcimenti', u: '/calcolo-interessi/?calcolo=legal' } : { t: 'Il debitore è un’impresa o la PA?', d: 'Calcola gli interessi di mora, molto più alti', u: '/calcolo-interessi-moratori/' + C.q({ imp: $('#cap').value.trim(), scad: $('#d1').value, pag: $('#d2').value }) },
       { t: 'Conta i giorni esatti', d: 'Giorni di calendario e lavorativi tra due date', u: '/calcolo-giorni-tra-date/' },
       { t: 'Che rendimento è in percentuale?', d: 'Variazione percentuale tra due valori', u: '/calcolo-percentuale/#calc-pc' }]);
     st.calcolo = kind === 'base' ? '' : kind; st.capitale = $('#cap').value.trim(); st.tasse = tax || '';
