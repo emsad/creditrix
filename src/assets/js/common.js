@@ -100,6 +100,8 @@
         return words.every(function (w) { return hay.indexOf(w) > -1; });
       });
       ul.innerHTML = '';
+      clearTimeout(box._t);
+      if (!hits.length && q.length > 2) box._t = setTimeout(function () { track('ricerca-senza-risultati', { q: q.slice(0, 60) }); }, 1500);
       if (!hits.length) {
         var li = document.createElement('li'); li.className = 'none'; li.textContent = 'Nessun calcolatore trovato'; ul.appendChild(li);
       }
@@ -117,7 +119,7 @@
       var links = ul.querySelectorAll('a');
       if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, links.length - 1); draw(); e.preventDefault(); }
       else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
-      else if (e.key === 'Enter') { var a = links[sel > -1 ? sel : 0]; if (a) location.href = a.href; }
+      else if (e.key === 'Enter') { var a = links[sel > -1 ? sel : 0]; if (a) { track('ricerca-clic', { verso: a.getAttribute('href'), da: location.pathname }); location.href = a.href; } }
       else if (e.key === 'Escape') { ul.hidden = true; }
     });
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) ul.hidden = true; });
@@ -165,5 +167,33 @@
   ['input', 'change'].forEach(function (t) { document.addEventListener(t, function (e) { if (!e.target.classList || !e.target.classList.contains('rng')) syncAll(); }); });
   document.addEventListener('click', function () { setTimeout(syncAll, 0); });
   window.addEventListener('load', syncAll);
+
+  /* Statistiche Umami (senza cookie). Nessun valore inserito nei calcolatori viene inviato. */
+  function track(name, data) { try { if (window.umami && umami.track) umami.track(name, data); } catch (e) {} }
+  var calcName = document.body.classList.contains('is-calc') ? location.pathname.replace(/\//g, '') : '';
+  if (calcName) {
+    var used = false;
+    var form = document.querySelector('.calc-in, .pcs, .calc');
+    var mark = function () { if (used) return; used = true; track('calcolo-usato', { calcolatore: calcName }); };
+    if (form) { form.addEventListener('input', mark, true); form.addEventListener('change', mark, true); }
+    if (location.search.length > 1) track('link-condiviso-aperto', { calcolatore: calcName });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a, button'); if (!a) return;
+    var id = a.id, href = a.getAttribute('href') || '';
+    var dest = href.replace(/^https?:\/\/creditrix\.it/, '');
+    if (id === 'cp') return track('copia-risultato', { calcolatore: calcName });
+    if (id === 'sh') return track('copia-link', { calcolatore: calcName });
+    if (id === 'pr') return track('stampa', { calcolatore: calcName });
+    if (a.closest('.fcard')) return track('card-calcolatore', { verso: dest, da: location.pathname, evidenza: a.classList.contains('hot') ? 'si' : 'no' });
+    if (a.closest('[data-find]')) return track('ricerca-clic', { verso: dest, da: location.pathname });
+    if (a.closest('.hero-q')) return track('hero-scorciatoia', { verso: dest });
+    if (a.classList.contains('demo')) return track('hero-esempio', { verso: dest });
+    if (a.closest('.side .toc')) return track('indice-pagina', { sezione: href, calcolatore: calcName });
+    if (a.closest('.side')) return track('correlato', { verso: dest, da: location.pathname });
+    if (a.closest('.src')) return track('fonte-ufficiale', { verso: href, calcolatore: calcName });
+    if (a.closest('.cat-cols')) return track('argomenti', { verso: dest });
+    if (/^mailto:/.test(href)) return track('email', { da: location.pathname });
+  }, true);
   window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll };
 })();

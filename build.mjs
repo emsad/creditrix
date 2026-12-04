@@ -83,7 +83,7 @@ function schema(p) {
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: strip(f[1]), acceptedAnswer: { '@type': 'Answer', text: strip(f[2]) } }))
     });
   }
-  if (p.url === '/') graph.push({ '@type': 'WebSite', name: 'creditrix.it', url: site.url + '/', inLanguage: 'it-IT' });
+  if (p.url === '/') graph.push({ '@type': 'WebSite', name: 'creditrix.it', url: site.url + '/', inLanguage: 'it-IT' }, { '@type': 'Organization', name: 'creditrix.it', url: site.url + '/', logo: site.url + '/favicon.svg', email: 'info@creditrix.it', founder: { '@type': 'Person', name: site.owner } });
   return graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>` : '';
 }
 
@@ -187,9 +187,14 @@ ${robots}
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${canon}">
+<meta property="og:image" content="${site.url}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=${site.version}">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-performance="true" data-errors="true"></script>
 ${schema(p)}
 </head>
 <body${p.app ? ' class="is-calc"' : /\{\{category:/.test(p.body) ? ' class="is-hub"' : ''}>
