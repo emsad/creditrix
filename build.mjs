@@ -193,6 +193,7 @@ ${robots}
 ${schema(p)}
 </head>
 <body${p.app ? ' class="is-calc"' : /\{\{category:/.test(p.body) ? ' class="is-hub"' : ''}>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="icg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#2438ff"/><stop offset="1" stop-color="#6b86ff"/></linearGradient></defs></svg>
 ${header(p)}
 <main id="main"><div class="wrap">
 ${render(p.body, p).replace('{{crumbs}}', crumbs(p))}

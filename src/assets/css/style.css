@@ -555,13 +555,6 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
 .is-hub h1{font-size:clamp(44px,7.2vw,88px);line-height:.98;letter-spacing:-.05em;margin-bottom:22px;max-width:16ch;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .is-hub main h2{font-size:clamp(28px,3.4vw,40px);margin-top:96px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:fit-content}
 .is-hub .feat{margin-top:32px}
-.is-hub .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
-.is-hub .fcard{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:24px;align-content:start}
-.is-hub .fcard .fic{grid-row:1/span 6;margin:0}
-.is-hub .fcard>:not(.fic){grid-column:2}
-.is-hub .fcard .ex{margin-top:12px}
-.is-hub .fcard .go{margin-top:6px}
-@media (max-width:700px){.is-hub .feat{grid-template-columns:minmax(0,1fr)}.is-hub .fcard{grid-template-columns:minmax(0,1fr)}.is-hub .fcard .fic{grid-row:auto;margin-bottom:14px}.is-hub .fcard>:not(.fic){grid-column:1}}
 
 /* ---------- v3.4 colore accent giallo caldo ---------- */
 :root{--acc1:#f2a900;--acc2:#ffd84d;--acc:linear-gradient(135deg,var(--acc1) 0%,var(--acc2) 100%);--acc-ink:#2a1f00}
@@ -582,3 +575,13 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
 .fcard.hot .ex em{color:#fff}
 .badge{position:absolute;top:24px;right:24px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--acc-ink);background:var(--acc);border-radius:999px;padding:6px 12px}
 .demo .bar .c2,.calc-out .bar .c2{background:var(--acc)}
+
+/* ---------- v3.5 accent più sobrio ---------- */
+.fcard .go{background:var(--grad);color:#fff;box-shadow:0 12px 24px -14px rgba(36,56,255,.8)}
+.fcard:hover .go{box-shadow:0 16px 28px -12px rgba(36,56,255,.85)}
+.fcard.hot .go{background:var(--acc);color:var(--acc-ink);box-shadow:0 12px 24px -14px rgba(242,169,0,.9)}
+.fcard.hot .fic{background:#fff;box-shadow:0 16px 30px -14px rgba(0,0,30,.35)}
+.fcard.hot .fic svg{stroke:url(#icg)}
+.fcard.hot .fic [fill="currentColor"]{fill:url(#icg)}
+.is-hub .feat{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+@media (max-width:700px){.is-hub .feat{grid-template-columns:minmax(0,1fr)}}
