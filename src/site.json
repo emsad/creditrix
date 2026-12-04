@@ -58,11 +58,11 @@
       "cat": "fisco",
       "live": true,
       "url": "/calcolo-fattura/",
-      "name": "Calcolo fattura professionista",
-      "short": "Fattura professionista",
-      "desc": "Ritenuta d’acconto, cassa previdenziale, rivalsa INPS e IVA",
+      "name": "Calcolo fattura avvocato e professionista",
+      "short": "Fattura avvocato e professionista",
+      "desc": "Spese generali 15%, CPA, rivalsa INPS, IVA e ritenuta d’acconto",
       "ex": "1.000 € di compenso → netto <em>1.060,80 €</em>",
-      "kw": "ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"
+      "kw": "avvocato avvocati spese generali 15% cpa cassa forense ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"
     },
     {
       "key": "forfettario",

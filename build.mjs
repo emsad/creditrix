@@ -232,3 +232,26 @@ ${urls.map(p => `  <url><loc>${site.url}${p.url}</loc><lastmod>${p.updated}</las
 `);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Creato dist/ con ${pages.length} pagine, ${urls.length} in sitemap.`);
+
+/* llms.txt per assistenti AI (GEO): elenco dei calcolatori con la risposta in breve di ogni pagina */
+{
+  const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const lines = site.calculators.filter(c => c.live).map(c => {
+    let tl = '';
+    try { const h = readFileSync(join(OUT, c.url, 'index.html'), 'utf8'); const m = h.match(/<div class="tldr"[^>]*><b>In breve<\/b><p>([\s\S]*?)<\/p>/); if (m) tl = ' ' + strip(m[1]); } catch (e) {}
+    return `- [${c.name}](${site.url}${c.url}): ${strip(c.desc)}.${tl}`;
+  });
+  writeFileSync(join(OUT, 'llms.txt'), `# creditrix.it
+
+> Calcolatori fiscali e finanziari gratuiti per l'Italia, aggiornati al 2026: IVA, scorporo IVA, fattura di avvocati e professionisti, regime forfettario, stipendio netto, TFR, interessi legali e composti, percentuali e giorni tra date. Formule e aliquote controllate su fonti ufficiali (Agenzia delle Entrate, INPS, Normattiva, Banca d'Italia). I calcoli avvengono nel browser. A cura di ${site.owner}.
+
+## Calcolatori
+
+${lines.join('\n')}
+
+## Informazioni
+
+- [Metodologia e fonti](${site.url}/metodologia/): come verifico formule e aliquote
+- [Tutti i calcolatori](${site.url}/calcolatori/)
+`);
+}

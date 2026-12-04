@@ -1,16 +1,16 @@
 <!--meta {
-  "title": "Calcolo fattura professionista 2026: ritenuta, cassa e IVA",
-  "description": "Calcola la fattura del professionista: rivalsa INPS 4%, cassa, IVA, ritenuta d'acconto 20% e bollo. Anche dal netto, in regime ordinario o forfettario.",
+  "title": "Calcolo fattura avvocato e professionista 2026, IVA e ritenuta",
+  "description": "Calcola la fattura di avvocati e professionisti: spese generali 15%, CPA o rivalsa INPS 4%, IVA, ritenuta 20% e bollo. Anche al contrario, dal netto.",
   "section": "fisco",
-  "crumbs": [["Fisco", "/fisco/"], ["Calcolo fattura professionista", "/calcolo-fattura/"]],
+  "crumbs": [["Fisco", "/fisco/"], ["Calcolo fattura avvocato e professionista", "/calcolo-fattura/"]],
   "app": "Calcolo fattura professionista",
   "updated": "2026-12-04",
   "scripts": ["/assets/js/fattura.js"],
   "related": ["iva", "scorporo", "forfettario"]
 } -->
 <div class="phead">{{crumbs}}
-<h1>Calcolo fattura professionista</h1>
-<p class="lead">Scrivi il compenso, il netto che vuoi incassare o il totale della fattura. Calcolo rivalsa INPS o cassa, IVA, ritenuta d’acconto e bollo, sia in regime ordinario sia forfettario.</p>
+<h1>Calcolo fattura avvocato e professionista</h1>
+<p class="lead">Scrivi il compenso, il netto che vuoi incassare o il totale della fattura. Calcolo spese generali per gli avvocati, rivalsa INPS o cassa, IVA, ritenuta d’acconto e bollo, sia in regime ordinario sia forfettario.</p>
 <p class="upd">Aggiornato il {{updated}}</p>
 </div>
 
@@ -56,6 +56,7 @@
         </optgroup>
       </select></div>
       <div class="fld sm" id="kx-f" hidden style="margin-top:10px;max-width:240px"><input id="kx" inputmode="decimal" autocomplete="off" placeholder="Per esempio 4" aria-label="Percentuale contributo integrativo"><span>%</span></div>
+      <label class="chk" id="sg-w" hidden style="margin-top:10px"><input type="checkbox" id="sg" checked> Aggiungo le spese generali del 15% (avvocati)</label>
     </div>
     <div id="cli-w">
       <span class="lbl" id="cli-l">Il cliente è</span>
@@ -95,6 +96,7 @@
 {{trust}}
 
 <div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Per un avvocato con 1.000 € di compenso la fattura è di 1.459,12 €: 150 € di spese generali, 46 € di CPA e 263,12 € di IVA. Se il cliente è un’azienda trattiene 230 € di ritenuta e incassi 1.229,12 €.</p></div>
 <h2 id="come">Come si calcola la fattura di un professionista</h2>
 <p>Parto dal compenso, cioè l’onorario per la prestazione. Sopra il compenso aggiungo la quota previdenziale, poi l’IVA. Dal totale tolgo la ritenuta d’acconto, che il cliente versa al Fisco per conto tuo. Quello che resta è il netto che ricevi sul conto.</p>
 <p class="formula">Imponibile IVA = compenso + rivalsa INPS o contributo cassa<br>Totale fattura = imponibile IVA + IVA + eventuale bollo<br>Ritenuta = 20% × (compenso + rivalsa INPS)<br>Netto a pagare = totale fattura − ritenuta</p>
@@ -129,6 +131,24 @@
 </tbody></table></div>
 <p>Alcune casse hanno deliberato aumenti dal 2027 che devono ancora essere approvati dai ministeri. Prima di emettere fattura controlla la percentuale sul sito della tua cassa e, se è cambiata, scegli “Altra cassa”.</p>
 
+<h2 id="avvocato">Calcolo fattura avvocato</h2>
+<p>Nella fattura dell’avvocato al compenso si aggiungono le spese generali del 15%, previste dall’art. 2 del DM 55/2014. Il contributo alla Cassa Forense del 4%, la CPA, si calcola su compenso più spese generali. L’IVA al 22% si applica su compenso, spese generali e CPA. La ritenuta del 20% si calcola su compenso e spese generali, senza la CPA.</p>
+<p class="formula">Spese generali = compenso × 15%<br>CPA = (compenso + spese generali) × 4%<br>IVA = (compenso + spese generali + CPA) × 22%<br>Ritenuta = (compenso + spese generali) × 20%</p>
+<h3>Esempio con 1.000 € di compenso</h3>
+<div class="tw"><table>
+<thead><tr><th>Voce</th><th class="r">Cliente azienda</th><th class="r">Cliente privato</th></tr></thead>
+<tbody>
+<tr><td>Compenso</td><td class="r">1.000,00 €</td><td class="r">1.000,00 €</td></tr>
+<tr><td>Spese generali 15%</td><td class="r">150,00 €</td><td class="r">150,00 €</td></tr>
+<tr><td>CPA 4%</td><td class="r">46,00 €</td><td class="r">46,00 €</td></tr>
+<tr><td>Imponibile IVA</td><td class="r">1.196,00 €</td><td class="r">1.196,00 €</td></tr>
+<tr><td>IVA 22%</td><td class="r">263,12 €</td><td class="r">263,12 €</td></tr>
+<tr><td><b>Totale fattura</b></td><td class="r"><b>1.459,12 €</b></td><td class="r"><b>1.459,12 €</b></td></tr>
+<tr><td>Ritenuta d’acconto 20%</td><td class="r">−230,00 €</td><td class="r">non si applica</td></tr>
+<tr><td><b>Netto incassato</b></td><td class="r"><b>1.229,12 €</b></td><td class="r"><b>1.459,12 €</b></td></tr>
+</tbody></table></div>
+<p>Per rifare il calcolo scegli “Avvocati, Cassa Forense 4%” nella previdenza: le spese generali si attivano da sole. Per lo scorporo, cioè per partire dal totale o dal netto, usa “Parto da”.</p>
+
 <h2 id="ritenuta">Quando si applica la ritenuta d’acconto</h2>
 <p>La ritenuta del 20% si applica quando il cliente è un sostituto d’imposta: aziende, enti pubblici, condomini, studi e altri professionisti. Il cliente la trattiene dal pagamento e la versa con F24 entro il 16 del mese successivo. Per te è un anticipo delle tasse, che scali nella dichiarazione dei redditi.</p>
 <p>Se il cliente è un privato la ritenuta non si applica e incassi tutto il totale della fattura.</p>
@@ -140,6 +160,8 @@
 <h2 id="faq">Domande frequenti</h2>
 <div class="faq">
 <details><summary>Come calcolo il compenso partendo dal netto che voglio incassare?</summary><div><p>Scegli “Parto da Netto” e scrivi la cifra. Con Inarcassa, IVA 22% e ritenuta, per incassare 1.000 € netti il compenso è 935,63 €. Con la Gestione separata e la rivalsa del 4% è 942,68 €.</p></div></details>
+<details><summary>Come si calcola la fattura di un avvocato?</summary><div><p>Al compenso aggiungo il 15% di spese generali, poi la CPA del 4% su compenso e spese generali, poi l’IVA al 22% su tutto. Se il cliente è un’azienda trattiene il 20% di ritenuta su compenso e spese generali. Con 1.000 € di compenso la fattura è di 1.459,12 € e il netto 1.229,12 €.</p></div></details>
+<details><summary>Come faccio lo scorporo della fattura dell’avvocato?</summary><div><p>Scegli “Parto da Totale” o “Parto da Netto” e la Cassa Forense. Trovo il compenso che porta a quel totale, con spese generali, CPA, IVA e ritenuta già calcolate.</p></div></details>
 <details><summary>La rivalsa INPS del 4% è obbligatoria?</summary><div><p>No. Chi è iscritto alla Gestione separata può addebitarla ma non è obbligato. Se non la addebiti togli la spunta in “Altre opzioni”.</p></div></details>
 <details><summary>Il contributo integrativo della cassa subisce la ritenuta?</summary><div><p>No. La ritenuta si calcola sul compenso e sull’eventuale rivalsa INPS, non sul contributo integrativo delle casse professionali.</p></div></details>
 <details><summary>Chi paga la marca da bollo da 2 €?</summary><div><p>Il bollo è dovuto su fatture senza IVA sopra 77,47 €. Lo versa chi emette la fattura, ma può addebitarlo al cliente. Se l’addebiti, il bollo non entra nel calcolo della previdenza.</p></div></details>
@@ -150,6 +172,7 @@
 <ul class="src">
 <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1973-09-29;600~art25" rel="noopener"><span><b>DPR 29 settembre 1973, n. 600, art. 25</b><span>ritenuta d’acconto del 20% sui redditi di lavoro autonomo</span></span></a></li>
 <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190" rel="noopener"><span><b>Legge 23 dicembre 2014, n. 190, art. 1, commi 54-89</b><span>regime forfettario, senza IVA e senza ritenuta</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.giustizia:decreto:2014-03-10;55" rel="noopener"><span><b>DM 10 marzo 2014, n. 55, art. 2</b><span>spese generali del 15% nei compensi degli avvocati</span></span></a></li>
 <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1996-12-23;662" rel="noopener"><span><b>Legge 23 dicembre 1996, n. 662, art. 1, comma 212</b><span>rivalsa del 4% per gli iscritti alla Gestione separata</span></span></a></li>
 <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1972-10-26;633" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 633</b><span>IVA, art. 15 per le spese anticipate</span></span></a></li>
 <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1972-10-26;642" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 642</b><span>imposta di bollo da 2 € sulle fatture senza IVA</span></span></a></li>
