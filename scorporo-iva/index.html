@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scorporo IVA 2026: calcola l'imponibile da un prezzo con IVA</title>
+<meta name="description" content="Scorpora l'IVA al 22%, 10%, 5% o 4% da un prezzo ivato e trova subito imponibile e IVA. Formula, esempi e moltiplicatori. Gratis, nel tuo browser.">
+<link rel="canonical" href="https://creditrix.it/scorporo-iva/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="creditrix.it">
+<meta property="og:title" content="Scorporo IVA 2026: calcola l'imponibile da un prezzo con IVA">
+<meta property="og:description" content="Scorpora l'IVA al 22%, 10%, 5% o 4% da un prezzo ivato e trova subito imponibile e IVA. Formula, esempi e moltiplicatori. Gratis, nel tuo browser.">
+<meta property="og:url" content="https://creditrix.it/scorporo-iva/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://creditrix.it/"},{"@type":"ListItem","position":2,"name":"Fisco","item":"https://creditrix.it/fisco/"},{"@type":"ListItem","position":3,"name":"Scorporo IVA","item":"https://creditrix.it/scorporo-iva/"}]},{"@type":"WebApplication","name":"Scorporo IVA","url":"https://creditrix.it/scorporo-iva/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"it-IT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-04","author":{"@type":"Person","name":"Fabio Fregoni"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Come si scorpora l’IVA al 22%?","acceptedAnswer":{"@type":"Answer","text":"Divido il prezzo per 1,22. Su 1.220 € l’imponibile è 1.000 € e l’IVA 220 €."}},{"@type":"Question","name":"Perché non posso semplicemente togliere il 22%?","acceptedAnswer":{"@type":"Answer","text":"Perché l’IVA si calcola sull’imponibile, non sul prezzo finale. Togliendo il 22% dal totale ottengo un imponibile più basso di quello vero."}},{"@type":"Question","name":"Quanta IVA c’è in un prezzo al 22%?","acceptedAnswer":{"@type":"Answer","text":"Circa il 18,03% del prezzo finale. In 100 € pagati, l’IVA vale 18,03 € e l’imponibile 81,97 €."}},{"@type":"Question","name":"A cosa serve lo scorporo IVA?","acceptedAnswer":{"@type":"Answer","text":"Serve quando conosci solo il prezzo finale, per esempio uno scontrino, un preventivo ivato o un compenso concordato IVA inclusa, e devi ricavare imponibile e imposta."}},{"@type":"Question","name":"Come scorporo l’IVA in Excel?","acceptedAnswer":{"@type":"Answer","text":"Se il prezzo è nella cella A1 scrivo =A1/1,22 per l’imponibile e =A1-A1/1,22 per l’IVA. Per altre aliquote cambio 1,22 con 1,10, 1,05 o 1,04."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="creditrix.it, home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>creditrix</a>
+<nav class="nav" id="nav" aria-label="Principale"><div class="find" data-find><input type="search" placeholder="Cerca un calcolatore" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div><a href="/fisco/" aria-current="page">Fisco</a><a href="/lavoro/">Lavoro</a><a href="/risparmio/">Risparmio</a><a href="/utility/">Utility</a><a href="/calcolatori/">Tutti</a></nav>
+<div class="find" data-find><input type="search" placeholder="Cerca un calcolatore" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+<main id="main"><div class="wrap">
+<div class="phead"><nav class="crumb" aria-label="Percorso"><ol><li><a href="/">Home</a></li><li><a href="/fisco/">Fisco</a></li><li aria-current="page">Scorporo IVA</li></ol></nav>
+<h1>Scorporo IVA 2026</h1>
+<p class="lead">Hai un prezzo con IVA inclusa e ti serve l’imponibile? Scrivi l’importo, scegli l’aliquota e ti mostro quanto vale il netto e quanta IVA c’è dentro.</p>
+<p class="upd">Aggiornato il 4 dicembre 2026</p>
+</div>
+<section class="calc" id="calc-iva" data-mode="sub" aria-label="Calcolatore IVA">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="Tipo di calcolo">
+      <button type="button" data-v="one" aria-pressed="true">Un importo</button>
+      <button type="button" data-v="multi" aria-pressed="false">Più righe</button>
+    </div>
+    <div>
+      <span class="lbl" id="rates-l">Aliquota IVA</span>
+      <div class="opts" id="rates" role="group" aria-labelledby="rates-l">
+        <button type="button" data-v="22" aria-pressed="true">22%</button>
+        <button type="button" data-v="10" aria-pressed="false">10%</button>
+        <button type="button" data-v="5" aria-pressed="false">5%</button>
+        <button type="button" data-v="4" aria-pressed="false">4%</button>
+        <button type="button" data-v="x" aria-pressed="false">Altra</button>
+      </div>
+      <div class="fld sm" id="rx-f" hidden><input id="rx" inputmode="decimal" autocomplete="off" value="" placeholder="Per esempio 19 o 8,5" aria-label="Altra aliquota"><span>%</span></div>
+    </div>
+    <div id="one" class="linked">
+      <div>
+        <label class="lbl" for="imp">Imponibile, senza IVA</label>
+        <div class="fld" id="imp-f"><input id="imp" inputmode="decimal" autocomplete="off" value=""><span>€</span></div>
+      </div>
+      <div>
+        <label class="lbl" for="iva" id="iva-l">IVA</label>
+        <div class="fld" id="iva-f"><input id="iva" inputmode="decimal" autocomplete="off" value=""><span>€</span></div>
+      </div>
+      <div>
+        <label class="lbl" for="tot">Totale, con IVA</label>
+        <div class="fld" id="tot-f"><input id="tot" inputmode="decimal" autocomplete="off" value="1.220"><span>€</span></div>
+      </div>
+      <p class="hint">Scrivi in una casella qualsiasi, calcolo io le altre due.</p>
+    </div>
+    <div id="multi" hidden>
+      <div class="seg sm" id="pin" role="group" aria-label="I prezzi delle righe sono">
+        <button type="button" data-v="net" aria-pressed="false">Prezzi senza IVA</button>
+        <button type="button" data-v="gross" aria-pressed="true">Prezzi con IVA</button>
+      </div>
+      <div class="lines-h" aria-hidden="true"><span>Q.tà</span><span>Prezzo unitario</span><span>IVA</span><span></span></div>
+      <div class="lines" id="lines"></div>
+      <button type="button" class="linkbtn" id="add">+ Aggiungi una riga</button>
+      <p class="hint">Come in fattura, l’IVA si calcola sul totale di ogni aliquota e non riga per riga.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Totale con IVA</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i></div>
+    <dl class="rows" id="rows">
+      <dt class="c1">Imponibile</dt><dd id="r-net">–</dd>
+      <dt class="c2" id="r-vat-l">IVA 22%</dt><dd id="r-vat">–</dd>
+      <dt class="tot">Totale</dt><dd id="r-tot">–</dd>
+    </dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Calcolo nel tuo browser, nessun dato salvato</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Formule da fonti ufficiali</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aggiornato ogni anno a gennaio</li></ul>
+<div class="page"><article class="article">
+<h2 id="come">Come si scorpora l’IVA</h2>
+<p>Per scorporare l’IVA divido il prezzo ivato per 1 più l’aliquota. Il risultato è l’imponibile. La differenza tra prezzo e imponibile è l’IVA contenuta nel prezzo.</p>
+<p class="formula">Imponibile = prezzo con IVA ÷ (1 + aliquota ÷ 100)<br>IVA = prezzo con IVA − imponibile</p>
+<p>Un errore comune è togliere il 22% dal prezzo. Non funziona, perché il 22% si calcola sull’imponibile e non sul totale. Da 122 € togliendo il 22% otterrei 95,16 €, mentre l’imponibile corretto è 100 €.</p>
+<h3>Divisori da usare</h3>
+<div class="tw"><table>
+<thead><tr><th>Aliquota</th><th class="r">Dividi per</th><th class="r">Quota IVA sul prezzo</th></tr></thead>
+<tbody>
+<tr><td>22%</td><td class="r">1,22</td><td class="r">18,03%</td></tr>
+<tr><td>10%</td><td class="r">1,10</td><td class="r">9,09%</td></tr>
+<tr><td>5%</td><td class="r">1,05</td><td class="r">4,76%</td></tr>
+<tr><td>4%</td><td class="r">1,04</td><td class="r">3,85%</td></tr>
+</tbody></table></div>
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Prezzo con IVA</th><th>Aliquota</th><th class="r">Imponibile</th><th class="r">IVA</th></tr></thead>
+<tbody>
+<tr><td>122,00 €</td><td>22%</td><td class="r">100,00 €</td><td class="r">22,00 €</td></tr>
+<tr><td>1.500,00 €</td><td>22%</td><td class="r">1.229,51 €</td><td class="r">270,49 €</td></tr>
+<tr><td>550,00 €</td><td>10%</td><td class="r">500,00 €</td><td class="r">50,00 €</td></tr>
+<tr><td>52,00 €</td><td>4%</td><td class="r">50,00 €</td><td class="r">2,00 €</td></tr>
+</tbody></table></div>
+<p>Se invece parti dall’imponibile e vuoi il prezzo finale, usa il <a href="/calcolo-iva/">calcolo IVA</a>.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si scorpora l’IVA al 22%?</summary><div><p>Divido il prezzo per 1,22. Su 1.220 € l’imponibile è 1.000 € e l’IVA 220 €.</p></div></details>
+<details><summary>Perché non posso semplicemente togliere il 22%?</summary><div><p>Perché l’IVA si calcola sull’imponibile, non sul prezzo finale. Togliendo il 22% dal totale ottengo un imponibile più basso di quello vero.</p></div></details>
+<details><summary>Quanta IVA c’è in un prezzo al 22%?</summary><div><p>Circa il 18,03% del prezzo finale. In 100 € pagati, l’IVA vale 18,03 € e l’imponibile 81,97 €.</p></div></details>
+<details><summary>A cosa serve lo scorporo IVA?</summary><div><p>Serve quando conosci solo il prezzo finale, per esempio uno scontrino, un preventivo ivato o un compenso concordato IVA inclusa, e devi ricavare imponibile e imposta.</p></div></details>
+<details><summary>Come scorporo l’IVA in Excel?</summary><div><p>Se il prezzo è nella cella A1 scrivo =A1/1,22 per l’imponibile e =A1-A1/1,22 per l’IVA. Per altre aliquote cambio 1,22 con 1,10, 1,05 o 1,04.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1972-10-26;633" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 633</b><span>art. 16 e Tabella A (aliquote IVA), su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-01-19;10" rel="noopener"><span><b>D.Lgs. 19 gennaio 2026, n. 10</b><span>Testo unico IVA in vigore dal 2027, su Normattiva</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/" rel="noopener"><span><b>Agenzia delle Entrate</b><span></span></span></a></li>
+</ul>
+<p class="small muted">Ultimo controllo delle aliquote il 4 dicembre 2026.</p>
+<p class="disc">I risultati sono indicativi e non costituiscono consulenza fiscale o legale. Per il tuo caso specifico rivolgiti a un commercialista o a un consulente del lavoro.</p>
+</article>
+<aside class="side"><h2>In questa pagina</h2><ul class="toc"><li><a href="#come">Come si scorpora l’IVA</a></li><li><a href="#faq">Domande frequenti</a></li><li><a href="#fonti">Fonti normative</a></li></ul><h2>Calcolatori correlati</h2><ul><li><a href="/calcolo-fattura/">Calcolo fattura professionista</a></li><li><a href="/calcolo-iva/">Calcolo IVA</a></li><li><span>Calcolo tasse forfettario · in arrivo</span></li></ul></aside>
+</div>
+<div class="slot" aria-hidden="true"></div>
+</div></main>
+<footer class="ftr"><div class="wrap">
+<div class="top">
+<div class="brand"><a class="logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>creditrix</a><p>Calcolatori gratuiti per fisco, lavoro e risparmio, con formule verificate su fonti ufficiali.</p></div>
+<div><h2>Calcolatori</h2><ul><li><a href="/calcolo-iva/">Calcolo IVA</a></li><li><a href="/scorporo-iva/">Scorporo IVA</a></li><li><a href="/calcolo-fattura/">Fattura professionista</a></li><li><a href="/calcolo-tfr/">Calcolo TFR</a></li><li><a href="/calcolo-interessi/">Calcolo interessi</a></li></ul></div>
+<div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti i calcolatori</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
+<div><h2>Legale</h2><ul><li><a href="/note-legali/">Note legali</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li></ul></div>
+</div>
+<div class="id"><p>© 2026 Fabio Fregoni · P.IVA 04573400985 · <a href="mailto:info@creditrix.it">info@creditrix.it</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
+</div></footer>
+<script type="application/json" id="calcs">[{"n":"Calcolo IVA","d":"Aggiungi l'IVA a un importo, con tutte le aliquote","u":"/calcolo-iva/","k":"iva aggiungere aliquota 22 prezzo fattura"},{"n":"Scorporo IVA","d":"Togli l'IVA da un prezzo e trova l'imponibile","u":"/scorporo-iva/","k":"iva togliere scorporare imponibile netto"},{"n":"Calcolo fattura professionista","d":"Ritenuta d’acconto, cassa previdenziale, rivalsa INPS e IVA","u":"/calcolo-fattura/","k":"ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"},{"n":"Calcolo TFR","d":"Liquidazione lorda e netta con rivalutazione ISTAT","u":"/calcolo-tfr/","k":"liquidazione trattamento fine rapporto dimissioni"},{"n":"Calcolo interessi","d":"Interesse semplice, composto e tasso legale","u":"/calcolo-interessi/","k":"interesse composto semplice tasso legale rendimento"}]</script>
+<script src="/assets/js/common.js?v=3" defer></script>
+<script src="/assets/js/iva.js?v=3" defer></script>
+</body>
+</html>

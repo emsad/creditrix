@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo fattura professionista 2026: ritenuta d'acconto, cassa e IVA</title>
+<meta name="description" content="Calcola la fattura del libero professionista: rivalsa INPS 4%, contributo integrativo della cassa, IVA, ritenuta d'acconto 20% e bollo. Anche al contrario, dal netto. Ordinario e forfettario.">
+<link rel="canonical" href="https://creditrix.it/calcolo-fattura/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="creditrix.it">
+<meta property="og:title" content="Calcolo fattura professionista 2026: ritenuta d'acconto, cassa e IVA">
+<meta property="og:description" content="Calcola la fattura del libero professionista: rivalsa INPS 4%, contributo integrativo della cassa, IVA, ritenuta d'acconto 20% e bollo. Anche al contrario, dal netto. Ordinario e forfettario.">
+<meta property="og:url" content="https://creditrix.it/calcolo-fattura/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://creditrix.it/"},{"@type":"ListItem","position":2,"name":"Fisco","item":"https://creditrix.it/fisco/"},{"@type":"ListItem","position":3,"name":"Calcolo fattura professionista","item":"https://creditrix.it/calcolo-fattura/"}]},{"@type":"WebApplication","name":"Calcolo fattura professionista","url":"https://creditrix.it/calcolo-fattura/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"it-IT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-04","author":{"@type":"Person","name":"Fabio Fregoni"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Come calcolo il compenso partendo dal netto che voglio incassare?","acceptedAnswer":{"@type":"Answer","text":"Scegli “Parto da Netto” e scrivi la cifra. Con Inarcassa, IVA 22% e ritenuta, per incassare 1.000 € netti il compenso è 935,63 €. Con la Gestione separata e la rivalsa del 4% è 942,68 €."}},{"@type":"Question","name":"La rivalsa INPS del 4% è obbligatoria?","acceptedAnswer":{"@type":"Answer","text":"No. Chi è iscritto alla Gestione separata può addebitarla ma non è obbligato. Se non la addebiti togli la spunta in “Altre opzioni”."}},{"@type":"Question","name":"Il contributo integrativo della cassa subisce la ritenuta?","acceptedAnswer":{"@type":"Answer","text":"No. La ritenuta si calcola sul compenso e sull’eventuale rivalsa INPS, non sul contributo integrativo delle casse professionali."}},{"@type":"Question","name":"Chi paga la marca da bollo da 2 €?","acceptedAnswer":{"@type":"Answer","text":"Il bollo è dovuto su fatture senza IVA sopra 77,47 €. Lo versa chi emette la fattura, ma può addebitarlo al cliente. Se l’addebiti, il bollo non entra nel calcolo della previdenza."}},{"@type":"Question","name":"Le spese anticipate per il cliente vanno nel compenso?","acceptedAnswer":{"@type":"Answer","text":"No, se le hai pagate in nome e per conto del cliente e hai i documenti intestati a lui. Sono escluse dall’IVA in base all’art. 15 del DPR 633/1972 e dalla ritenuta, e le aggiungo solo al totale."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="creditrix.it, home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>creditrix</a>
+<nav class="nav" id="nav" aria-label="Principale"><div class="find" data-find><input type="search" placeholder="Cerca un calcolatore" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div><a href="/fisco/" aria-current="page">Fisco</a><a href="/lavoro/">Lavoro</a><a href="/risparmio/">Risparmio</a><a href="/utility/">Utility</a><a href="/calcolatori/">Tutti</a></nav>
+<div class="find" data-find><input type="search" placeholder="Cerca un calcolatore" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+<main id="main"><div class="wrap">
+<div class="phead"><nav class="crumb" aria-label="Percorso"><ol><li><a href="/">Home</a></li><li><a href="/fisco/">Fisco</a></li><li aria-current="page">Calcolo fattura professionista</li></ol></nav>
+<h1>Calcolo fattura professionista</h1>
+<p class="lead">Scrivi il compenso, il netto che vuoi incassare o il totale della fattura. Calcolo rivalsa INPS o cassa, IVA, ritenuta d’acconto e bollo, sia in regime ordinario sia forfettario.</p>
+<p class="upd">Aggiornato il 4 dicembre 2026</p>
+</div>
+<section class="calc" id="calc-fat" aria-label="Calcolatore fattura professionista">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl" id="from-l">Parto da</span>
+      <div class="seg" id="from" role="group" aria-labelledby="from-l">
+        <button type="button" data-v="c" aria-pressed="true">Compenso</button>
+        <button type="button" data-v="n" aria-pressed="false">Netto</button>
+        <button type="button" data-v="t" aria-pressed="false">Totale</button>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Compenso, cioè il tuo onorario</label>
+      <div class="fld" id="amt-f"><input id="amt" inputmode="decimal" autocomplete="off" value="1.000"><span>€</span></div>
+    </div>
+    <div>
+      <span class="lbl" id="reg-l">Regime fiscale</span>
+      <div class="seg" id="reg" role="group" aria-labelledby="reg-l">
+        <button type="button" data-v="ord" aria-pressed="true">Ordinario</button>
+        <button type="button" data-v="forf" aria-pressed="false">Forfettario</button>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="cassa">Previdenza</label>
+      <div class="fld"><select id="cassa">
+        <option value="gs">Gestione separata INPS, rivalsa 4%</option>
+        <option value="none">Nessuna rivalsa o cassa</option>
+        <optgroup label="Casse professionali, contributo integrativo">
+          <option value="4|Cassa Forense">Avvocati, Cassa Forense 4%</option>
+          <option value="4|Inarcassa">Ingegneri e architetti, Inarcassa 4%</option>
+          <option value="4|CNPADC">Commercialisti, CNPADC 4%</option>
+          <option value="4|ENPACL">Consulenti del lavoro, ENPACL 4%</option>
+          <option value="5|CIPAG">Geometri, CIPAG 5%</option>
+          <option value="5|EPPI">Periti industriali, EPPI 5%</option>
+          <option value="4|EPAP">Agronomi, geologi, chimici, EPAP 4%</option>
+          <option value="4|ENPAB">Biologi, ENPAB 4%</option>
+          <option value="4|ENPAPI">Infermieri, ENPAPI 4%</option>
+          <option value="2|ENPAP">Psicologi, ENPAP 2%</option>
+          <option value="2|ENPAV">Veterinari, ENPAV 2%</option>
+          <option value="x">Altra cassa, scrivo la percentuale</option>
+        </optgroup>
+      </select></div>
+      <div class="fld sm" id="kx-f" hidden style="margin-top:10px;max-width:240px"><input id="kx" inputmode="decimal" autocomplete="off" placeholder="Per esempio 4" aria-label="Percentuale contributo integrativo"><span>%</span></div>
+    </div>
+    <div id="cli-w">
+      <span class="lbl" id="cli-l">Il cliente è</span>
+      <div class="seg" id="cli" role="group" aria-labelledby="cli-l">
+        <button type="button" data-v="sost" aria-pressed="true">Azienda o professionista</button>
+        <button type="button" data-v="priv" aria-pressed="false">Privato</button>
+      </div>
+      <p class="hint" id="cli-h">Aziende, enti e professionisti trattengono la ritenuta d’acconto del 20% e la versano al posto tuo.</p>
+    </div>
+    <details class="more">
+      <summary>Altre opzioni</summary>
+      <div>
+        <div id="iva-w">
+          <label class="lbl" for="ivar">Aliquota IVA</label>
+          <div class="fld sm"><select id="ivar"><option value="22">22%, ordinaria</option><option value="10">10%</option><option value="4">4%</option><option value="0">Esente o non imponibile</option></select></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="riv" checked> Addebito al cliente la rivalsa INPS del 4%</label>
+        <label class="chk"><input type="checkbox" id="bol" checked> Addebito al cliente la marca da bollo da 2 € quando è dovuta</label>
+        <div>
+          <label class="lbl" for="spese">Spese anticipate per conto del cliente, escluse dal compenso</label>
+          <div class="fld sm"><input id="spese" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+        </div>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Netto da incassare</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c3" id="b3"></i><i class="c2" id="b2"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Calcolo nel tuo browser, nessun dato salvato</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Formule da fonti ufficiali</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aggiornato ogni anno a gennaio</li></ul>
+<div class="page"><article class="article">
+<h2 id="come">Come si calcola la fattura di un professionista</h2>
+<p>Parto dal compenso, cioè l’onorario per la prestazione. Sopra il compenso aggiungo la quota previdenziale, poi l’IVA. Dal totale tolgo la ritenuta d’acconto, che il cliente versa al Fisco per conto tuo. Quello che resta è il netto che ricevi sul conto.</p>
+<p class="formula">Imponibile IVA = compenso + rivalsa INPS o contributo cassa<br>Totale fattura = imponibile IVA + IVA + eventuale bollo<br>Ritenuta = 20% × (compenso + rivalsa INPS)<br>Netto a pagare = totale fattura − ritenuta</p>
+<h3>Esempi pratici, regime ordinario con IVA 22%</h3>
+<div class="tw"><table>
+<thead><tr><th>Caso</th><th class="r">Compenso</th><th class="r">Previdenza</th><th class="r">IVA</th><th class="r">Ritenuta</th><th class="r">Netto</th></tr></thead>
+<tbody>
+<tr><td>Gestione separata, cliente azienda</td><td class="r">1.000,00 €</td><td class="r">40,00 €</td><td class="r">228,80 €</td><td class="r">208,00 €</td><td class="r">1.060,80 €</td></tr>
+<tr><td>Ingegnere Inarcassa, cliente azienda</td><td class="r">1.000,00 €</td><td class="r">40,00 €</td><td class="r">228,80 €</td><td class="r">200,00 €</td><td class="r">1.068,80 €</td></tr>
+<tr><td>Ingegnere Inarcassa, cliente privato</td><td class="r">1.000,00 €</td><td class="r">40,00 €</td><td class="r">228,80 €</td><td class="r">0,00 €</td><td class="r">1.268,80 €</td></tr>
+</tbody></table></div>
+<p>La differenza tra le prime due righe nasce dalla ritenuta. La rivalsa INPS della Gestione separata è parte del compenso e subisce la ritenuta. Il contributo integrativo delle casse professionali no.</p>
+<h2 id="previdenza">Rivalsa INPS e contributo integrativo</h2>
+<p>Se sei iscritto alla Gestione separata INPS puoi addebitare al cliente una rivalsa del 4% sul compenso. È facoltativa. Se la addebiti entra nell’imponibile IVA, è soggetta a ritenuta e fa parte del tuo reddito.</p>
+<p>Se hai una cassa professionale devi invece addebitare il contributo integrativo. Entra nell’imponibile IVA, non subisce la ritenuta e non è reddito tuo, perché lo versi alla cassa.</p>
+<div class="tw"><table>
+<thead><tr><th>Professione e cassa</th><th class="r">Contributo integrativo</th></tr></thead>
+<tbody>
+<tr><td>Avvocati, Cassa Forense</td><td class="r">4%</td></tr>
+<tr><td>Ingegneri e architetti, Inarcassa</td><td class="r">4%</td></tr>
+<tr><td>Commercialisti ed esperti contabili, CNPADC</td><td class="r">4%</td></tr>
+<tr><td>Consulenti del lavoro, ENPACL</td><td class="r">4%</td></tr>
+<tr><td>Geometri, CIPAG</td><td class="r">5%</td></tr>
+<tr><td>Periti industriali, EPPI</td><td class="r">5%</td></tr>
+<tr><td>Agronomi, geologi, chimici e attuari, EPAP</td><td class="r">4%</td></tr>
+<tr><td>Biologi, ENPAB</td><td class="r">4%</td></tr>
+<tr><td>Infermieri, ENPAPI</td><td class="r">4%</td></tr>
+<tr><td>Psicologi, ENPAP</td><td class="r">2%</td></tr>
+<tr><td>Veterinari, ENPAV</td><td class="r">2%</td></tr>
+</tbody></table></div>
+<p>Alcune casse hanno deliberato aumenti dal 2027 che devono ancora essere approvati dai ministeri. Prima di emettere fattura controlla la percentuale sul sito della tua cassa e, se è cambiata, scegli “Altra cassa”.</p>
+<h2 id="ritenuta">Quando si applica la ritenuta d’acconto</h2>
+<p>La ritenuta del 20% si applica quando il cliente è un sostituto d’imposta: aziende, enti pubblici, condomini, studi e altri professionisti. Il cliente la trattiene dal pagamento e la versa con F24 entro il 16 del mese successivo. Per te è un anticipo delle tasse, che scali nella dichiarazione dei redditi.</p>
+<p>Se il cliente è un privato la ritenuta non si applica e incassi tutto il totale della fattura.</p>
+<h2 id="forfettario">Fattura in regime forfettario</h2>
+<p>Nel regime forfettario la fattura non ha IVA e non ha ritenuta d’acconto. Puoi comunque addebitare la rivalsa INPS del 4% o il contributo integrativo della tua cassa. Se il totale supera 77,47 € va applicata la marca da bollo da 2 €, che puoi addebitare al cliente.</p>
+<p>In fattura devi indicare la dicitura che spiega perché manca l’IVA. Il calcolatore la mostra sotto il risultato, pronta da copiare.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come calcolo il compenso partendo dal netto che voglio incassare?</summary><div><p>Scegli “Parto da Netto” e scrivi la cifra. Con Inarcassa, IVA 22% e ritenuta, per incassare 1.000 € netti il compenso è 935,63 €. Con la Gestione separata e la rivalsa del 4% è 942,68 €.</p></div></details>
+<details><summary>La rivalsa INPS del 4% è obbligatoria?</summary><div><p>No. Chi è iscritto alla Gestione separata può addebitarla ma non è obbligato. Se non la addebiti togli la spunta in “Altre opzioni”.</p></div></details>
+<details><summary>Il contributo integrativo della cassa subisce la ritenuta?</summary><div><p>No. La ritenuta si calcola sul compenso e sull’eventuale rivalsa INPS, non sul contributo integrativo delle casse professionali.</p></div></details>
+<details><summary>Chi paga la marca da bollo da 2 €?</summary><div><p>Il bollo è dovuto su fatture senza IVA sopra 77,47 €. Lo versa chi emette la fattura, ma può addebitarlo al cliente. Se l’addebiti, il bollo non entra nel calcolo della previdenza.</p></div></details>
+<details><summary>Le spese anticipate per il cliente vanno nel compenso?</summary><div><p>No, se le hai pagate in nome e per conto del cliente e hai i documenti intestati a lui. Sono escluse dall’IVA in base all’art. 15 del DPR 633/1972 e dalla ritenuta, e le aggiungo solo al totale.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1973-09-29;600~art25" rel="noopener"><span><b>DPR 29 settembre 1973, n. 600, art. 25</b><span>ritenuta d’acconto del 20% sui redditi di lavoro autonomo</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190" rel="noopener"><span><b>Legge 23 dicembre 2014, n. 190, art. 1, commi 54-89</b><span>regime forfettario, senza IVA e senza ritenuta</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1996-12-23;662" rel="noopener"><span><b>Legge 23 dicembre 1996, n. 662, art. 1, comma 212</b><span>rivalsa del 4% per gli iscritti alla Gestione separata</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1972-10-26;633" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 633</b><span>IVA, art. 15 per le spese anticipate</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1972-10-26;642" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 642</b><span>imposta di bollo da 2 € sulle fatture senza IVA</span></span></a></li>
+</ul>
+<p class="small muted">Ultimo controllo il 4 dicembre 2026.</p>
+<p class="disc">I risultati sono indicativi e non costituiscono consulenza fiscale o legale. Per il tuo caso specifico rivolgiti a un commercialista o a un consulente del lavoro.</p>
+</article>
+<aside class="side"><h2>In questa pagina</h2><ul class="toc"><li><a href="#come">Come si calcola la fattura di un professionista</a></li><li><a href="#previdenza">Rivalsa INPS e contributo integrativo</a></li><li><a href="#ritenuta">Quando si applica la ritenuta d’acconto</a></li><li><a href="#forfettario">Fattura in regime forfettario</a></li><li><a href="#faq">Domande frequenti</a></li><li><a href="#fonti">Fonti normative</a></li></ul><h2>Calcolatori correlati</h2><ul><li><a href="/calcolo-iva/">Calcolo IVA</a></li><li><a href="/scorporo-iva/">Scorporo IVA</a></li><li><span>Calcolo tasse forfettario · in arrivo</span></li></ul></aside>
+</div>
+<div class="slot" aria-hidden="true"></div>
+</div></main>
+<footer class="ftr"><div class="wrap">
+<div class="top">
+<div class="brand"><a class="logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>creditrix</a><p>Calcolatori gratuiti per fisco, lavoro e risparmio, con formule verificate su fonti ufficiali.</p></div>
+<div><h2>Calcolatori</h2><ul><li><a href="/calcolo-iva/">Calcolo IVA</a></li><li><a href="/scorporo-iva/">Scorporo IVA</a></li><li><a href="/calcolo-fattura/">Fattura professionista</a></li><li><a href="/calcolo-tfr/">Calcolo TFR</a></li><li><a href="/calcolo-interessi/">Calcolo interessi</a></li></ul></div>
+<div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti i calcolatori</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
+<div><h2>Legale</h2><ul><li><a href="/note-legali/">Note legali</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li></ul></div>
+</div>
+<div class="id"><p>© 2026 Fabio Fregoni · P.IVA 04573400985 · <a href="mailto:info@creditrix.it">info@creditrix.it</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
+</div></footer>
+<script type="application/json" id="calcs">[{"n":"Calcolo IVA","d":"Aggiungi l'IVA a un importo, con tutte le aliquote","u":"/calcolo-iva/","k":"iva aggiungere aliquota 22 prezzo fattura"},{"n":"Scorporo IVA","d":"Togli l'IVA da un prezzo e trova l'imponibile","u":"/scorporo-iva/","k":"iva togliere scorporare imponibile netto"},{"n":"Calcolo fattura professionista","d":"Ritenuta d’acconto, cassa previdenziale, rivalsa INPS e IVA","u":"/calcolo-fattura/","k":"ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"},{"n":"Calcolo TFR","d":"Liquidazione lorda e netta con rivalutazione ISTAT","u":"/calcolo-tfr/","k":"liquidazione trattamento fine rapporto dimissioni"},{"n":"Calcolo interessi","d":"Interesse semplice, composto e tasso legale","u":"/calcolo-interessi/","k":"interesse composto semplice tasso legale rendimento"}]</script>
+<script src="/assets/js/common.js?v=3" defer></script>
+<script src="/assets/js/fattura.js?v=3" defer></script>
+</body>
+</html>
