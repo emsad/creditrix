@@ -1,0 +1,207 @@
+// Build di creditrix.it: unisce layout comune e pagine, genera sitemap. Nessuna dipendenza.
+// Uso: node build.mjs  →  crea la cartella dist/ pronta da caricare su Hostinger.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+
+const ROOT = dirname(new URL(import.meta.url).pathname);
+const SRC = join(ROOT, 'src');
+const OUT = join(ROOT, 'dist');
+const site = JSON.parse(readFileSync(join(SRC, 'site.json'), 'utf8'));
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+function walk(dir) {
+  return readdirSync(dir).flatMap(f => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+// ---------- pagine ----------
+const pages = walk(join(SRC, 'pages')).filter(f => f.endsWith('.html')).map(file => {
+  const raw = readFileSync(file, 'utf8');
+  const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
+  if (!m) throw new Error('Meta mancante in ' + file);
+  const meta = JSON.parse(m[1]);
+  const rel = relative(join(SRC, 'pages'), file).replace(/\\/g, '/');
+  const url = rel === 'index.html' ? '/' : rel === '404.html' ? '/404.html' : '/' + rel.replace(/index\.html$/, '');
+  return { ...meta, url, out: rel, body: raw.slice(m[0].length) };
+});
+
+// ---------- parti comuni ----------
+const LOGO = `<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>`;
+const FIND = (cls, ph) => `<div class="${cls}" data-find><input type="search" placeholder="${ph}" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div>`;
+function header(p) {
+  const nav = site.categories.map(c =>
+    `<a href="${c.url}"${p.section === c.key ? ' aria-current="page"' : ''}>${c.name}</a>`).join('');
+  return `<a class="skip" href="#main">Vai al contenuto</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="creditrix.it, home">${LOGO}creditrix</a>
+<nav class="nav" id="nav" aria-label="Principale">${FIND('find', 'Cerca un calcolatore')}${nav}<a href="/calcolatori/">Tutti</a></nav>
+${p.url === '/' ? '' : FIND('find', 'Cerca un calcolatore')}
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>`;
+}
+
+function footer() {
+  const cats = `<div><h2>Calcolatori</h2><ul>${site.calculators.filter(k => k.live).map(k =>
+    `<li><a href="${k.url}">${k.short}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="ftr"><div class="wrap">
+<div class="top">
+<div class="brand"><a class="logo" href="/">${LOGO}creditrix</a><p>Calcolatori gratuiti per fisco, lavoro e risparmio, con formule verificate su fonti ufficiali.</p></div>
+${cats}
+<div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti i calcolatori</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
+<div><h2>Legale</h2><ul><li><a href="/note-legali/">Note legali</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li></ul></div>
+</div>
+<div class="id"><p>© ${site.year} ${site.owner} · P.IVA ${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
+</div></footer>`;
+}
+
+// ---------- dati strutturati ----------
+function schema(p) {
+  const graph = [];
+  const abs = u => site.url + u;
+  if (p.crumbs) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [['Home', '/'], ...p.crumbs].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) }))
+    });
+  }
+  if (p.app) {
+    graph.push({
+      '@type': 'WebApplication', name: p.app, url: abs(p.url), applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      dateModified: p.updated, author: { '@type': 'Person', name: site.owner }
+    });
+  }
+  const faqs = [...p.body.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>\s*<\/details>/g)];
+  if (faqs.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({ '@type': 'Question', name: strip(f[1]), acceptedAnswer: { '@type': 'Answer', text: strip(f[2]) } }))
+    });
+  }
+  if (p.url === '/') graph.push({ '@type': 'WebSite', name: 'creditrix.it', url: site.url + '/', inLanguage: 'it-IT' });
+  return graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>` : '';
+}
+
+function crumbs(p) {
+  if (!p.crumbs) return '';
+  const items = [['Home', '/'], ...p.crumbs];
+  return `<nav class="crumb" aria-label="Percorso"><ol>${items.map(([n, u], i) =>
+    i === items.length - 1 ? `<li aria-current="page">${n}</li>` : `<li><a href="${u}">${n}</a></li>`).join('')}</ol></nav>`;
+}
+
+// ---------- sezioni riutilizzabili nel corpo ----------
+const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const catName = k => site.categories.find(c => c.key === k).name;
+function tile(c) {
+  const ex = c.ex ? `<div class="ex">${c.ex}</div>` : '';
+  return c.live ? `<a class="tile" href="${c.url}"><span class="cat">${catName(c.cat)}</span><b>${c.name}</b><span>${c.desc}</span>${ex}</a>`
+    : `<div class="tile soon"><span class="cat">${catName(c.cat)}</span><b>${c.name}</b><span>${c.desc}</span></div>`;
+}
+function grid(keys) {
+  return `<div class="grid">${keys.map(k => {
+    const c = site.calculators.find(x => x.key === k);
+    if (!c) throw new Error('Calcolatore sconosciuto ' + k);
+    return tile(c);
+  }).join('')}</div>`;
+}
+function catList(key) { return grid(site.calculators.filter(c => c.cat === key).map(c => c.key)); }
+function side(p, body) {
+  const toc = [...body.matchAll(/<h2 id="([\w-]+)">(.*?)<\/h2>/g)].map(m => `<li><a href="#${m[1]}">${strip(m[2])}</a></li>`).join('');
+  const rel = (p.related || []).map(k => site.calculators.find(x => x.key === k)).map(c =>
+    c.live ? `<li><a href="${c.url}">${c.name}</a></li>` : `<li><span>${c.name} · in arrivo</span></li>`).join('');
+  return `<aside class="side">${toc ? `<h2>In questa pagina</h2><ul class="toc">${toc}</ul>` : ''}${rel ? `<h2>Calcolatori correlati</h2><ul>${rel}</ul>` : ''}</aside>`;
+}
+const TRUST = `<ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Calcolo nel tuo browser, nessun dato salvato</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Formule da fonti ufficiali</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aggiornato ogni anno a gennaio</li></ul>`;
+const COPY = `<button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button>`;
+function partial(name, args) {
+  let h = readFileSync(join(SRC, 'partials', name + '.html'), 'utf8');
+  for (const kv of args) { const [k, v] = kv.split('='); h = h.replaceAll('{{' + k + '}}', v); }
+  return h;
+}
+function homecats() {
+  return `<div class="cat-cols">${site.categories.map(c => {
+    const live = site.calculators.some(k => k.cat === c.key && k.live);
+    return `<div><h3>${live ? `<a href="${c.url}">${c.name}</a>` : c.name}</h3><ul>${site.calculators.filter(k => k.cat === c.key).map(k =>
+      k.live ? `<li><a href="${k.url}">${k.name}</a></li>` : `<li><span>${k.name}</span></li>`).join('')}</ul></div>`;
+  }).join('')}</div>`;
+}
+function render(body, p) {
+  body = body
+    .replace(/\{\{homecats\}\}/g, homecats)
+    .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
+    .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
+    .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => grid(k.split(',')))
+    .replace(/\{\{category:([\w-]+)\}\}/g, (_, k) => catList(k))
+    .replace(/\{\{trust\}\}/g, TRUST)
+    .replace(/\{\{copy\}\}/g, COPY)
+    .replace(/\{\{bigfind\}\}/g, FIND('find bigfind', 'Cerca: IVA, TFR, interessi…'))
+    .replace(/\{\{disclaimer\}\}/g, `<p class="disc">I risultati sono indicativi e non costituiscono consulenza fiscale o legale. Per il tuo caso specifico rivolgiti a un commercialista o a un consulente del lavoro.</p>`)
+    .replace(/\{\{owner\}\}/g, site.owner).replace(/\{\{vat\}\}/g, site.vat).replace(/\{\{email\}\}/g, site.email)
+    .replace(/\{\{year\}\}/g, site.year);
+  return body.replace(/\{\{side\}\}/g, () => side(p, body));
+}
+
+function page(p) {
+  const canon = site.url + p.url;
+  const robots = p.index === false ? '<meta name="robots" content="noindex,follow">' : '';
+  const calcs = site.calculators.filter(c => c.live).map(c => ({ n: c.name, d: c.desc, u: c.url, k: c.kw || '' }));
+  return `<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.description)}">
+${p.url === '/404.html' ? '' : `<link rel="canonical" href="${canon}">`}
+${robots}
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="creditrix.it">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.description)}">
+<meta property="og:url" content="${canon}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=${site.version}">
+${schema(p)}
+</head>
+<body>
+${header(p)}
+<main id="main"><div class="wrap">
+${render(p.body, p).replace('{{crumbs}}', crumbs(p))}
+</div></main>
+${footer()}
+<script type="application/json" id="calcs">${JSON.stringify(calcs)}</script>
+<script src="/assets/js/common.js?v=${site.version}" defer></script>
+${(p.scripts || []).map(s => `<script src="${s}?v=${site.version}" defer></script>`).join('\n')}
+</body>
+</html>
+`;
+}
+
+// ---------- scrittura ----------
+if (existsSync(OUT)) rmSync(OUT, { recursive: true });
+mkdirSync(OUT, { recursive: true });
+cpSync(join(SRC, 'assets'), join(OUT, 'assets'), { recursive: true });
+cpSync(join(SRC, 'static'), OUT, { recursive: true });
+
+for (const p of pages) {
+  const dest = join(OUT, p.out);
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, page(p).replace(/\n{2,}/g, '\n'));
+}
+
+const urls = pages.filter(p => p.index !== false && p.url !== '/404.html').sort((a, b) => a.url.localeCompare(b.url));
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(p => `  <url><loc>${site.url}${p.url}</loc><lastmod>${p.updated}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+console.log(`Creato dist/ con ${pages.length} pagine, ${urls.length} in sitemap.`);

@@ -1,0 +1,82 @@
+<!--meta {
+  "title": "Scorporo IVA 2026: calcola l'imponibile da un prezzo con IVA",
+  "description": "Scorpora l'IVA al 22%, 10%, 5% o 4% da un prezzo ivato e trova subito imponibile e IVA. Formula, esempi e moltiplicatori. Gratis, nel tuo browser.",
+  "section": "fisco",
+  "crumbs": [
+    [
+      "Fisco",
+      "/fisco/"
+    ],
+    [
+      "Scorporo IVA",
+      "/scorporo-iva/"
+    ]
+  ],
+  "app": "Scorporo IVA",
+  "updated": "2026-12-04",
+  "scripts": [
+    "/assets/js/iva.js"
+  ],
+  "related": [
+    "fattura",
+    "iva",
+    "forfettario"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Scorporo IVA 2026</h1>
+<p class="lead">Hai un prezzo con IVA inclusa e ti serve l’imponibile? Scrivi l’importo, scegli l’aliquota e ti mostro quanto vale il netto e quanta IVA c’è dentro.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+{{partial:calc-iva|mode=sub|add=false|sub=true|imp=|tot=1.220}}
+{{trust}}
+
+<div class="page"><article class="article">
+<h2 id="come">Come si scorpora l’IVA</h2>
+<p>Per scorporare l’IVA divido il prezzo ivato per 1 più l’aliquota. Il risultato è l’imponibile. La differenza tra prezzo e imponibile è l’IVA contenuta nel prezzo.</p>
+<p class="formula">Imponibile = prezzo con IVA ÷ (1 + aliquota ÷ 100)<br>IVA = prezzo con IVA − imponibile</p>
+<p>Un errore comune è togliere il 22% dal prezzo. Non funziona, perché il 22% si calcola sull’imponibile e non sul totale. Da 122 € togliendo il 22% otterrei 95,16 €, mentre l’imponibile corretto è 100 €.</p>
+
+<h3>Divisori da usare</h3>
+<div class="tw"><table>
+<thead><tr><th>Aliquota</th><th class="r">Dividi per</th><th class="r">Quota IVA sul prezzo</th></tr></thead>
+<tbody>
+<tr><td>22%</td><td class="r">1,22</td><td class="r">18,03%</td></tr>
+<tr><td>10%</td><td class="r">1,10</td><td class="r">9,09%</td></tr>
+<tr><td>5%</td><td class="r">1,05</td><td class="r">4,76%</td></tr>
+<tr><td>4%</td><td class="r">1,04</td><td class="r">3,85%</td></tr>
+</tbody></table></div>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Prezzo con IVA</th><th>Aliquota</th><th class="r">Imponibile</th><th class="r">IVA</th></tr></thead>
+<tbody>
+<tr><td>122,00 €</td><td>22%</td><td class="r">100,00 €</td><td class="r">22,00 €</td></tr>
+<tr><td>1.500,00 €</td><td>22%</td><td class="r">1.229,51 €</td><td class="r">270,49 €</td></tr>
+<tr><td>550,00 €</td><td>10%</td><td class="r">500,00 €</td><td class="r">50,00 €</td></tr>
+<tr><td>52,00 €</td><td>4%</td><td class="r">50,00 €</td><td class="r">2,00 €</td></tr>
+</tbody></table></div>
+<p>Se invece parti dall’imponibile e vuoi il prezzo finale, usa il <a href="/calcolo-iva/">calcolo IVA</a>.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si scorpora l’IVA al 22%?</summary><div><p>Divido il prezzo per 1,22. Su 1.220 € l’imponibile è 1.000 € e l’IVA 220 €.</p></div></details>
+<details><summary>Perché non posso semplicemente togliere il 22%?</summary><div><p>Perché l’IVA si calcola sull’imponibile, non sul prezzo finale. Togliendo il 22% dal totale ottengo un imponibile più basso di quello vero.</p></div></details>
+<details><summary>Quanta IVA c’è in un prezzo al 22%?</summary><div><p>Circa il 18,03% del prezzo finale. In 100 € pagati, l’IVA vale 18,03 € e l’imponibile 81,97 €.</p></div></details>
+<details><summary>A cosa serve lo scorporo IVA?</summary><div><p>Serve quando conosci solo il prezzo finale, per esempio uno scontrino, un preventivo ivato o un compenso concordato IVA inclusa, e devi ricavare imponibile e imposta.</p></div></details>
+<details><summary>Come scorporo l’IVA in Excel?</summary><div><p>Se il prezzo è nella cella A1 scrivo =A1/1,22 per l’imponibile e =A1-A1/1,22 per l’IVA. Per altre aliquote cambio 1,22 con 1,10, 1,05 o 1,04.</p></div></details>
+
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1972-10-26;633" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 633</b><span>art. 16 e Tabella A (aliquote IVA), su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-01-19;10" rel="noopener"><span><b>D.Lgs. 19 gennaio 2026, n. 10</b><span>Testo unico IVA in vigore dal 2027, su Normattiva</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/" rel="noopener"><span><b>Agenzia delle Entrate</b><span></span></span></a></li>
+</ul>
+<p class="small muted">Ultimo controllo delle aliquote il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

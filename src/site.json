@@ -1,0 +1,127 @@
+{
+  "url": "https://creditrix.it",
+  "owner": "Fabio Fregoni",
+  "vat": "04573400985",
+  "email": "info@creditrix.it",
+  "year": "2026",
+  "version": "3",
+  "categories": [
+    {
+      "key": "fisco",
+      "name": "Fisco",
+      "url": "/fisco/"
+    },
+    {
+      "key": "lavoro",
+      "name": "Lavoro",
+      "url": "/lavoro/"
+    },
+    {
+      "key": "risparmio",
+      "name": "Risparmio",
+      "url": "/risparmio/"
+    },
+    {
+      "key": "utility",
+      "name": "Utility",
+      "url": "/utility/"
+    }
+  ],
+  "calculators": [
+    {
+      "key": "iva",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-iva/",
+      "name": "Calcolo IVA",
+      "short": "Calcolo IVA",
+      "desc": "Aggiungi l'IVA a un importo, con tutte le aliquote",
+      "ex": "1.000 € + IVA 22% = <em>1.220,00 €</em>",
+      "kw": "iva aggiungere aliquota 22 prezzo fattura"
+    },
+    {
+      "key": "scorporo",
+      "cat": "fisco",
+      "live": true,
+      "url": "/scorporo-iva/",
+      "name": "Scorporo IVA",
+      "short": "Scorporo IVA",
+      "desc": "Togli l'IVA da un prezzo e trova l'imponibile",
+      "ex": "1.220 € con IVA → imponibile <em>1.000,00 €</em>",
+      "kw": "iva togliere scorporare imponibile netto"
+    },
+    {
+      "key": "fattura",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-fattura/",
+      "name": "Calcolo fattura professionista",
+      "short": "Fattura professionista",
+      "desc": "Ritenuta d’acconto, cassa previdenziale, rivalsa INPS e IVA",
+      "ex": "1.000 € di compenso → netto <em>1.060,80 €</em>",
+      "kw": "ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"
+    },
+    {
+      "key": "forfettario",
+      "cat": "fisco",
+      "live": false,
+      "url": "/calcolo-forfettario/",
+      "name": "Calcolo tasse forfettario",
+      "short": "Forfettario",
+      "desc": "Imposta sostitutiva e contributi INPS",
+      "kw": "partita iva tasse imposta sostitutiva inps"
+    },
+    {
+      "key": "tfr",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-tfr/",
+      "name": "Calcolo TFR",
+      "short": "Calcolo TFR",
+      "desc": "Liquidazione lorda e netta con rivalutazione ISTAT",
+      "ex": "30.000 € lordi per 10 anni → circa <em>18.800 € netti</em>",
+      "kw": "liquidazione trattamento fine rapporto dimissioni"
+    },
+    {
+      "key": "stipendio",
+      "cat": "lavoro",
+      "live": false,
+      "url": "/calcolo-stipendio-netto/",
+      "name": "Calcolo stipendio netto",
+      "short": "Stipendio netto",
+      "desc": "Dal lordo annuo al netto in busta paga",
+      "kw": "busta paga netto lordo ral"
+    },
+    {
+      "key": "interessi",
+      "cat": "risparmio",
+      "live": true,
+      "url": "/calcolo-interessi/",
+      "name": "Calcolo interessi",
+      "short": "Calcolo interessi",
+      "desc": "Interesse semplice, composto e tasso legale",
+      "ex": "10.000 € al 3% per 5 anni → <em>1.500,00 €</em>",
+      "kw": "interesse composto semplice tasso legale rendimento"
+    },
+    {
+      "key": "percentuale",
+      "cat": "utility",
+      "live": false,
+      "url": "/calcolo-percentuale/",
+      "name": "Calcolo percentuale",
+      "short": "Percentuale",
+      "desc": "Percentuali, sconti e variazioni",
+      "kw": "sconto per cento"
+    },
+    {
+      "key": "giorni",
+      "cat": "utility",
+      "live": false,
+      "url": "/calcolo-giorni-tra-date/",
+      "name": "Giorni tra due date",
+      "short": "Giorni tra due date",
+      "desc": "Conta i giorni tra due date",
+      "kw": "date differenza calendario"
+    }
+  ]
+}

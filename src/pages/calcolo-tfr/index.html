@@ -1,0 +1,163 @@
+<!--meta {
+  "title": "Calcolo TFR 2026: liquidazione lorda e netta con rivalutazione",
+  "description": "Calcola il TFR maturato e quanto ricevi netto: quota annua, rivalutazione ISTAT aggiornata, imposta sostitutiva 17% e IRPEF con aliquota media. Gratis.",
+  "section": "lavoro",
+  "crumbs": [
+    [
+      "Lavoro",
+      "/lavoro/"
+    ],
+    [
+      "Calcolo TFR",
+      "/calcolo-tfr/"
+    ]
+  ],
+  "app": "Calcolo TFR",
+  "updated": "2026-12-04",
+  "scripts": [
+    "/assets/js/tfr.js"
+  ],
+  "related": [
+    "stipendio",
+    "interessi",
+    "giorni"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo TFR 2026</h1>
+<p class="lead">Inserisci la retribuzione annua lorda e il periodo di lavoro. Ti mostro il TFR maturato, la rivalutazione ISTAT e quanto ti resta in tasca dopo le tasse.</p>
+<p class="upd">Aggiornato il {{updated}} con i coefficienti ISTAT fino a ottobre 2026</p>
+</div>
+
+<section class="calc" id="calc-tfr" aria-label="Calcolatore TFR">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="ral">Retribuzione annua lorda</label>
+      <div class="fld" id="ral-f"><input id="ral" inputmode="decimal" autocomplete="off" value="30.000" aria-describedby="ral-h err"><span>€ l’anno</span></div>
+      <p class="hint" id="ral-h">La RAL con tredicesima ed eventuale quattordicesima. Per il calcolo uso questa cifra nel primo anno.</p>
+    </div>
+    <div>
+      <span class="lbl" id="s-l">Inizio del rapporto</span>
+      <div class="cols2" role="group" aria-labelledby="s-l">
+        <div class="fld"><select id="sm" aria-label="Mese di inizio"></select></div>
+        <div class="fld"><select id="sy" aria-label="Anno di inizio"></select></div>
+      </div>
+    </div>
+    <div>
+      <span class="lbl" id="e-l">Fine del rapporto</span>
+      <div class="cols2" role="group" aria-labelledby="e-l">
+        <div class="fld"><select id="em" aria-label="Mese di fine"></select></div>
+        <div class="fld"><select id="ey" aria-label="Anno di fine"></select></div>
+      </div>
+      <div class="err" id="err" aria-live="polite"></div>
+    </div>
+    <details class="more" id="more">
+      <summary>Aumenti, anticipi e fondo pensione</summary>
+      <div>
+        <div>
+          <label class="lbl" for="gr">Aumento medio della RAL ogni anno</label>
+          <div class="fld sm"><input id="gr" inputmode="decimal" autocomplete="off" placeholder="0"><span>% l’anno</span></div>
+          <p class="hint">Per anni diversi puoi anche cambiare la RAL di ogni anno nella tabella sotto il calcolatore.</p>
+        </div>
+        <div>
+          <span class="lbl">Anticipi di TFR già ricevuti</span>
+          <div class="lines" id="ant"></div>
+          <button type="button" class="linkbtn" id="ant-add">+ Aggiungi un anticipo</button>
+        </div>
+        <div>
+          <label class="chk"><input type="checkbox" id="fp"> Dal 1° gennaio di questo anno il TFR va a un fondo pensione</label>
+          <div class="fld sm" id="fp-f" hidden style="margin-top:10px;max-width:160px"><select id="fpy" aria-label="Anno di adesione al fondo pensione"></select></div>
+        </div>
+      </div>
+    </details>
+    <p class="hint">Calcolo per rapporti iniziati dal 2005 in poi. Vale anche se il TFR va al Fondo di Tesoreria INPS, perché si calcola allo stesso modo.</p>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">TFR netto stimato</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows">
+      <dt class="c1">Quote accantonate</dt><dd id="r-q">–</dd>
+      <dt class="c2">Rivalutazione</dt><dd id="r-r">–</dd>
+      <dt>TFR lordo maturato</dt><dd id="r-g">–</dd>
+      <dt id="r-a-l" hidden>Anticipi già ricevuti</dt><dd id="r-a" hidden>–</dd>
+      <dt id="r-p-l" hidden>Quote versate al fondo pensione</dt><dd id="r-p" hidden>–</dd>
+      <dt class="c3">Imposta sostitutiva 17%</dt><dd id="r-s">–</dd>
+      <dt class="c3" id="r-i-l">IRPEF stimata</dt><dd id="r-i">–</dd>
+      <dt class="tot">TFR netto</dt><dd id="r-n">–</dd>
+    </dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="notes"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<details class="yr" id="yr"><summary>Vedi e modifica il calcolo anno per anno</summary>
+<p>Puoi cambiare la retribuzione di ogni anno direttamente nella tabella. Il calcolo si aggiorna subito.</p>
+<div class="tw"><table>
+<thead><tr><th>Anno</th><th class="r">Mesi</th><th class="r">RAL</th><th class="r">Quota</th><th class="r">Coeff.</th><th class="r">Rivalutazione</th><th class="r">Fondo a fine anno</th></tr></thead>
+<tbody id="tbl"></tbody></table></div>
+<p class="small muted">Il fondo a fine anno è già al netto dell’imposta sostitutiva del 17%, che il datore trattiene ogni anno, e degli anticipi.</p>
+</details>
+
+<div class="page"><article class="article">
+<h2 id="come">Come si calcola il TFR</h2>
+<p>Il TFR si accumula ogni anno. Per ogni anno divido la retribuzione per 13,5 e tolgo il contributo dello 0,50% che il datore versa all’INPS e recupera proprio dal TFR. Se hai lavorato solo una parte dell’anno, conto i mesi effettivi.</p>
+<p class="formula">Quota annua = retribuzione annua ÷ 13,5 − 0,50% della retribuzione annua</p>
+<p>A fine anno il fondo già accumulato viene rivalutato con un tasso fisso dell’1,5% più il 75% dell’aumento dei prezzi misurato dall’ISTAT (indice FOI). Sulla rivalutazione si paga ogni anno un’imposta sostitutiva del 17%.</p>
+<p class="formula">Rivalutazione = fondo al 31 dicembre precedente × (1,5% + 75% × inflazione ISTAT)</p>
+
+<h3>Le tasse sul TFR</h3>
+<p>Le quote accantonate hanno una tassazione separata. Il datore calcola un reddito di riferimento, cioè TFR × 12 ÷ anni di lavoro, e su quello applica gli scaglioni IRPEF. L’imposta che ne esce, divisa per il reddito di riferimento, dà l’aliquota media da applicare al TFR.</p>
+<p>Questa è la trattenuta che fa l’azienda. In seguito l’Agenzia delle Entrate ricalcola l’imposta con l’aliquota media dei tuoi redditi degli ultimi cinque anni e ti chiede la differenza o te la rimborsa. Per questo il netto che vedi è una stima.</p>
+
+<h3>Esempio pratico</h3>
+<p>Con 30.000 € lordi l’anno la quota annua è 30.000 ÷ 13,5 = 2.222,22 €, meno 150 € di contributo, quindi 2.072,22 €. Se in 10 anni le quote arrivano a 30.000 €, il reddito di riferimento è 30.000 × 12 ÷ 10 = 36.000 €. L’IRPEF su 36.000 € è 6.440 € + 2.640 € = 9.080 €, cioè un’aliquota media del 25,22%. La trattenuta sul TFR è quindi 7.566,67 €.</p>
+
+<h3>Scaglioni IRPEF 2026</h3>
+<div class="tw"><table>
+<thead><tr><th>Reddito</th><th class="r">Aliquota</th></tr></thead>
+<tbody>
+<tr><td>Fino a 28.000 €</td><td class="r">23%</td></tr>
+<tr><td>Da 28.000 a 50.000 €</td><td class="r">33%</td></tr>
+<tr><td>Oltre 50.000 €</td><td class="r">43%</td></tr>
+</tbody></table></div>
+
+<h3>Coefficienti di rivalutazione degli ultimi anni</h3>
+<div class="tw"><table>
+<thead><tr><th>Anno</th><th class="r">Coefficiente di dicembre</th></tr></thead>
+<tbody>
+<tr><td>2021</td><td class="r">4,359238%</td></tr>
+<tr><td>2022</td><td class="r">9,974576%</td></tr>
+<tr><td>2023</td><td class="r">1,944162%</td></tr>
+<tr><td>2024</td><td class="r">2,320017%</td></tr>
+<tr><td>2025</td><td class="r">2,311148%</td></tr>
+<tr><td>2026, fino a ottobre</td><td class="r">5,234938%</td></tr>
+</tbody></table></div>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto TFR matura in un anno?</summary><div><p>Circa il 6,91% della retribuzione annua lorda, cioè la retribuzione divisa per 13,5 meno lo 0,50% di contributo. Con 30.000 € lordi sono circa 2.072 € l’anno, prima della rivalutazione.</p></div></details>
+<details><summary>Come si calcola il TFR netto?</summary><div><p>Dal TFR lordo si tolgono l’imposta sostitutiva del 17% sulla rivalutazione e l’IRPEF sulle quote, calcolata con l’aliquota media del reddito di riferimento. Il calcolatore qui sopra fa tutti i passaggi.</p></div></details>
+<details><summary>Quando viene pagato il TFR?</summary><div><p>Alla fine del rapporto di lavoro, per dimissioni, licenziamento o pensionamento. I tempi dipendono dal contratto collettivo, spesso entro il mese successivo o nei mesi seguenti.</p></div></details>
+<details><summary>Quanto si paga di tasse sul TFR?</summary><div><p>Dipende dall’importo e dagli anni di lavoro. Con gli scaglioni 2026 l’aliquota media parte dal 23% e cresce con il reddito di riferimento. In più c’è il 17% sulla sola rivalutazione.</p></div></details>
+<details><summary>Il calcolo vale se il TFR va in un fondo pensione?</summary><div><p>Vale per la parte che resta in azienda. Se da un certo anno hai scelto il fondo pensione, indicalo nelle opzioni: da quell’anno le quote vanno al fondo e qui calcolo solo il TFR accumulato prima, che continua a rivalutarsi. Le somme nel fondo seguono altre regole e sono tassate al momento della prestazione.</p></div></details>
+<details><summary>Cosa cambia se ho ricevuto un anticipo?</summary><div><p>L’anticipo riduce il TFR ancora da ricevere e viene tassato quando lo incassi. Aggiungilo nelle opzioni con anno e importo: lo tolgo dal fondo da quell’anno in poi e calcolo le tasse solo sulla parte che resta. Per legge l’anticipo spetta dopo 8 anni nella stessa azienda e al massimo per il 70% del TFR maturato.</p></div></details>
+<details><summary>Come cambia il TFR se aumenta lo stipendio?</summary><div><p>Ogni anno la quota si calcola sulla retribuzione di quell’anno. Puoi indicare un aumento medio annuo oppure scrivere la RAL esatta di ogni anno nella tabella anno per anno.</p></div></details>
+
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2120" rel="noopener"><span><b>Codice civile, art. 2120</b><span>disciplina del TFR, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1982-05-29;297" rel="noopener"><span><b>Legge 29 maggio 1982, n. 297</b><span>contributo dello 0,50%, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917" rel="noopener"><span><b>DPR 917/1986 (TUIR)</b><span>artt. 17 e 19, tassazione separata, su Normattiva</span></span></a></li>
+<li><a href="https://www.istat.it/" rel="noopener"><span><b>ISTAT</b><span>indice FOI e coefficienti di rivalutazione del TFR</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/" rel="noopener"><span><b>Agenzia delle Entrate</b><span>scaglioni IRPEF 2026 (Legge 30 dicembre 2025, n. 199)</span></span></a></li>
+</ul>
+<p class="small muted">Coefficienti e scaglioni controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

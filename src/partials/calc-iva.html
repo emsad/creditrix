@@ -1,0 +1,57 @@
+<section class="calc" id="calc-iva" data-mode="{{mode}}" aria-label="Calcolatore IVA">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="Tipo di calcolo">
+      <button type="button" data-v="one" aria-pressed="true">Un importo</button>
+      <button type="button" data-v="multi" aria-pressed="false">Più righe</button>
+    </div>
+    <div>
+      <span class="lbl" id="rates-l">Aliquota IVA</span>
+      <div class="opts" id="rates" role="group" aria-labelledby="rates-l">
+        <button type="button" data-v="22" aria-pressed="true">22%</button>
+        <button type="button" data-v="10" aria-pressed="false">10%</button>
+        <button type="button" data-v="5" aria-pressed="false">5%</button>
+        <button type="button" data-v="4" aria-pressed="false">4%</button>
+        <button type="button" data-v="x" aria-pressed="false">Altra</button>
+      </div>
+      <div class="fld sm" id="rx-f" hidden><input id="rx" inputmode="decimal" autocomplete="off" value="" placeholder="Per esempio 19 o 8,5" aria-label="Altra aliquota"><span>%</span></div>
+    </div>
+    <div id="one" class="linked">
+      <div>
+        <label class="lbl" for="imp">Imponibile, senza IVA</label>
+        <div class="fld" id="imp-f"><input id="imp" inputmode="decimal" autocomplete="off" value="{{imp}}"><span>€</span></div>
+      </div>
+      <div>
+        <label class="lbl" for="iva" id="iva-l">IVA</label>
+        <div class="fld" id="iva-f"><input id="iva" inputmode="decimal" autocomplete="off" value=""><span>€</span></div>
+      </div>
+      <div>
+        <label class="lbl" for="tot">Totale, con IVA</label>
+        <div class="fld" id="tot-f"><input id="tot" inputmode="decimal" autocomplete="off" value="{{tot}}"><span>€</span></div>
+      </div>
+      <p class="hint">Scrivi in una casella qualsiasi, calcolo io le altre due.</p>
+    </div>
+    <div id="multi" hidden>
+      <div class="seg sm" id="pin" role="group" aria-label="I prezzi delle righe sono">
+        <button type="button" data-v="net" aria-pressed="{{add}}">Prezzi senza IVA</button>
+        <button type="button" data-v="gross" aria-pressed="{{sub}}">Prezzi con IVA</button>
+      </div>
+      <div class="lines-h" aria-hidden="true"><span>Q.tà</span><span>Prezzo unitario</span><span>IVA</span><span></span></div>
+      <div class="lines" id="lines"></div>
+      <button type="button" class="linkbtn" id="add">+ Aggiungi una riga</button>
+      <p class="hint">Come in fattura, l’IVA si calcola sul totale di ogni aliquota e non riga per riga.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Totale con IVA</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i></div>
+    <dl class="rows" id="rows">
+      <dt class="c1">Imponibile</dt><dd id="r-net">–</dd>
+      <dt class="c2" id="r-vat-l">IVA 22%</dt><dd id="r-vat">–</dd>
+      <dt class="tot">Totale</dt><dd id="r-tot">–</dd>
+    </dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>

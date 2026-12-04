@@ -1,0 +1,100 @@
+<!--meta {
+  "title": "Calcolo IVA 2026 online: aggiungi l'IVA al 22%, 10%, 5% e 4%",
+  "description": "Calcola l'IVA su qualsiasi importo con le aliquote 2026 (22%, 10%, 5%, 4%). Imponibile, IVA e totale subito, con formula ed esempi. Gratis, senza registrazione.",
+  "section": "fisco",
+  "crumbs": [
+    [
+      "Fisco",
+      "/fisco/"
+    ],
+    [
+      "Calcolo IVA",
+      "/calcolo-iva/"
+    ]
+  ],
+  "app": "Calcolo IVA",
+  "updated": "2026-12-04",
+  "scripts": [
+    "/assets/js/iva.js"
+  ],
+  "related": [
+    "scorporo",
+    "fattura",
+    "percentuale"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo IVA 2026</h1>
+<p class="lead">Scrivi l’imponibile, l’IVA o il totale e scegli l’aliquota: calcolo subito gli altri due valori. Per una fattura con più beni e aliquote diverse usa la modalità a più righe.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+{{partial:calc-iva|mode=add|add=true|sub=false|imp=1.000|tot=}}
+{{trust}}
+
+<div class="page"><article class="article">
+<h2 id="come">Come si calcola l’IVA</h2>
+<p>Per aggiungere l’IVA moltiplico l’imponibile per l’aliquota e sommo il risultato all’importo di partenza. In pratica basta moltiplicare l’imponibile per 1 più l’aliquota.</p>
+<p class="formula">IVA = imponibile × aliquota ÷ 100<br>Totale = imponibile × (1 + aliquota ÷ 100)</p>
+<p>Con l’aliquota ordinaria del 22% il moltiplicatore è 1,22. Con il 10% è 1,10, con il 5% è 1,05 e con il 4% è 1,04.</p>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Imponibile</th><th>Aliquota</th><th class="r">IVA</th><th class="r">Totale</th></tr></thead>
+<tbody>
+<tr><td>100,00 €</td><td>22%</td><td class="r">22,00 €</td><td class="r">122,00 €</td></tr>
+<tr><td>1.000,00 €</td><td>10%</td><td class="r">100,00 €</td><td class="r">1.100,00 €</td></tr>
+<tr><td>250,00 €</td><td>4%</td><td class="r">10,00 €</td><td class="r">260,00 €</td></tr>
+<tr><td>2.450,00 €</td><td>22%</td><td class="r">539,00 €</td><td class="r">2.989,00 €</td></tr>
+</tbody></table></div>
+<p>Se invece hai un prezzo che contiene già l’IVA e vuoi sapere quanto vale l’imponibile, ti serve lo <a href="/scorporo-iva/">scorporo IVA</a>.</p>
+
+<h2 id="righe">Fattura con più righe e aliquote diverse</h2>
+<p>Se in una fattura ci sono beni con aliquote diverse, per esempio un pasto al 10% e una bevanda alcolica al 22%, scegli <b>Più righe</b> nel calcolatore. Per ogni riga scrivi quantità, prezzo e aliquota. Puoi indicare i prezzi senza IVA, come in una fattura tra aziende, oppure con IVA inclusa, come su uno scontrino.</p>
+<p>Calcolo l’IVA come la calcola il gestionale di fatturazione: sommo gli imponibili con la stessa aliquota e applico l’IVA sul totale di ciascun gruppo. Arrotondando riga per riga potresti trovare qualche centesimo di differenza.</p>
+
+<h2 id="aliquote">Le aliquote IVA in vigore nel 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Aliquota</th><th>Esempi di beni e servizi</th></tr></thead>
+<tbody>
+<tr><td class="nowrap"><b>22%</b></td><td>Aliquota ordinaria. Abbigliamento, elettronica, mobili, auto, carburanti, bevande alcoliche, servizi professionali di avvocati, consulenti e informatici, pellet. Vale per tutto ciò che la legge non indica tra le aliquote ridotte.</td></tr>
+<tr><td class="nowrap"><b>10%</b></td><td>Bar e ristoranti, alberghi, carne e pesce, zucchero, uova, yogurt, medicinali, energia elettrica e gas per uso domestico (il gas fino a 480 m³ l’anno), interventi di manutenzione sulla casa, assorbenti, pannolini per bambini e latte in polvere.</td></tr>
+<tr><td class="nowrap"><b>5%</b></td><td>Prestazioni socio sanitarie ed educative delle cooperative sociali, basilico, rosmarino e salvia freschi, alcuni trasporti urbani via mare, lago e fiume. Dal 1° luglio 2025 anche oggetti d’arte, d’antiquariato e da collezione.</td></tr>
+<tr><td class="nowrap"><b>4%</b></td><td>Pane, pasta, latte fresco, burro, formaggi, frutta e verdura, olio d’oliva, giornali e libri anche digitali, acquisto della prima casa da impresa, ausili per persone con disabilità.</td></tr>
+<tr><td class="nowrap"><b>0%</b></td><td>Operazioni esenti o non imponibili, per esempio prestazioni sanitarie, servizi bancari e assicurativi, esportazioni. In fattura non si addebita IVA ma va indicata la norma.</td></tr>
+</tbody></table></div>
+<p>L’elenco completo dei beni e servizi ad aliquota ridotta è nella Tabella A allegata al DPR 633/1972. Gli esempi qui sopra sono indicativi: per una tua fattura verifica la voce esatta o chiedi al tuo commercialista.</p>
+
+<h3>Cambi recenti delle aliquote</h3>
+<div class="tw"><table>
+<thead><tr><th>Da quando</th><th>Cosa è cambiato</th></tr></thead>
+<tbody>
+<tr><td class="nowrap">1° luglio 2025</td><td>Oggetti d’arte, d’antiquariato e da collezione passano dal 10 o 22% al 5% (decreto Economia, DL 95/2025).</td></tr>
+<tr><td class="nowrap">1° gennaio 2024</td><td>Assorbenti, pannolini per bambini, latte in polvere e seggiolini auto tornano al 10% dopo un anno al 5%. Il pellet torna al 22% (Legge di bilancio 2024).</td></tr>
+<tr><td class="nowrap">1° gennaio 2027</td><td>Entra in vigore il Testo unico IVA (D.Lgs. 10/2026). Riordina le norme senza cambiare le aliquote.</td></tr>
+</tbody></table></div>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcola l’IVA al 22%?</summary><div><p>Moltiplico l’importo per 0,22 per avere l’IVA, oppure per 1,22 per avere direttamente il totale. Su 500 € l’IVA è 110 € e il totale 610 €.</p></div></details>
+<details><summary>Come si calcola il prezzo con IVA inclusa?</summary><div><p>Moltiplico l’imponibile per 1 più l’aliquota. Con il 22% il totale è imponibile × 1,22, con il 10% è imponibile × 1,10.</p></div></details>
+<details><summary>Qual è la differenza tra imponibile e totale?</summary><div><p>L’imponibile è il valore del bene o servizio senza imposta. Il totale è l’imponibile più l’IVA, cioè quanto paga davvero chi compra.</p></div></details>
+<details><summary>Chi è in regime forfettario deve applicare l’IVA?</summary><div><p>No. Chi è in regime forfettario non addebita l’IVA in fattura e non la detrae sugli acquisti. In fattura va indicata la norma che prevede l’esonero.</p></div></details>
+<details><summary>Posso calcolare l’IVA con un’aliquota estera?</summary><div><p>Sì. Scegli <b>Altra</b> e scrivi l’aliquota, per esempio 19% per la Germania o 20% per la Francia. Il calcolo funziona allo stesso modo.</p></div></details>
+<details><summary>Come trovo l’imponibile se conosco solo l’IVA?</summary><div><p>Divido l’IVA per l’aliquota e moltiplico per 100. Con IVA di 44 € al 22% l’imponibile è 200 €. Nel calcolatore basta scrivere l’importo nella casella IVA.</p></div></details>
+<details><summary>Le aliquote IVA cambiano nel 2027?</summary><div><p>Dal 1° gennaio 2027 si applica il nuovo Testo unico IVA (D.Lgs. 10/2026), che riordina le norme del DPR 633/1972. Ad oggi le aliquote restano 22%, 10%, 5% e 4%. Ricontrollo questa pagina a ogni gennaio.</p></div></details>
+
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1972-10-26;633" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 633</b><span>art. 16 e Tabella A (aliquote IVA), su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-01-19;10" rel="noopener"><span><b>D.Lgs. 19 gennaio 2026, n. 10</b><span>Testo unico IVA in vigore dal 2027, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2025-06-24;95" rel="noopener"><span><b>DL 24 giugno 2025, n. 95</b><span>aliquota 5% per oggetti d’arte e antiquariato, su Normattiva</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/" rel="noopener"><span><b>Agenzia delle Entrate</b><span>istruzioni e circolari sull’IVA</span></span></a></li>
+</ul>
+<p class="small muted">Ultimo controllo delle aliquote il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
