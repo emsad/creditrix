@@ -327,3 +327,110 @@ a.tile:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:transla
 .fld.in input{width:96px;min-height:40px;font-size:18px}
 .pc-r{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--blue);margin:14px 0 2px;font-variant-numeric:tabular-nums;max-width:none}
 .pc-s{font-size:14px;color:var(--mut);margin:0;max-width:none}
+
+/* =========================================================
+   v3 "card morbide" (4 dic 2026): ispirato al riferimento scelto da Fabio.
+   Schede bianche senza filetto con ombra ampia e diffusa, pannello risultato blu pieno,
+   unità di misura in un blocchetto blu attaccato al campo, slider sotto i campi principali.
+   ========================================================= */
+:root{
+  --ink:#1d2033;
+  --ink2:#4a4f68;
+  --mut:#8a90a6;
+  --line:#e9ecf5;
+  --line2:#dde1ee;
+  --r3:32px;
+  --soft:0 2px 6px rgba(36,56,255,.03),0 30px 70px -24px rgba(36,56,160,.16);
+  --glow:0 30px 60px -22px rgba(36,56,255,.55);
+  --grad:linear-gradient(165deg,#2438ff 0%,#3f5bff 55%,#5c78ff 100%);
+}
+h2,h3{color:var(--ink)}
+
+/* calcolatore: due schede separate */
+.calc{background:none;border:0;box-shadow:none;overflow:visible;gap:24px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin:32px 0 16px}
+.calc-in{background:#fff;border-radius:var(--r3);box-shadow:var(--soft);padding:clamp(22px,3.4vw,44px);gap:26px}
+.calc-out{background:var(--grad);border:0!important;border-radius:var(--r3);box-shadow:var(--glow);color:#fff;padding:clamp(22px,3.4vw,40px)}
+@media (max-width:820px){.calc{grid-template-columns:minmax(0,1fr);gap:18px}}
+.lbl{font-size:16px;font-weight:500;color:var(--ink)}
+.hint{color:var(--mut)}
+
+/* campi con unità in blocco blu */
+.fld{border:1px solid var(--line2);border-radius:8px;min-height:52px;padding:0 0 0 16px;overflow:hidden;gap:0}
+.fld:focus-within{box-shadow:0 0 0 4px var(--blue-t)}
+.fld input,.fld select{font-size:19px;min-height:50px;padding-right:12px}
+.fld select{background-position:right 12px center}
+.fld>span{align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:52px;padding:0 14px;background:var(--blue);color:#fff;font-weight:600;font-size:16px}
+.fld.sm{border-radius:8px;padding:0 0 0 12px;min-height:46px}
+.fld.sm>span{min-width:44px;padding:0 12px;font-size:15px}
+.fld.in{padding:0 0 0 10px}
+.fld.in>span{min-width:38px;padding:0 10px}
+
+/* scelte: attiva in blu pieno */
+.seg{background:#f2f4fb;border-radius:10px}
+.seg button{border-radius:8px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 8px 18px -8px rgba(36,56,255,.7)}
+.opts button{border-radius:8px}
+.more{border-top:1px solid var(--line)}
+
+/* slider */
+.rng-w{margin-top:14px}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;margin:0;cursor:pointer;
+  background:linear-gradient(90deg,var(--blue) 0 var(--p,0%),#e7ebf7 var(--p,0%) 100%)}
+.rng:focus-visible{outline:3px solid var(--blue-t);outline-offset:6px}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(36,56,255,.35),inset 0 0 0 6px #fff,inset 0 0 0 10px var(--blue)}
+.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(36,56,255,.35),inset 0 0 0 6px #fff,inset 0 0 0 10px var(--blue)}
+.rng-l{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:10px;font-variant-numeric:tabular-nums}
+
+/* pannello risultato su blu */
+.calc-out .chip{background:rgba(255,255,255,.16);color:#fff}
+.calc-out .big{color:#fff}
+.calc-out .bar{background:rgba(255,255,255,.22)}
+.calc-out .bar .c1{background:#fff}
+.calc-out .bar .c2{background:var(--hi)}
+.calc-out .bar .c3{background:#ff9d5c}
+.calc-out .rows dt{color:rgba(255,255,255,.82)}
+.calc-out .rows dd{color:#fff}
+.calc-out .rows dt::before{border-color:rgba(255,255,255,.45)}
+.calc-out .rows dt.c1::before{background:#fff;border-color:#fff}
+.calc-out .rows dt.c2::before{background:var(--hi);border-color:var(--hi)}
+.calc-out .rows dt.c3::before{background:#ff9d5c;border-color:#ff9d5c}
+.calc-out .rows .tot,.calc-out .rows .tot+dd{border-top-color:rgba(255,255,255,.3);color:#fff}
+.calc-out .say{color:#fff}
+.calc-out .note{color:rgba(255,255,255,.78)}
+.calc-out a{color:#fff}
+.calc-out .legend{color:rgba(255,255,255,.85)}
+.calc-out .chart text{fill:rgba(255,255,255,.75)}
+.calc-out .tw{border-color:rgba(255,255,255,.25)}
+.calc-out table th{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+.calc-out table td{border-color:rgba(255,255,255,.18);color:#fff}
+.calc-out .acts{gap:12px;align-items:center}
+.calc-out .btn{border:0;border-radius:999px;min-height:52px;background:rgba(255,255,255,.16);color:#fff;padding:0 18px}
+.calc-out .btn:hover{background:rgba(255,255,255,.26);color:#fff}
+.calc-out .btn#cp{background:#fff;color:var(--blue);flex:1 1 auto;justify-content:center;font-size:17px;font-weight:700}
+.calc-out .btn#cp:hover{background:#f1f3ff}
+.calc-out .btn#sh,.calc-out .btn#pr{width:52px;padding:0;justify-content:center;font-size:0;gap:0}
+.calc-out .btn#sh svg,.calc-out .btn#pr svg{width:20px;height:20px}
+
+/* schede e superfici del resto del sito */
+.tile{border:0;border-radius:24px;box-shadow:var(--soft);padding:26px}
+a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px rgba(36,56,200,.28)}
+.tile .ex{border-top:1px solid var(--line)}
+.demo{border:0;border-radius:var(--r3);background:var(--grad);box-shadow:var(--glow);color:#fff;padding:32px}
+.demo .chip{background:rgba(255,255,255,.16);color:#fff}
+.demo .big{color:#fff}
+.demo .bar{background:rgba(255,255,255,.22)}
+.demo .bar .c1{background:#fff}
+.demo .bar .c2{background:var(--hi)}
+.demo .row{color:rgba(255,255,255,.82);border-top-color:rgba(255,255,255,.22)}
+.demo .row b{color:#fff}
+.demo span[style]{color:#fff!important}
+.pc{border:0;border-radius:24px;box-shadow:var(--soft);padding:24px 26px}
+.pc:focus-within{box-shadow:0 0 0 4px var(--blue-t),var(--soft)}
+.chartbox{border:0;border-radius:var(--r3);box-shadow:var(--soft)}
+.formula{border:0;background:#f4f6fd;border-radius:16px}
+.tw{border-radius:16px}
+.src a{border-radius:14px}
+.src a:hover{box-shadow:var(--soft)}
+.disc{border-radius:16px;background:#f4f6fd}
+.bigfind input{border-radius:14px;border-color:transparent;box-shadow:var(--soft)}
+@media print{.calc-out{background:#fff;color:#000;box-shadow:none}.calc-out *{color:#000!important}.calc-in{box-shadow:none}}

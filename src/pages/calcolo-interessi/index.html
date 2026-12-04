@@ -38,7 +38,7 @@
     </div>
     <div>
       <label class="lbl" for="cap" id="cap-l">Capitale</label>
-      <div class="fld" id="cap-f"><input id="cap" inputmode="decimal" autocomplete="off" value="10.000"><span>€</span></div>
+      <div class="fld" id="cap-f"><input id="cap" data-range="1000|200000|500" inputmode="decimal" autocomplete="off" value="10.000"><span>€</span></div>
     </div>
 
     <div class="grp" data-k="base">
@@ -48,7 +48,7 @@
       </div>
       <div>
         <label class="lbl" for="rate">Tasso annuo</label>
-        <div class="fld"><input id="rate" inputmode="decimal" autocomplete="off" value="3"><span>%</span></div>
+        <div class="fld"><input id="rate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="3"><span>%</span></div>
         <p class="hint"><button type="button" class="linkbtn" id="legal">Usa il tasso legale 2026, 1,6%</button></p>
       </div>
       <div>
@@ -77,11 +77,11 @@
     <div class="grp" data-k="pac" hidden>
       <div>
         <label class="lbl" for="dep">Versamento ogni mese</label>
-        <div class="fld sm"><input id="dep" inputmode="decimal" autocomplete="off" value="200"><span>€ al mese</span></div>
+        <div class="fld sm"><input id="dep" data-range="0|2000|10" inputmode="decimal" autocomplete="off" value="200"><span>€ al mese</span></div>
       </div>
       <div class="mini">
-        <div><label class="lbl" for="prate">Rendimento annuo</label><div class="fld sm"><input id="prate" inputmode="decimal" autocomplete="off" value="4"><span>%</span></div></div>
-        <div><label class="lbl" for="pyy">Durata</label><div class="fld sm"><input id="pyy" inputmode="numeric" autocomplete="off" value="20"><span>anni</span></div></div>
+        <div><label class="lbl" for="prate">Rendimento annuo</label><div class="fld sm"><input id="prate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="4"><span>%</span></div></div>
+        <div><label class="lbl" for="pyy">Durata</label><div class="fld sm"><input id="pyy" data-range="1|50|1" inputmode="numeric" autocomplete="off" value="20"><span>anni</span></div></div>
       </div>
       <div>
         <label class="lbl" for="infl">Inflazione media prevista</label>

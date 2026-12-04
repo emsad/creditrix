@@ -143,7 +143,9 @@
   $('#reg').innerHTML = Object.keys(REG).map(function (k) { return '<option' + (k === 'Lombardia' ? ' selected' : '') + '>' + k + '</option>'; }).join('');
   C.group($('#from'), function (v) {
     from = v; $('#amt-l').textContent = v === 'ral' ? 'Retribuzione annua lorda (RAL)' : 'Netto che vuoi ricevere ogni mese';
-    $('#amt').value = v === 'ral' ? '30.000' : '1.600'; calc();
+    $('#amt').value = v === 'ral' ? '30.000' : '1.600';
+    if (v === 'ral') C.range($('#amt'), 10000, 150000, 500); else C.range($('#amt'), 800, 6000, 10);
+    calc();
   });
   ['#amt', '#com', '#figli'].forEach(function (s) { $(s).addEventListener('input', calc); });
   ['#mens', '#reg', '#appr', '#con', '#half'].forEach(function (s) { $(s).addEventListener('change', calc); });
@@ -151,7 +153,7 @@
   C.copyBtn($('#cp'), function () { return last; });
 
   var P = C.params();
-  if (P.da === 'netto') { from = 'net'; setPressed($('#from'), 'net'); $('#amt-l').textContent = 'Netto che vuoi ricevere ogni mese'; }
+  if (P.da === 'netto') { from = 'net'; C.range($('#amt'), 800, 6000, 10); setPressed($('#from'), 'net'); $('#amt-l').textContent = 'Netto che vuoi ricevere ogni mese'; }
   if (P.imp) $('#amt').value = P.imp;
   if (P.mens) $('#mens').value = P.mens;
   if (P.regione && REG[P.regione]) $('#reg').value = P.regione;
