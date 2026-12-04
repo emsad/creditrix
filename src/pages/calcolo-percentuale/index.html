@@ -1,0 +1,93 @@
+<!--meta {
+  "title": "Calcolo percentuale online: sconti, aumenti e variazioni",
+  "description": "Calcola subito la percentuale di un numero, che percentuale è un valore, aumenti, sconti, variazione percentuale, prezzo prima dello sconto, ricarico e margine. Con formule ed esempi.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Calcolo percentuale", "/calcolo-percentuale/"]],
+  "app": "Calcolo percentuale",
+  "updated": "2026-12-04",
+  "scripts": ["/assets/js/percentuale.js"],
+  "related": ["iva", "scorporo", "interessi"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo percentuale</h1>
+<p class="lead">Sette calcolatrici in una pagina. Scrivi i numeri nella riga che ti serve e il risultato appare subito, con il passaggio usato.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="pcs" id="calc-pc" aria-label="Calcolatrici di percentuale">
+  <div class="pc" data-f="of">
+    <h2 class="pc-t">Quanto fa una percentuale di un numero</h2>
+    <p class="pc-q">Il <span class="fld in"><input data-i="a" inputmode="decimal" value="22" aria-label="Percentuale"><span>%</span></span> di <span class="fld in"><input data-i="b" inputmode="decimal" value="350" aria-label="Numero"></span> è</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="what">
+    <h2 class="pc-t">Che percentuale è un numero rispetto a un altro</h2>
+    <p class="pc-q"><span class="fld in"><input data-i="a" inputmode="decimal" value="45" aria-label="Parte"></span> è che percentuale di <span class="fld in"><input data-i="b" inputmode="decimal" value="180" aria-label="Totale"></span>?</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="chg">
+    <h2 class="pc-t">Variazione percentuale tra due valori</h2>
+    <p class="pc-q">Da <span class="fld in"><input data-i="a" inputmode="decimal" value="1.200" aria-label="Valore iniziale"></span> a <span class="fld in"><input data-i="b" inputmode="decimal" value="1.380" aria-label="Valore finale"></span> la variazione è</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="up">
+    <h2 class="pc-t">Aumentare un numero di una percentuale</h2>
+    <p class="pc-q"><span class="fld in"><input data-i="b" inputmode="decimal" value="1.500" aria-label="Numero"></span> aumentato del <span class="fld in"><input data-i="a" inputmode="decimal" value="3" aria-label="Percentuale"><span>%</span></span> fa</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="down">
+    <h2 class="pc-t">Calcolare uno sconto</h2>
+    <p class="pc-q">Prezzo <span class="fld in"><input data-i="b" inputmode="decimal" value="89,90" aria-label="Prezzo"><span>€</span></span> scontato del <span class="fld in"><input data-i="a" inputmode="decimal" value="30" aria-label="Sconto"><span>%</span></span> costa</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="orig">
+    <h2 class="pc-t">Prezzo prima dello sconto</h2>
+    <p class="pc-q">Ho pagato <span class="fld in"><input data-i="b" inputmode="decimal" value="63" aria-label="Prezzo pagato"><span>€</span></span> con uno sconto del <span class="fld in"><input data-i="a" inputmode="decimal" value="30" aria-label="Sconto"><span>%</span></span>. Il prezzo pieno era</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="mark">
+    <h2 class="pc-t">Ricarico e margine</h2>
+    <p class="pc-q">Costo <span class="fld in"><input data-i="a" inputmode="decimal" value="40" aria-label="Costo"><span>€</span></span>, prezzo di vendita <span class="fld in"><input data-i="b" inputmode="decimal" value="60" aria-label="Prezzo di vendita"><span>€</span></span></p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<h2 id="come">Come si calcola una percentuale</h2>
+<p>Una percentuale è una frazione con denominatore 100. Il 22% vuol dire 22 parti su 100, cioè 0,22. Quasi tutti i calcoli con le percentuali nascono da questa idea.</p>
+<p class="formula">Percentuale di un numero = numero × percentuale ÷ 100<br>Che percentuale è A di B = A ÷ B × 100<br>Variazione % = (valore finale − valore iniziale) ÷ valore iniziale × 100</p>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Domanda</th><th>Calcolo</th><th class="r">Risultato</th></tr></thead>
+<tbody>
+<tr><td>Il 22% di 350</td><td>350 × 22 ÷ 100</td><td class="r">77</td></tr>
+<tr><td>45 su 180 in percentuale</td><td>45 ÷ 180 × 100</td><td class="r">25%</td></tr>
+<tr><td>Da 1.200 a 1.380</td><td>180 ÷ 1.200 × 100</td><td class="r">+15%</td></tr>
+<tr><td>89,90 € scontato del 30%</td><td>89,90 × 0,70</td><td class="r">62,93 €</td></tr>
+<tr><td>63 € dopo uno sconto del 30%</td><td>63 ÷ 0,70</td><td class="r">90 €</td></tr>
+</tbody></table></div>
+
+<h2 id="sconti">Sconti e aumenti</h2>
+<p>Per applicare uno sconto moltiplico il prezzo per 1 meno lo sconto. Con il 30% il moltiplicatore è 0,70. Per un aumento moltiplico per 1 più la percentuale, quindi con il 3% per 1,03.</p>
+<p>Attenzione agli sconti in sequenza. Uno sconto del 20% seguito da un altro del 10% non fa il 30%. Il prezzo diventa 0,80 × 0,90 = 0,72 volte quello iniziale, quindi lo sconto totale è del 28%.</p>
+<p>Lo stesso vale al contrario. Se un prezzo scende del 50% e poi sale del 50% non torna al valore di partenza: 100 diventa 50 e poi 75.</p>
+
+<h2 id="ricarico">Differenza tra ricarico e margine</h2>
+<p>Il ricarico si calcola sul costo, il margine sul prezzo di vendita. Se compro a 40 € e vendo a 60 €, guadagno 20 €. Il ricarico è 20 ÷ 40 = 50%, il margine è 20 ÷ 60 = 33,33%. Chi confonde i due rischia di sbagliare i listini.</p>
+<p class="formula">Ricarico % = (prezzo − costo) ÷ costo × 100<br>Margine % = (prezzo − costo) ÷ prezzo × 100</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcola la percentuale con la calcolatrice?</summary><div><p>Per il 15% di 80 digita 80 × 15 ÷ 100, oppure 80 × 0,15. Il risultato è 12.</p></div></details>
+<details><summary>Come si calcola la percentuale tra due numeri?</summary><div><p>Dividi la parte per il totale e moltiplica per 100. Su 250 studenti, 60 promossi con lode sono il 60 ÷ 250 × 100 = 24%.</p></div></details>
+<details><summary>Come si calcola uno sconto del 20%?</summary><div><p>Moltiplica il prezzo per 0,80. Su 120 € lo sconto è 24 € e paghi 96 €.</p></div></details>
+<details><summary>Come trovo il prezzo originale da un prezzo scontato?</summary><div><p>Dividi il prezzo scontato per 1 meno lo sconto. Se hai pagato 63 € con il 30% di sconto, il prezzo pieno era 63 ÷ 0,70 = 90 €.</p></div></details>
+<details><summary>Qual è la differenza tra punti percentuali e percentuale?</summary><div><p>Se un tasso passa dal 2% al 3% è salito di 1 punto percentuale, ma in termini relativi è aumentato del 50%. Sono due modi diversi di misurare lo stesso cambiamento.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

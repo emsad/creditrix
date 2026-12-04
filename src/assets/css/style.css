@@ -316,3 +316,14 @@ a.tile:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:transla
 .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;font-size:13px;display:grid;gap:3px;font-variant-numeric:tabular-nums;white-space:nowrap;z-index:5}
 .tip span{color:var(--ink2)}
 .tip i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+/* ---------- calcolatrici in riga (percentuale) ---------- */
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin:28px 0 12px}
+@media (max-width:420px){.pcs{grid-template-columns:minmax(0,1fr)}}
+.pc{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff;box-shadow:0 1px 2px rgba(11,16,32,.04)}
+.pc:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-t)}
+.pc-t{font-size:15px;letter-spacing:-.01em;color:var(--ink2);margin:0 0 12px;font-weight:600}
+.pc-q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:17px;max-width:none}
+.fld.in{display:inline-flex;min-height:44px;padding:0 10px;border-radius:10px;width:auto}
+.fld.in input{width:96px;min-height:40px;font-size:18px}
+.pc-r{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--blue);margin:14px 0 2px;font-variant-numeric:tabular-nums;max-width:none}
+.pc-s{font-size:14px;color:var(--mut);margin:0;max-width:none}

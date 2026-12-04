@@ -1,0 +1,125 @@
+<!--meta {
+  "title": "Calcolo tasse regime forfettario 2026: imposta, INPS e netto",
+  "description": "Calcola le tasse del regime forfettario 2026: imposta sostitutiva 15% o 5%, contributi INPS gestione separata, artigiani e commercianti, coefficienti di redditività per ATECO e netto in tasca.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Calcolo forfettario", "/calcolo-forfettario/"]],
+  "app": "Calcolo tasse regime forfettario",
+  "updated": "2026-12-04",
+  "scripts": ["/assets/js/forfettario.js"],
+  "related": ["fattura", "iva", "stipendio"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo tasse regime forfettario 2026</h1>
+<p class="lead">Scrivi quanto incassi e che lavoro fai. Ti mostro i contributi INPS, l’imposta sostitutiva e quanto ti resta in tasca, all’anno e al mese.</p>
+<p class="upd">Aggiornato il {{updated}} con le aliquote INPS 2026 e la Legge di bilancio 2026</p>
+</div>
+
+<section class="calc" id="calc-ff" aria-label="Calcolatore regime forfettario">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="ric">Ricavi o compensi incassati nell’anno</label>
+      <div class="fld" id="ric-f"><input id="ric" inputmode="decimal" autocomplete="off" value="40.000"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="att">Attività e coefficiente di redditività</label>
+      <div class="fld sm"><select id="att"></select></div>
+    </div>
+    <div>
+      <span class="lbl" id="rate-l">Imposta sostitutiva</span>
+      <div class="seg" id="rate" role="group" aria-labelledby="rate-l">
+        <button type="button" data-v="15" aria-pressed="true">15%</button>
+        <button type="button" data-v="5" aria-pressed="false">5%, nuova attività</button>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="gest">Dove versi i contributi</label>
+      <div class="fld sm"><select id="gest"></select></div>
+    </div>
+    <label class="chk" id="rid-w" hidden><input type="checkbox" id="rid"> Ho chiesto la riduzione del 35% dei contributi</label>
+    <div id="cassa-w" hidden>
+      <label class="lbl" for="cassa">Aliquota della tua cassa</label>
+      <div class="fld sm" style="max-width:160px"><input id="cassa" inputmode="decimal" value="16"><span>%</span></div>
+    </div>
+    <details class="more" id="more">
+      <summary>Spese reali, facoltativo</summary>
+      <div>
+        <label class="lbl" for="spese">Spese dell’attività nell’anno</label>
+        <div class="fld sm"><input id="spese" inputmode="decimal" value=""><span>€</span></div>
+        <p class="hint">Nel forfettario le spese non si scaricano. Se le scrivi le tolgo solo per mostrarti quanto ti resta davvero.</p>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Netto annuo in tasca</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<h2 id="come">Come si calcolano le tasse nel forfettario</h2>
+<p>Nel forfettario non conti le spese vere. Moltiplichi i ricavi per il coefficiente di redditività della tua attività e ottieni il reddito. Da questo togli i contributi previdenziali versati. Su quello che resta paghi l’imposta sostitutiva, che prende il posto di IRPEF, addizionali e IRAP.</p>
+<p class="formula">Reddito = ricavi × coefficiente<br>Imponibile = reddito − contributi versati<br>Imposta = imponibile × 15% (o 5%)<br>Netto = ricavi − contributi − imposta</p>
+
+<h3>Esempio con 40.000 € di compensi da professionista</h3>
+<div class="tw"><table>
+<thead><tr><th>Voce</th><th class="r">Imposta al 15%</th><th class="r">Imposta al 5%</th></tr></thead>
+<tbody>
+<tr><td>Compensi</td><td class="r">40.000,00 €</td><td class="r">40.000,00 €</td></tr>
+<tr><td>Reddito al 78%</td><td class="r">31.200,00 €</td><td class="r">31.200,00 €</td></tr>
+<tr><td>Gestione separata 26,07%</td><td class="r">−8.133,84 €</td><td class="r">−8.133,84 €</td></tr>
+<tr><td>Imponibile</td><td class="r">23.066,16 €</td><td class="r">23.066,16 €</td></tr>
+<tr><td>Imposta sostitutiva</td><td class="r">−3.459,92 €</td><td class="r">−1.153,31 €</td></tr>
+<tr><td><b>Netto annuo</b></td><td class="r"><b>28.406,24 €</b></td><td class="r"><b>30.712,85 €</b></td></tr>
+<tr><td>Netto al mese</td><td class="r">2.367,19 €</td><td class="r">2.559,40 €</td></tr>
+</tbody></table></div>
+
+<h2 id="coefficienti">Coefficienti di redditività per codice ATECO</h2>
+<div class="tw"><table>
+<thead><tr><th>Attività</th><th>Codici ATECO</th><th class="r">Coefficiente</th></tr></thead>
+<tbody>
+<tr><td>Industrie alimentari e delle bevande</td><td>10, 11</td><td class="r">40%</td></tr>
+<tr><td>Commercio all’ingrosso e al dettaglio</td><td>45, 46.2-46.9, 47.1-47.7, 47.9</td><td class="r">40%</td></tr>
+<tr><td>Commercio ambulante di alimenti e bevande</td><td>47.81</td><td class="r">40%</td></tr>
+<tr><td>Commercio ambulante di altri prodotti</td><td>47.82-47.89</td><td class="r">54%</td></tr>
+<tr><td>Costruzioni e attività immobiliari</td><td>41, 42, 43, 68</td><td class="r">86%</td></tr>
+<tr><td>Intermediari del commercio</td><td>46.1</td><td class="r">62%</td></tr>
+<tr><td>Alloggio e ristorazione</td><td>55, 56</td><td class="r">40%</td></tr>
+<tr><td>Professionali, scientifiche, tecniche, sanitarie, istruzione, finanza e assicurazioni</td><td>64-66, 69-75, 85, 86-88</td><td class="r">78%</td></tr>
+<tr><td>Altre attività economiche</td><td>tutti gli altri</td><td class="r">67%</td></tr>
+</tbody></table></div>
+
+<h2 id="inps">Contributi INPS 2026</h2>
+<p>Se sei un professionista senza cassa versi alla Gestione separata il 26,07% del reddito, o il 24% se hai già un’altra copertura previdenziale. Non c’è un minimo da pagare.</p>
+<p>Artigiani e commercianti pagano invece un contributo fisso sul minimale di 18.808 €, anche se guadagnano meno: 4.521,36 € gli artigiani e 4.611,64 € i commercianti. Sul reddito che supera il minimale pagano il 24% (artigiani) o il 24,48% (commercianti), un punto in più oltre 56.224 €. Chi è nel forfettario può chiedere all’INPS di ridurre tutti questi contributi del 35%, ricevendo però meno contributi per la pensione.</p>
+
+<h2 id="requisiti">Chi può stare nel forfettario nel 2026</h2>
+<p>Il limite è di 85.000 € di ricavi l’anno. Se lo superi resti nel regime fino a fine anno e passi all’ordinario dall’anno dopo. Se superi 100.000 € esci subito e applichi l’IVA dalla fattura che supera la soglia. Per il 2026 non puoi entrare se hai avuto redditi da lavoro dipendente o da pensione oltre 35.000 € nell’anno prima.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quando spetta l’aliquota del 5%?</summary><div><p>Per i primi cinque anni di una nuova attività, se nei tre anni prima non hai svolto attività d’impresa o di lavoro autonomo e la nuova attività non prosegue quella di prima come dipendente. Se rilevi un’attività di altri, i ricavi dell’anno prima non devono superare 85.000 €.</p></div></details>
+<details><summary>I contributi si deducono nell’anno in cui li pago?</summary><div><p>Sì, conta il principio di cassa. Si deducono i contributi pagati nell’anno, quindi di solito il saldo dell’anno prima e gli acconti di quello in corso. Per semplicità il calcolatore usa quelli dell’anno, che a regime è una buona stima.</p></div></details>
+<details><summary>Devo mettere l’IVA in fattura?</summary><div><p>No. Nel forfettario non addebiti l’IVA e non la detrai sugli acquisti. Sopra 77,47 € metti una marca da bollo da 2 €, che puoi addebitare al cliente.</p></div></details>
+<details><summary>Le spese che sostengo non contano?</summary><div><p>Non si scaricano: il coefficiente di redditività serve proprio a stimare le spese in modo forfettario. Se le tue spese reali superano quella stima, il regime ordinario potrebbe convenirti.</p></div></details>
+<details><summary>Quando si pagano imposta e contributi?</summary><div><p>Con il modello F24, a saldo e acconto: il 30 giugno per il saldo dell’anno prima e il primo acconto, il 30 novembre per il secondo acconto. Gli artigiani e i commercianti pagano i contributi fissi in quattro rate, a maggio, agosto, novembre e febbraio.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190" rel="noopener"><span><b>Legge 23 dicembre 2014, n. 190, art. 1, commi 54-89</b><span>regime forfettario e allegato 4 con i coefficienti</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199" rel="noopener"><span><b>Legge 30 dicembre 2025, n. 199</b><span>Legge di bilancio 2026, limite di 35.000 € per i redditi da lavoro dipendente</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/portale/regime-forfetario" rel="noopener"><span><b>Agenzia delle Entrate</b><span>scheda sul regime forfetario</span></span></a></li>
+<li><a href="https://www.inps.it/" rel="noopener"><span><b>INPS</b><span>circolari 2026 su Gestione separata, artigiani e commercianti</span></span></a></li>
+</ul>
+<p class="small muted">Regole e aliquote controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

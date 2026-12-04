@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "3",
+  "version": "4",
   "categories": [
     {
       "key": "fisco",
@@ -64,12 +64,13 @@
     {
       "key": "forfettario",
       "cat": "fisco",
-      "live": false,
+      "live": true,
       "url": "/calcolo-forfettario/",
-      "name": "Calcolo tasse forfettario",
+      "name": "Calcolo tasse regime forfettario 2026",
       "short": "Forfettario",
-      "desc": "Imposta sostitutiva e contributi INPS",
-      "kw": "partita iva tasse imposta sostitutiva inps"
+      "desc": "Imposta sostitutiva 15% o 5%, contributi INPS e netto in tasca",
+      "kw": "partita iva forfettario tasse imposta sostitutiva inps gestione separata artigiani commercianti coefficiente redditività netto",
+      "ex": "40.000 € di ricavi da professionista → <em>28.406 € netti</em>"
     },
     {
       "key": "tfr",
@@ -85,12 +86,13 @@
     {
       "key": "stipendio",
       "cat": "lavoro",
-      "live": false,
+      "live": true,
       "url": "/calcolo-stipendio-netto/",
-      "name": "Calcolo stipendio netto",
+      "name": "Calcolo stipendio netto 2026",
       "short": "Stipendio netto",
-      "desc": "Dal lordo annuo al netto in busta paga",
-      "kw": "busta paga netto lordo ral"
+      "desc": "Dalla RAL al netto in busta paga, con addizionali e cuneo fiscale",
+      "kw": "stipendio netto busta paga lordo netto ral mensile cuneo fiscale addizionale regionale comunale irpef dipendente calcolo lordo da netto",
+      "ex": "RAL 30.000 € in Lombardia → circa <em>1.670 € al mese</em>"
     },
     {
       "key": "interessi",
@@ -106,22 +108,24 @@
     {
       "key": "percentuale",
       "cat": "utility",
-      "live": false,
+      "live": true,
       "url": "/calcolo-percentuale/",
       "name": "Calcolo percentuale",
       "short": "Percentuale",
-      "desc": "Percentuali, sconti e variazioni",
-      "kw": "sconto per cento"
+      "desc": "Percentuali, sconti, aumenti, variazioni, ricarico e margine",
+      "kw": "percentuale per cento sconto aumento variazione ricarico margine calcolatrice percentuali",
+      "ex": "Il 22% di 350 € = <em>77,00 €</em>"
     },
     {
       "key": "giorni",
       "cat": "utility",
-      "live": false,
+      "live": true,
       "url": "/calcolo-giorni-tra-date/",
-      "name": "Giorni tra due date",
+      "name": "Calcolo giorni tra due date",
       "short": "Giorni tra due date",
-      "desc": "Conta i giorni tra due date",
-      "kw": "date differenza calendario"
+      "desc": "Giorni di calendario e lavorativi, con le festività italiane",
+      "kw": "giorni tra due date differenza date giorni lavorativi festivi calendario aggiungere giorni scadenza",
+      "ex": "Dal 1/1 al 31/12/2026 → <em>254 giorni lavorativi</em>"
     }
   ]
 }

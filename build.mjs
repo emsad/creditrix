@@ -73,7 +73,7 @@ function schema(p) {
       '@type': 'WebApplication', name: p.app, url: abs(p.url), applicationCategory: 'FinanceApplication',
       operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-      dateModified: p.updated, author: { '@type': 'Person', name: site.owner }
+      dateModified: p.updated, author: { '@type': 'Person', name: site.owner, url: site.url + '/metodologia/' }
     });
   }
   const faqs = [...p.body.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>\s*<\/details>/g)];
