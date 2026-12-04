@@ -587,8 +587,8 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
 @media (max-width:700px){.is-hub .feat{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- v3.6 link nel testo ---------- */
-:where(.article,.prose,.faq,.phead,.sec,.hint,.note,.small,.disc) a:not(.btn):not([class]){color:var(--blue);font-weight:600;text-decoration:none;
+:where(.article p,.article ul:not(.src) li,.article ol li,.prose p,.prose li,.faq p,.phead p,.sec>p,p.hint,p.note,p.disc)>a:not([class]){color:var(--blue);font-weight:600;text-decoration:none;
   background:linear-gradient(90deg,rgba(36,56,255,.16),rgba(92,120,255,.16)) no-repeat 0 100%/100% .32em;padding:0 1px;border-radius:2px;
   transition:background-size .2s ease,color .2s}
-:where(.article,.prose,.faq,.phead,.sec,.hint,.note,.small,.disc) a:not(.btn):not([class]):hover{background-size:100% 100%;color:var(--blue-d)}
+:where(.article p,.article ul:not(.src) li,.article ol li,.prose p,.prose li,.faq p,.phead p,.sec>p,p.hint,p.note,p.disc)>a:not([class]):hover{background-size:100% 100%;color:var(--blue-d)}
 .calc-out .note a,.calc-out .say a{color:#fff;background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3))}
