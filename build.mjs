@@ -109,6 +109,26 @@ function grid(keys) {
     return tile(c);
   }).join('')}</div>`;
 }
+
+// ---------- icone animate per la home ----------
+const IC = {
+  iva: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="a-slash" d="M34 12 14 36"/><circle class="a-pop" cx="15" cy="15" r="5"/><circle class="a-pop a-d2" cx="33" cy="33" r="5"/></svg>`,
+  stipendio: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="14" width="36" height="24" rx="5"/><path d="M6 21h36"/><g class="a-rise"><circle cx="34" cy="30" r="3" fill="currentColor" stroke="none"/></g><path class="a-slide" d="M12 8h22" stroke-linecap="round"/></svg>`,
+  forfettario: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path class="a-write" d="M18 24h14M18 31h10"/></svg>`,
+  percentuale: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path class="a-spin" d="M24 24V8a16 16 0 0 1 15.2 11z" fill="currentColor" stroke="none"/></svg>`,
+  fattura: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h28v36l-5-3-5 3-4-3-4 3-5-3-5 3z"/><path d="M17 16h14M17 23h14"/><path class="a-pop" d="M24 29v6"/></svg>`,
+  giorni: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><rect class="a-tick" x="14" y="25" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg>`,
+  tfr: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32"/><path class="a-grow" d="M14 34V24M24 34V16M34 34V10"/></svg>`,
+  interessi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="a-draw" d="M6 38c10 0 14-4 20-12s10-14 16-16"/><path d="M34 10h8v8"/></svg>`,
+  scorporo: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 24h28"/><circle class="a-pop" cx="24" cy="14" r="3" fill="currentColor"/><circle class="a-pop a-d2" cx="24" cy="34" r="3" fill="currentColor"/></svg>`
+};
+function feat(keys) {
+  return `<div class="feat">${keys.map(k => {
+    const c = site.calculators.find(x => x.key === k);
+    if (!c) throw new Error('Calcolatore sconosciuto ' + k);
+    return `<a class="fcard" href="${c.url}"><span class="fic">${IC[k] || ''}</span><span class="cat">${catName(c.cat)}</span><b>${c.name}</b><span class="d">${c.desc}</span>${c.ex ? `<span class="ex">${c.ex}</span>` : ''}<span class="go">Calcola ora →</span></a>`;
+  }).join('')}</div>`;
+}
 function catList(key) { return grid(site.calculators.filter(c => c.cat === key).map(c => c.key)); }
 function side(p, body) {
   const toc = [...body.matchAll(/<h2 id="([\w-]+)">(.*?)<\/h2>/g)].map(m => `<li><a href="#${m[1]}">${strip(m[2])}</a></li>`).join('');
@@ -136,6 +156,7 @@ function render(body, p) {
     .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
     .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
     .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => grid(k.split(',')))
+    .replace(/\{\{feat:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
     .replace(/\{\{category:([\w-]+)\}\}/g, (_, k) => catList(k))
     .replace(/\{\{trust\}\}/g, TRUST)
     .replace(/\{\{copy\}\}/g, COPY)
