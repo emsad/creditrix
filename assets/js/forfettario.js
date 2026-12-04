@@ -74,6 +74,10 @@
     if (x.fix && x.red < MIN) w.push('Con il reddito sotto il minimale paghi comunque il contributo fisso di ' + C.eur(x.fix) + '.');
     w.push('Ho considerato deducibili i contributi dell’anno. In realtà si deducono quelli pagati nell’anno, spesso il saldo dell’anno prima.');
     $('#r-note').textContent = w.join(' ');
+    C.next('Metti da parte circa ' + C.eur(load / 12, 0) + ' al mese per imposta e contributi, così a giugno e novembre non ti trovi scoperto.', [
+      { t: 'Quanto mettere in fattura?', d: 'Fattura in forfettario con rivalsa o cassa e bollo', u: '/calcolo-fattura/' + C.q({ regime: 'forf', cassa: o.g === 'gs' || o.g === 'gs24' ? 'gs' : o.g === 'cassa' ? 'x' + cassa : 'none' }) },
+      { t: 'E se fossi dipendente?', d: 'Netto in busta paga con una RAL di ' + C.eur(ric, 0), u: '/calcolo-stipendio-netto/' + C.q({ imp: C.num(ric, 0) }) },
+      { t: 'Quanti giorni mancano alla scadenza?', d: 'Conta i giorni fino al 30 giugno o al 30 novembre', u: '/calcolo-giorni-tra-date/' }]);
     last = 'Ricavi ' + C.eur(ric, 0) + ' · Contributi ' + C.eur(x.inps, 0) + ' · Imposta ' + rate + '% ' + C.eur(x.tax, 0) + ' · Netto ' + C.eur(x.net, 0);
     C.state({ ricavi: $('#ric').value.trim(), attivita: at[0] === '78' ? '' : at[0], aliquota: rate === '15' ? '' : rate,
       gestione: o.g === 'gs' ? '' : o.g, riduzione: o.rid && !$('#rid-w').hidden ? 'si' : '', cassa: o.g === 'cassa' ? $('#cassa').value.trim() : '', spese: sp ? $('#spese').value.trim() : '' });

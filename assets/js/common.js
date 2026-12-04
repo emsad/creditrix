@@ -202,5 +202,23 @@
     if (a.closest('#mnav')) return track('menu-mobile', { verso: dest });
     if (/^mailto:/.test(href)) return track('email', { da: location.pathname });
   }, true);
-  window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll };
+  /* Box "E adesso?": passi successivi in base al risultato, con link che aprono il calcolatore già compilato */
+  function q(o) { var s = []; Object.keys(o).forEach(function (k) { if (o[k] !== '' && o[k] != null) s.push(k + '=' + encodeURIComponent(o[k])); }); return s.length ? '?' + s.join('&') : ''; }
+  function next(lead, items) {
+    var box = document.getElementById('next');
+    if (!box) {
+      var sec = document.querySelector('section.calc, .pcs');
+      if (!sec) return;
+      box = document.createElement('aside'); box.id = 'next'; box.className = 'next'; box.setAttribute('aria-label', 'E adesso?');
+      sec.parentNode.insertBefore(box, sec.nextSibling);
+    }
+    if (!items || !items.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    box.innerHTML = '<div class="next-h"><b>E adesso?</b>' + (lead ? '<p>' + esc(lead) + '</p>' : '') + '</div><div class="next-l">' +
+      items.map(function (i) { return '<a class="next-i" href="' + i.u + '"><b>' + esc(i.t) + '</b><span>' + esc(i.d) + '</span><i aria-hidden="true">→</i></a>'; }).join('') + '</div>';
+  }
+  document.addEventListener('click', function (e) { var a = e.target.closest('.next-i'); if (a) track('e-adesso', { verso: a.getAttribute('href').split('?')[0], da: location.pathname }); }, true);
+
+  window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll, next: next, q: q };
 })();

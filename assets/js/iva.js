@@ -63,6 +63,12 @@
     var st = { al: rateSel === 'x' ? $('#rx').value : rateSel };
     st[src] = raw.trim();
     C.state(st);
+    var rr = rateSel === 'x' ? $('#rx').value : rateSel;
+    C.next(sub ? 'L’imponibile è ' + C.eur(net) + '. Ecco cosa ti può servire adesso.' : 'Il totale con IVA è ' + C.eur(tot) + '. Ecco cosa ti può servire adesso.', [
+      sub ? { t: 'Rifai il conto al contrario', d: 'Aggiungi l’IVA a ' + C.eur(net), u: '/calcolo-iva/' + C.q({ imp: C.num(net), al: rr }) }
+          : { t: 'Hai un prezzo con IVA inclusa?', d: 'Scorpora l’IVA e trova l’imponibile', u: '/scorporo-iva/' + C.q({ tot: C.num(tot), al: rr }) },
+      { t: 'Devi emettere fattura come professionista?', d: 'Aggiungo cassa, ritenuta d’acconto e bollo', u: '/calcolo-fattura/' + C.q({ imp: C.num(net) }) },
+      { t: 'Vuoi applicare uno sconto?', d: 'Calcola sconti, ricarico e margine', u: '/calcolo-percentuale/#sconti' }]);
   }
 
   /* ---- più righe ---- */

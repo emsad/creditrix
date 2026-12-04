@@ -66,6 +66,10 @@
       ['Settimane', nf(Math.floor(days / 7)) + ' e ' + days % 7 + ' gg'], ['Anni, mesi e giorni', ymd], ['Ore', nf(days * 24)]
     ], (sign < 0 ? 'Le date erano invertite, le ho scambiate. ' : '') + 'Dal ' + fmt(a) + ' al ' + fmt(b) + ' ci sono ' + nf(days) + ' giorni' + (incl ? ', contando anche l’ultimo' : '') + ', di cui ' + nf(work) + ' lavorativi.');
     last = 'Dal ' + fmt(a) + ' al ' + fmt(b) + ': ' + days + ' giorni, ' + work + ' lavorativi';
+    C.next('Ecco cosa puoi calcolare con queste date.', [
+      { t: 'Interessi legali in questo periodo', d: 'Su un credito o un deposito, con i tassi in vigore', u: '/calcolo-interessi/' + C.q({ calcolo: 'legal', dal: s1, al: s2 }) },
+      { t: 'TFR maturato in questo periodo', d: 'Liquidazione lorda e netta', u: '/calcolo-tfr/' },
+      { t: 'Che percentuale dell’anno è?', d: 'Calcola percentuali e proporzioni', u: '/calcolo-percentuale/' }]);
     C.state({ dal: s1, al: s2, fine: incl ? 'si' : '', sabato: o.sat ? 'si' : '', festivi: o.hol ? '' : 'no', patrono: o.pd && o.pm ? o.pd + '-' + o.pm : '' });
   }
 

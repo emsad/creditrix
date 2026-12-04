@@ -116,6 +116,11 @@
     var o = { reg: $('#reg').value, com: com, appr: $('#appr').checked, con: $('#con').checked, figli: nf, half: $('#half').checked };
     var x = from === 'ral' ? compute(a, o) : inverse(a * mens, o);
     var m = x.net / mens;
+    var tfrY = x.ral / 13.5 - x.ral * 0.005;
+    C.next('Oltre allo stipendio ogni anno maturi circa ' + C.eur(tfrY, 0) + ' di TFR lordo.', [
+      { t: 'Quanto TFR ho maturato?', d: 'TFR lordo e netto con la tua RAL e gli anni di lavoro', u: '/calcolo-tfr/' + C.q({ ral: C.num(x.ral, 0) }) },
+      { t: 'E con la partita IVA?', d: 'Netto nel forfettario con ricavi di ' + C.eur(x.ral, 0), u: '/calcolo-forfettario/' + C.q({ ricavi: C.num(x.ral, 0) }) },
+      { t: 'Ti hanno offerto un aumento?', d: 'Calcola la variazione percentuale', u: '/calcolo-percentuale/#calc-pc' }]);
     $('#r-k').textContent = from === 'ral' ? 'Stipendio netto al mese' : 'RAL necessaria';
     $('#r-big').textContent = from === 'ral' ? C.eur(m, 0) : C.eur(x.ral, 0);
     var rows = [['c1', 'Retribuzione annua lorda', x.ral], ['c3', 'Contributi INPS ' + (o.appr ? '5,84%' : '9,19%'), -x.inps], ['', 'Reddito imponibile', x.r],
