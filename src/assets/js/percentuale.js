@@ -4,6 +4,10 @@
   var C = window.CX;
   var root = document.getElementById('calc-pc');
   if (!root) return;
+  C.next('Le percentuali servono spesso con prezzi e tasse.', [
+    { t: 'Aggiungi l’IVA a un prezzo', d: '22%, 10%, 5% o 4%', u: '/calcolo-iva/' },
+    { t: 'Togli l’IVA da un prezzo', d: 'Scorporo dal prezzo ivato', u: '/scorporo-iva/' },
+    { t: 'Quanto rende un capitale?', d: 'Interessi semplici e composti', u: '/calcolo-interessi/' }]);
   function n(x, d) { d = d === undefined ? 2 : d; var s = C.num(x, d); return d ? s.replace(/,?0+$/, '') : s; }
   function money(card) { return !!card.querySelector('.fld span') && card.querySelector('.fld span').textContent === '€'; }
 
