@@ -434,3 +434,23 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
 .disc{border-radius:16px;background:#f4f6fd}
 .bigfind input{border-radius:14px;border-color:transparent;box-shadow:var(--soft)}
 @media print{.calc-out{background:#fff;color:#000;box-shadow:none}.calc-out *{color:#000!important}.calc-in{box-shadow:none}}
+
+/* ---------- v3.1 pagine calcolatore: titolo grande, titoli sfumati, footer a card ---------- */
+.is-calc .phead{max-width:none}
+.is-calc h1{font-size:clamp(44px,7.2vw,88px);line-height:.98;letter-spacing:-.05em;margin-bottom:22px;max-width:16ch}
+.is-calc .page h2,.is-calc .page h3,.is-calc .chartbox .ch-t{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:fit-content;max-width:100%}
+.is-calc .article h2{font-size:clamp(28px,3.4vw,38px);margin-top:104px;padding-bottom:2px}
+.is-calc .article h2:first-child{margin-top:72px}
+.is-calc .article h3{font-size:22px;margin-top:40px}
+.is-calc .side{margin-top:72px}
+.is-calc .side h2{background:none;-webkit-text-fill-color:currentColor;color:var(--mut)}
+.is-calc .slot{margin:72px 0}
+.is-calc .ftr{margin:120px max(2vw,12px) max(2vw,12px);border:0;border-radius:var(--r3);background:var(--grad);box-shadow:var(--glow);color:#fff}
+.is-calc .ftr h2{color:#fff;background:none;-webkit-text-fill-color:#fff}
+.is-calc .ftr a{color:rgba(255,255,255,.85)}
+.is-calc .ftr a:hover{color:#fff}
+.is-calc .ftr .brand p,.is-calc .ftr .id{color:rgba(255,255,255,.75)}
+.is-calc .ftr .id{border-top-color:rgba(255,255,255,.25)}
+.is-calc .ftr .logo{color:#fff}
+.is-calc .ftr .logo svg rect:first-child{fill:#fff}
+.is-calc .ftr .logo svg rect+rect{fill:var(--blue)}

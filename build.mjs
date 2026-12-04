@@ -171,7 +171,7 @@ ${robots}
 <link rel="stylesheet" href="/assets/css/style.css?v=${site.version}">
 ${schema(p)}
 </head>
-<body>
+<body${p.app ? ' class="is-calc"' : ''}>
 ${header(p)}
 <main id="main"><div class="wrap">
 ${render(p.body, p).replace('{{crumbs}}', crumbs(p))}
