@@ -4,7 +4,8 @@
   'use strict';
   var C = window.CX, $ = function (s) { return document.querySelector(s); };
   if (!$('#calc-gg')) return;
-  var DAY = 864e5, kind = 'diff', unit = 'cal', last = '';
+  var WF = $('#calc-gg').dataset.focus === 'work';
+  var DAY = 864e5, kind = 'diff', unit = WF ? 'work' : 'cal', last = '';
   var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   var GG = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 
@@ -61,16 +62,20 @@
     if (D < 0) { M--; D += new Date(Date.UTC(y.getUTCFullYear(), y.getUTCMonth(), 0)).getUTCDate(); }
     if (M < 0) { Y--; M += 12; }
     var ymd = [Y ? Y + (Y === 1 ? ' anno' : ' anni') : '', M ? M + (M === 1 ? ' mese' : ' mesi') : '', D ? D + (D === 1 ? ' giorno' : ' giorni') : ''].filter(Boolean).join(', ') || '0 giorni';
-    out('Giorni di calendario', nf(days), [
+    if (WF) out('Giorni lavorativi', nf(work), [
+      ['Giorni di calendario', nf(days)], ['Sabati e domeniche' + (o.sat ? ' (solo domeniche)' : ''), nf(we)], ['Festività in giorni feriali', nf(hol)],
+      ['Ore lavorative, 8 al giorno', nf(work * 8)], ['Settimane lavorative', nf(Math.floor(work / (o.sat ? 6 : 5))) + ' e ' + work % (o.sat ? 6 : 5) + ' gg']
+    ], (sign < 0 ? 'Le date erano invertite, le ho scambiate. ' : '') + 'Dal ' + fmt(a) + ' al ' + fmt(b) + ' ci sono ' + nf(work) + ' giorni lavorativi su ' + nf(days) + ' giorni di calendario' + (incl ? ', contando entrambe le date.' : ', senza contare il giorno iniziale.'));
+    else out('Giorni di calendario', nf(days), [
       ['Giorni lavorativi', nf(work), 'c2'], ['Sabati e domeniche' + (o.sat ? ' (solo domeniche)' : ''), nf(we)], ['Festività in giorni feriali', nf(hol)],
       ['Settimane', nf(Math.floor(days / 7)) + ' e ' + days % 7 + ' gg'], ['Anni, mesi e giorni', ymd], ['Ore', nf(days * 24)]
     ], (sign < 0 ? 'Le date erano invertite, le ho scambiate. ' : '') + 'Dal ' + fmt(a) + ' al ' + fmt(b) + ' ci sono ' + nf(days) + ' giorni' + (incl ? ', contando anche l’ultimo' : '') + ', di cui ' + nf(work) + ' lavorativi.');
     last = 'Dal ' + fmt(a) + ' al ' + fmt(b) + ': ' + days + ' giorni, ' + work + ' lavorativi';
     C.next('Ecco cosa puoi calcolare con queste date.', [
-      { t: 'Interessi legali in questo periodo', d: 'Su un credito o un deposito, con i tassi in vigore', u: '/calcolo-interessi/' + C.q({ calcolo: 'legal', dal: s1, al: s2 }) },
+      { t: 'Interessi legali in questo periodo', d: 'Su un credito o un deposito, con i tassi in vigore', u: '/calcolo-interessi-legali/' + C.q({ dal: s1, al: s2 }) },
       { t: 'TFR maturato in questo periodo', d: 'Liquidazione lorda e netta', u: '/calcolo-tfr/' },
       { t: 'Che percentuale dell’anno è?', d: 'Calcola percentuali e proporzioni', u: '/calcolo-percentuale/' }]);
-    C.state({ dal: s1, al: s2, fine: incl ? 'si' : '', sabato: o.sat ? 'si' : '', festivi: o.hol ? '' : 'no', patrono: o.pd && o.pm ? o.pd + '-' + o.pm : '' });
+    C.state({ dal: s1, al: s2, fine: WF ? (incl ? '' : 'no') : (incl ? 'si' : ''), sabato: o.sat ? 'si' : '', festivi: o.hol ? '' : 'no', patrono: o.pd && o.pm ? o.pd + '-' + o.pm : '' });
   }
 
   function calcAdd() {
@@ -92,7 +97,7 @@
     out('Data ' + (sg > 0 ? 'di arrivo' : 'di partenza'), x.getUTCDate() + ' ' + MESI[x.getUTCMonth()] + ' ' + x.getUTCFullYear(), rows,
       (sg > 0 ? 'Aggiungendo ' : 'Togliendo ') + nf(n) + ' giorni ' + (unit === 'cal' ? 'di calendario' : 'lavorativi') + ' a ' + fmt(a) + ' arrivo a ' + fmt(t) + '.', note);
     last = fmt(a) + (sg > 0 ? ' + ' : ' − ') + n + ' giorni ' + (unit === 'cal' ? 'di calendario' : 'lavorativi') + ' = ' + fmt(t);
-    C.state({ calcolo: 'scadenza', da: s0, giorni: n, op: sg < 0 ? 'meno' : '', tipo: unit === 'work' ? 'lavorativi' : '', sabato: o.sat ? 'si' : '', festivi: o.hol ? '' : 'no', patrono: o.pd && o.pm ? o.pd + '-' + o.pm : '' });
+    C.state({ calcolo: 'scadenza', da: s0, giorni: n, op: sg < 0 ? 'meno' : '', tipo: unit === 'work' ? (WF ? '' : 'lavorativi') : (WF ? 'calendario' : ''), sabato: o.sat ? 'si' : '', festivi: o.hol ? '' : 'no', patrono: o.pd && o.pm ? o.pd + '-' + o.pm : '' });
   }
 
   function calc() { if (kind === 'diff') calcDiff(); else calcAdd(); }
@@ -122,11 +127,12 @@
 
   var now = new Date(); $('#d0').value = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   var P = C.params();
-  if (P.dal) $('#d1').value = P.dal; if (P.al) $('#d2').value = P.al; if (P.fine) $('#incl').checked = true;
+  if (P.dal) $('#d1').value = P.dal; if (P.al) $('#d2').value = P.al; if (P.fine === 'si') $('#incl').checked = true; if (P.fine === 'no') $('#incl').checked = false;
   if (P.sabato) $('#sat').checked = true; if (P.festivi === 'no') $('#hol').checked = false;
   if (P.patrono) { var pp = P.patrono.split('-'); $('#patd').value = pp[0]; $('#patm').value = pp[1]; }
   if (P.da) $('#d0').value = P.da; if (P.giorni) $('#nn').value = P.giorni; if (P.op === 'meno') $('#sign').value = '-1';
   if (P.tipo === 'lavorativi') { unit = 'work'; setPressed($('#unit'), 'work'); }
+  if (P.tipo === 'calendario') { unit = 'cal'; setPressed($('#unit'), 'cal'); }
   setKind(P.calcolo === 'scadenza' ? 'add' : 'diff');
   window.CX.giorni = { easter: easter, holidays: holidays };
 })();

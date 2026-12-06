@@ -109,7 +109,7 @@
     C.next(forf ? 'Nel forfettario su questo compenso pagherai imposta sostitutiva e contributi. Scopri quanto ti resta davvero.' : 'Se il cliente paga in ritardo ti spettano gli interessi. Ecco cosa ti può servire adesso.', [
       forf ? { t: 'Quanto mi resta dopo tasse e contributi?', d: 'Calcola imposta, INPS e netto nel forfettario', u: '/calcolo-forfettario/' }
            : { t: 'Ti converrebbe il forfettario?', d: 'Calcola imposta al 15% o 5% e contributi', u: '/calcolo-forfettario/' },
-      cli === 'priv' ? { t: 'Il cliente non ha pagato?', d: 'Calcola gli interessi legali su ' + C.eur(r.tot), u: '/calcolo-interessi/' + C.q({ calcolo: 'legal', capitale: C.num(r.tot) }) }
+      cli === 'priv' ? { t: 'Il cliente non ha pagato?', d: 'Calcola gli interessi legali su ' + C.eur(r.tot), u: '/calcolo-interessi-legali/' + C.q({ capitale: C.num(r.tot) }) }
                      : { t: 'Il cliente paga in ritardo?', d: 'Calcola gli interessi di mora su ' + C.eur(r.tot), u: '/calcolo-interessi-moratori/' + C.q({ imp: C.num(r.tot) }) },
       { t: 'Ti serve solo togliere l’IVA da un totale?', d: 'Scorporo IVA veloce', u: '/scorporo-iva/' }]);
     C.state({ da: from, imp: $('#amt').value.trim(), regime: reg, cassa: cv === 'x' ? 'x' + $('#kx').value : (cv.split('|')[1] || cv), cliente: cli, iva: o.iva === 22 ? '' : o.iva, rivalsa: gs && !o.riv ? 'no' : '', bollo: o.bol ? '' : 'no', spese: sp ? $('#spese').value.trim() : '', spesegen: o.sg ? '' : (avv ? 'no' : '') });

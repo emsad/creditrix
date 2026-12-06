@@ -142,7 +142,7 @@
       return '<tr><td>' + r[0] + '</td><td class="r">' + r[1] + '</td><td class="r"><input class="ry' + (ralY[r[0]] !== undefined ? ' set' : '') + '" data-y="' + r[0] + '" inputmode="decimal" aria-label="RAL ' + r[0] + '" value="' + C.num(r[2], 0) + '"></td><td class="r">' + (r[0] >= fp ? 'fondo pens.' : C.eur(r[3])) + '</td><td class="r">' + C.num(r[4], 3) + '%</td><td class="r">' + C.eur(r[5]) + '</td><td class="r">' + C.eur(r[6]) + (r[7] ? '<br><span class="small muted">anticipo −' + C.eur(r[7]) + '</span>' : '') + '</td></tr>';
     }).join('');
     C.next('Il TFR spetta alla fine del rapporto. Se arriva in ritardo puoi chiedere gli interessi legali da quando era dovuto.', [
-      { t: 'Il TFR non è ancora arrivato?', d: 'Calcola gli interessi legali su ' + C.eur(net), u: '/calcolo-interessi/' + C.q({ calcolo: 'legal', capitale: C.num(net) }) },
+      { t: 'Il TFR non è ancora arrivato?', d: 'Calcola gli interessi legali su ' + C.eur(net), u: '/calcolo-interessi-legali/' + C.q({ capitale: C.num(net) }) },
       { t: 'Quanti giorni di ritardo?', d: 'Conta i giorni dalla fine del rapporto a oggi', u: '/calcolo-giorni-tra-date/' },
       { t: 'Quanto prenderai nel nuovo lavoro?', d: 'Netto mensile dalla RAL', u: '/calcolo-stipendio-netto/' }]);
     last = 'TFR lordo ' + C.eur(gross) + (A ? ' · Anticipi ' + C.eur(A) : '') + ' · Imposta sostitutiva ' + C.eur(tSost) + ' · IRPEF stimata ' + C.eur(tIrpef) + ' · TFR netto ' + C.eur(net);

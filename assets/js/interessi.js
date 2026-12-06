@@ -5,6 +5,7 @@
   'use strict';
   var C = window.CX, $ = function (s) { return document.querySelector(s); };
   if (!$('#calc-int')) return;
+  var ONLY = $('#calc-int').dataset.only || '';
   var kind = 'base', mode = 'simple', tax = 0, last = '';
   var N = { 1: 'annuale', 2: 'semestrale', 4: 'trimestrale', 12: 'mensile', 365: 'giornaliera' };
   /* [data di inizio, tasso %], dalla più vecchia */
@@ -181,10 +182,10 @@
     var st = kind === 'base' ? calcBase(cap) : kind === 'legal' ? calcLegal(cap) : calcPac(cap);
     if (!st) return;
     C.next(kind === 'legal' ? 'Per un credito tra imprese o con la pubblica amministrazione possono spettare interessi di mora più alti di quelli legali.' : 'Ecco altri modi di guardare questi numeri.', [
-      kind !== 'legal' ? { t: 'Interessi legali tra due date', d: 'Per crediti, depositi cauzionali e risarcimenti', u: '/calcolo-interessi/?calcolo=legal' } : { t: 'Il debitore è un’impresa o la PA?', d: 'Calcola gli interessi di mora, molto più alti', u: '/calcolo-interessi-moratori/' + C.q({ imp: $('#cap').value.trim(), scad: $('#d1').value, pag: $('#d2').value }) },
+      kind !== 'legal' ? { t: 'Interessi legali tra due date', d: 'Per crediti, depositi cauzionali e risarcimenti', u: '/calcolo-interessi-legali/' } : { t: 'Il debitore è un’impresa o la PA?', d: 'Calcola gli interessi di mora, molto più alti', u: '/calcolo-interessi-moratori/' + C.q({ imp: $('#cap').value.trim(), scad: $('#d1').value, pag: $('#d2').value }) },
       { t: 'Conta i giorni esatti', d: 'Giorni di calendario e lavorativi tra due date', u: '/calcolo-giorni-tra-date/' },
       { t: 'Che rendimento è in percentuale?', d: 'Variazione percentuale tra due valori', u: '/calcolo-percentuale/#calc-pc' }]);
-    st.calcolo = kind === 'base' ? '' : kind; st.capitale = $('#cap').value.trim(); st.tasse = tax || '';
+    st.calcolo = ONLY || kind === 'base' ? '' : kind; st.capitale = $('#cap').value.trim(); st.tasse = tax || '';
     C.state(st);
   }
 
@@ -220,7 +221,8 @@
   if (P.anni && P.calcolo === 'pac') $('#pyy').value = P.anni;
   if (P.infl) $('#infl').value = P.infl;
   if (P.calcolo === 'pac' && !P.capitale) $('#cap').value = '0';
-  setKind(P.calcolo === 'legal' || P.calcolo === 'pac' ? P.calcolo : 'base');
+  if (ONLY) $('#kind').hidden = true;
+  setKind(ONLY || (P.calcolo === 'legal' || P.calcolo === 'pac' ? P.calcolo : 'base'));
 
   window.CX.interessi = { legal: LEGAL };
 })();
