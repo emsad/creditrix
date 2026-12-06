@@ -1,0 +1,121 @@
+<!--meta {
+  "title": "Scaglioni IRPEF 2026: aliquote, detrazioni e calcolo",
+  "description": "Scaglioni e aliquote IRPEF 2026 al 23, 33 e 43%, con il secondo scaglione sceso dal 35%. Detrazioni per dipendenti, pensionati e autonomi, esempi e calcolo dell’IRPEF.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Scaglioni IRPEF 2026", "/scaglioni-irpef/"]],
+  "app": "Calcolo IRPEF 2026",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/irpef.js"],
+  "related": ["stipendio", "piva", "forfettario"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Scaglioni IRPEF 2026</h1>
+<p class="lead">Nel 2026 l’IRPEF ha tre scaglioni: 23% fino a 28.000 €, 33% fino a 50.000 € e 43% oltre. Qui trovi le tabelle, le detrazioni e un calcolatore per sapere quanta IRPEF paghi sul tuo reddito.</p>
+<p class="upd">Aggiornato il {{updated}} con la Legge di bilancio 2026</p>
+</div>
+
+<section class="calc" id="calc-ir" aria-label="Calcolo IRPEF 2026">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="red">Reddito imponibile dell’anno</label>
+      <div class="fld" id="red-f"><input id="red" data-range="0|150000|500" inputmode="decimal" autocomplete="off" value="35.000"><span>€</span></div>
+      <p class="hint">È il reddito dopo i contributi previdenziali, quello del rigo “reddito imponibile” della CU o del 730.</p>
+    </div>
+    <div>
+      <span class="lbl" id="k-l">Tipo di reddito, per la detrazione</span>
+      <div class="opts" id="kind" role="group" aria-labelledby="k-l">
+        <button type="button" data-v="dip" aria-pressed="true">Dipendente</button>
+        <button type="button" data-v="pen" aria-pressed="false">Pensionato</button>
+        <button type="button" data-v="aut" aria-pressed="false">Autonomo</button>
+        <button type="button" data-v="none" aria-pressed="false">Nessuna</button>
+      </div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">IRPEF netta 2026</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Dal 2026 il secondo scaglione IRPEF, tra 28.000 e 50.000 €, è sceso dal 35% al 33%. Chi guadagna più di 28.000 € risparmia fino a 440 € l’anno di IRPEF lorda. Il primo scaglione resta al 23% e il terzo al 43%.</p></div>
+<h2 id="tabella">Tabella degli scaglioni IRPEF 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Reddito imponibile</th><th class="r">Aliquota</th><th>IRPEF lorda dovuta</th></tr></thead>
+<tbody>
+<tr><td>Fino a 28.000 €</td><td class="r">23%</td><td>23% del reddito</td></tr>
+<tr><td>Da 28.000,01 a 50.000 €</td><td class="r">33%</td><td>6.440 € + 33% sulla parte oltre 28.000 €</td></tr>
+<tr><td>Oltre 50.000 €</td><td class="r">43%</td><td>13.700 € + 43% sulla parte oltre 50.000 €</td></tr>
+</tbody></table></div>
+<p>Le aliquote si applicano per fasce. Chi guadagna 35.000 € non paga il 33% su tutto, ma il 23% sui primi 28.000 € e il 33% solo sui 7.000 € che restano.</p>
+
+<h2 id="novita">Cosa cambia nel 2026</h2>
+<p>La Legge di bilancio 2026 ha abbassato di due punti l’aliquota del secondo scaglione. Il risparmio è del 2% sulla parte di reddito tra 28.000 e 50.000 €, quindi cresce fino a 440 € per chi arriva a 50.000 € e poi resta fermo. Sotto 28.000 € non cambia nulla.</p>
+<div class="tw"><table>
+<thead><tr><th>Reddito imponibile</th><th class="r">IRPEF lorda 2025</th><th class="r">IRPEF lorda 2026</th><th class="r">Risparmio</th></tr></thead>
+<tbody>
+<tr><td>25.000 €</td><td class="r">5.750 €</td><td class="r">5.750 €</td><td class="r">0 €</td></tr>
+<tr><td>35.000 €</td><td class="r">8.890 €</td><td class="r">8.750 €</td><td class="r">140 €</td></tr>
+<tr><td>50.000 €</td><td class="r">14.140 €</td><td class="r">13.700 €</td><td class="r">440 €</td></tr>
+<tr><td>80.000 €</td><td class="r">27.040 €</td><td class="r">26.600 €</td><td class="r">440 €</td></tr>
+</tbody></table></div>
+
+<h2 id="storico">Gli scaglioni IRPEF negli ultimi anni</h2>
+<div class="tw"><table>
+<thead><tr><th>Anni</th><th>Scaglioni e aliquote</th></tr></thead>
+<tbody>
+<tr><td>2026</td><td>23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre</td></tr>
+<tr><td>2024 e 2025</td><td>23% fino a 28.000 €, 35% fino a 50.000 €, 43% oltre</td></tr>
+<tr><td>2022 e 2023</td><td>23% fino a 15.000 €, 25% fino a 28.000 €, 35% fino a 50.000 €, 43% oltre</td></tr>
+</tbody></table></div>
+
+<h2 id="detrazioni">Detrazioni da lavoro e pensione 2026</h2>
+<p>Dall’IRPEF lorda si tolgono le detrazioni dell’art. 13 del TUIR, che scendono al crescere del reddito e si azzerano a 50.000 €. Gli importi qui sotto valgono per un anno intero.</p>
+<div class="tw"><table>
+<thead><tr><th>Reddito complessivo</th><th>Dipendenti</th><th>Pensionati</th><th>Autonomi</th></tr></thead>
+<tbody>
+<tr><td>Fascia più bassa</td><td>1.955 € fino a 15.000 €</td><td>1.955 € fino a 8.500 €</td><td>1.265 € fino a 5.500 €</td></tr>
+<tr><td>Fino a 28.000 €</td><td>1.910 + 1.190 × (28.000 − R) ÷ 13.000</td><td>700 + 1.255 × (28.000 − R) ÷ 19.500</td><td>500 + 765 × (28.000 − R) ÷ 22.500</td></tr>
+<tr><td>Fino a 50.000 €</td><td>1.910 × (50.000 − R) ÷ 22.000</td><td>700 × (50.000 − R) ÷ 22.000</td><td>500 × (50.000 − R) ÷ 22.000</td></tr>
+<tr><td>Maggiorazione</td><td>+65 € tra 25.000 e 35.000 €</td><td>+50 € tra 25.000 e 29.000 €</td><td>+50 € tra 11.000 e 17.000 €</td></tr>
+</tbody></table></div>
+<p>I dipendenti hanno anche il taglio del cuneo fiscale, con una somma esente fino a 20.000 € e un’ulteriore detrazione tra 20.000 e 40.000 €, oltre al trattamento integrativo fino a 15.000 €. Li trovi nel <a href="/calcolo-stipendio-netto/">calcolo dello stipendio netto</a>.</p>
+
+<h2 id="esempi">Esempi di calcolo</h2>
+<div class="tw"><table>
+<thead><tr><th>Reddito e tipo</th><th class="r">IRPEF lorda</th><th class="r">Detrazione</th><th class="r">IRPEF netta</th><th class="r">Aliquota media</th></tr></thead>
+<tbody>
+<tr><td>20.000 €, dipendente</td><td class="r">4.600,00 €</td><td class="r">2.642,33 €</td><td class="r">1.957,67 €</td><td class="r">9,79%</td></tr>
+<tr><td>20.000 €, pensionato</td><td class="r">4.600,00 €</td><td class="r">1.214,93 €</td><td class="r">3.385,07 €</td><td class="r">16,93%</td></tr>
+<tr><td>35.000 €, dipendente</td><td class="r">8.750,00 €</td><td class="r">1.367,24 €</td><td class="r">7.382,76 €</td><td class="r">21,09%</td></tr>
+<tr><td>35.000 €, autonomo</td><td class="r">8.750,00 €</td><td class="r">340,90 €</td><td class="r">8.409,10 €</td><td class="r">24,03%</td></tr>
+<tr><td>60.000 €, qualsiasi</td><td class="r">18.000,00 €</td><td class="r">0,00 €</td><td class="r">18.000,00 €</td><td class="r">30,00%</td></tr>
+</tbody></table></div>
+<p>Per il dipendente da 35.000 € la detrazione è 1.910 × (50.000 − 35.000) ÷ 22.000 = 1.302,24 €, più 65 € di maggiorazione. Per un dipendente l’IRPEF effettiva è ancora più bassa grazie al taglio del cuneo fiscale.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quali sono gli scaglioni IRPEF 2026?</summary><div><p>23% fino a 28.000 €, 33% da 28.000 a 50.000 € e 43% oltre 50.000 €.</p></div></details>
+<details><summary>Come si calcola l’IRPEF?</summary><div><p>Applico a ogni fascia di reddito la sua aliquota e sommo. Poi tolgo le detrazioni. Su 35.000 € l’IRPEF lorda è 28.000 × 23% + 7.000 × 33% = 8.750 €.</p></div></details>
+<details><summary>Quanto si risparmia con la nuova IRPEF 2026?</summary><div><p>Il 2% sulla parte di reddito tra 28.000 e 50.000 €. Con 35.000 € risparmi 140 € l’anno, da 50.000 € in su il massimo di 440 €.</p></div></details>
+<details><summary>Che differenza c’è tra aliquota media e marginale?</summary><div><p>La marginale è l’aliquota dello scaglione più alto che raggiungi, cioè quella che paghi sull’ultimo euro. La media è l’IRPEF totale divisa per il reddito, ed è sempre più bassa.</p></div></details>
+<details><summary>Le addizionali regionali e comunali sono comprese?</summary><div><p>No, si pagano in più rispetto all’IRPEF e dipendono da regione e comune. Le trovi nel calcolo dello stipendio netto e in quello delle tasse della partita IVA.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917" rel="noopener"><span><b>DPR 22 dicembre 1986, n. 917 (TUIR)</b><span>art. 11 aliquote, art. 13 detrazioni</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199" rel="noopener"><span><b>Legge 30 dicembre 2025, n. 199</b><span>Legge di bilancio 2026, secondo scaglione al 33%</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/" rel="noopener"><span><b>Agenzia delle Entrate</b><span>istruzioni ai modelli 730 e Redditi</span></span></a></li>
+</ul>
+<p class="small muted">Aliquote e detrazioni controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

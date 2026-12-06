@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "18",
+  "version": "19",
   "categories": [
     {
       "key": "fisco",
@@ -113,6 +113,18 @@
       "kw": "ravvedimento operoso sprint f24 ritardo omesso versamento sanzione ridotta interessi tasso legale codice tributo"
     },
     {
+      "key": "irpef",
+      "cta": "Calcola l’IRPEF",
+      "cat": "fisco",
+      "live": true,
+      "url": "/scaglioni-irpef/",
+      "name": "Scaglioni IRPEF 2026",
+      "short": "Scaglioni IRPEF",
+      "desc": "Aliquote 23, 33 e 43%, detrazioni e calcolo dell’IRPEF",
+      "ex": "35.000 € da dipendente → <em>IRPEF lorda 8.750 €</em>",
+      "kw": "irpef scaglioni aliquote 2026 33% detrazioni lavoro dipendente pensione autonomo aliquota media marginale tasse reddito"
+    },
+    {
       "key": "tfr",
       "cta": "Calcola il tuo TFR",
       "cat": "lavoro",
@@ -195,6 +207,18 @@
       "desc": "Giorni lavorativi tra due date e scadenze, con festività",
       "ex": "Dicembre 2026 → <em>21 giorni lavorativi</em>",
       "kw": "giorni lavorativi lavorativo feriali festività calendario 2026 2027 sabato patrono scadenza"
+    },
+    {
+      "key": "calendario",
+      "cta": "Apri il calendario",
+      "cat": "utility",
+      "live": true,
+      "url": "/calendario-2027/",
+      "name": "Calendario 2027 con festività e ponti",
+      "short": "Calendario 2027",
+      "desc": "Festività, ponti, Pasqua e cambio dell’ora, da stampare",
+      "ex": "Pasqua 2027 → <em>28 marzo</em>",
+      "kw": "calendario 2027 festività ponti pasqua ora legale stampare festivi weekend lunghi ferie"
     }
   ]
 }
