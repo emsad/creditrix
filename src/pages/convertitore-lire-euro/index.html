@@ -1,0 +1,101 @@
+<!--meta {
+  "title": "Convertitore lire euro: cambio e valore di oggi con l’inflazione ISTAT",
+  "description": "Converti lire in euro e euro in lire al cambio di 1.936,27. Scopri anche quanto valgono oggi le lire di un anno dal 1861 al 2001, con i coefficienti ufficiali ISTAT.",
+  "section": "risparmio",
+  "crumbs": [["Risparmio", "/risparmio/"], ["Convertitore lire euro", "/convertitore-lire-euro/"]],
+  "app": "Convertitore lire euro",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/lire.js"],
+  "related": ["istat", "interessi", "percentuale"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Convertitore lire euro</h1>
+<p class="lead">Converti lire in euro e viceversa al cambio ufficiale. Con la terza opzione scopri quanto valgono oggi le lire di un certo anno, tenendo conto dell’inflazione con i coefficienti ufficiali ISTAT.</p>
+<p class="upd">Aggiornato il {{updated}} con i coefficienti ISTAT 2025</p>
+</div>
+
+<section class="calc" id="calc-lire" aria-label="Convertitore lire euro">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="Conversione">
+      <button type="button" data-v="le" aria-pressed="true">Lire → euro</button>
+      <button type="button" data-v="el" aria-pressed="false">Euro → lire</button>
+      <button type="button" data-v="oggi" aria-pressed="false">Valore di oggi</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Importo in lire</label>
+      <div class="fld" id="amt-f"><input id="amt" inputmode="decimal" autocomplete="off" value="1.000.000"><span id="amt-u">L.</span></div>
+    </div>
+    <div id="yr" hidden>
+      <label class="lbl" for="anno">Anno delle lire</label>
+      <div class="fld sm"><select id="anno"></select></div>
+      <p class="hint">Per esempio l’anno di uno stipendio, di un acquisto o di un prezzo che ricordi.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">In euro</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>1 euro vale 1.936,27 lire, quindi 1 milione di lire sono 516,46 €. Con l’inflazione però 1 milione di lire del 1980 valgono circa 2.965 € di oggi, e quelle del 1995 circa 922 €.</p></div>
+
+<h2 id="cambio">Il cambio lire euro</h2>
+<p>Il tasso è fisso e irrevocabile: 1 euro = 1.936,27 lire. È stato stabilito dal Consiglio dell’Unione europea il 31 dicembre 1998 ed è in vigore dal 1° gennaio 1999. Le monete e banconote in euro sono arrivate il 1° gennaio 2002 e la lira è uscita di circolazione il 28 febbraio 2002.</p>
+<p class="formula">Euro = lire ÷ 1.936,27<br>Lire = euro × 1.936,27</p>
+<div class="tw"><table>
+<thead><tr><th>Lire</th><th class="r">Euro</th></tr></thead>
+<tbody>
+<tr><td>1.000 L.</td><td class="r">0,52 €</td></tr>
+<tr><td>10.000 L.</td><td class="r">5,16 €</td></tr>
+<tr><td>50.000 L.</td><td class="r">25,82 €</td></tr>
+<tr><td>100.000 L.</td><td class="r">51,65 €</td></tr>
+<tr><td>500.000 L.</td><td class="r">258,23 €</td></tr>
+<tr><td>1.000.000 L.</td><td class="r">516,46 €</td></tr>
+<tr><td>100.000.000 L.</td><td class="r">51.645,69 €</td></tr>
+</tbody></table></div>
+
+<h2 id="oggi">Quanto valgono oggi le vecchie lire</h2>
+<p>Il cambio dice quanti euro corrispondono alle lire, ma non tiene conto di quanto sono aumentati i prezzi. Per sapere cosa potresti comprare oggi con una somma di un certo anno uso i coefficienti ISTAT, che traducono i valori di ogni anno dal 1861 in valori del 2025.</p>
+<p class="formula">Valore di oggi in euro = lire × coefficiente ISTAT dell’anno ÷ 1.936,27</p>
+<div class="tw"><table>
+<thead><tr><th>1 milione di lire del</th><th class="r">Coefficiente ISTAT</th><th class="r">Valore in euro del 2025</th></tr></thead>
+<tbody>
+<tr><td>1960</td><td class="r">31,225</td><td class="r">16.126,37 €</td></tr>
+<tr><td>1970</td><td class="r">21,338</td><td class="r">11.020,16 €</td></tr>
+<tr><td>1980</td><td class="r">5,741</td><td class="r">2.964,98 €</td></tr>
+<tr><td>1990</td><td class="r">2,285</td><td class="r">1.180,10 €</td></tr>
+<tr><td>1995</td><td class="r">1,785</td><td class="r">921,88 €</td></tr>
+<tr><td>2001</td><td class="r">1,551</td><td class="r">801,02 €</td></tr>
+</tbody></table></div>
+<p>Il coefficiente usa la media dei prezzi dell’anno. Per rivalutare un importo da un mese preciso a un altro, per esempio un affitto o un assegno di mantenimento, usa la <a href="/rivalutazione-istat/">rivalutazione ISTAT</a> con gli indici mensili.</p>
+
+<h2 id="banconote">Si possono ancora cambiare le lire?</h2>
+<p>No. Il termine per cambiare le lire in Banca d’Italia è scaduto il 6 dicembre 2011, in anticipo rispetto alla data prevista. La Corte costituzionale nel 2015 ha giudicato illegittima l’anticipazione, e chi aveva chiesto il cambio tra il 6 dicembre 2011 e il 28 febbraio 2012 ha potuto ottenerlo. Oggi le vecchie banconote e monete hanno solo un valore da collezione.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto vale 1 euro in lire?</summary><div><p>1.936,27 lire. È il cambio fisso in vigore dal 1999.</p></div></details>
+<details><summary>Quanti euro sono 1 milione di lire?</summary><div><p>516,46 € al cambio. Con l’inflazione, 1 milione di lire del 2001 vale circa 801 € di oggi.</p></div></details>
+<details><summary>Quanto valgono oggi 100.000 lire del 1991?</summary><div><p>Al cambio sono 51,65 €. Con il coefficiente ISTAT 1991 di 2,147 valgono circa 110,88 € del 2025.</p></div></details>
+<details><summary>Come si convertono le lire in euro a mente?</summary><div><p>Un modo veloce è dividere per 2.000 e aggiungere il 3%. 100.000 lire ÷ 2.000 = 50, più il 3% fa circa 51,5 €.</p></div></details>
+<details><summary>Che indice usa l’ISTAT per l’inflazione?</summary><div><p>L’indice dei prezzi al consumo per le famiglie di operai e impiegati (FOI), senza tabacchi dal 1992. È lo stesso usato per affitti e assegni.</p></div></details>
+</div>
+<h2 id="fonti">Fonti</h2>
+<ul class="src">
+<li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:31998R2866" rel="noopener"><span><b>Regolamento (CE) n. 2866/98</b><span>tassi di conversione tra l’euro e le monete nazionali</span></span></a></li>
+<li><a href="https://www.istat.it/notizia/indice-dei-prezzi-per-le-rivalutazioni-monetarie/" rel="noopener"><span><b>ISTAT</b><span>indice dei prezzi per le rivalutazioni monetarie, coefficienti annuali 1861-2025</span></span></a></li>
+<li><a href="https://www.bancaditalia.it/" rel="noopener"><span><b>Banca d’Italia</b><span>conversione delle lire</span></span></a></li>
+</ul>
+<p class="small muted">Coefficienti controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

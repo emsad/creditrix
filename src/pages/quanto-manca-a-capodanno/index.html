@@ -1,0 +1,77 @@
+<!--meta {
+  "title": "Quanto manca a Capodanno 2027? Conto alla rovescia in tempo reale",
+  "description": "Quanti giorni, ore, minuti e secondi mancano a Capodanno 2027: conto alla rovescia live fino alla mezzanotte del 31 dicembre, con giorni lavorativi e weekend.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Quanto manca a Capodanno", "/quanto-manca-a-capodanno/"]],
+  "app": "Conto alla rovescia per Capodanno",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/countdown.js"],
+  "related": ["natale", "mancano", "calendario"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Quanto manca a Capodanno 2027</h1>
+<p class="lead">Il conto alla rovescia per la mezzanotte del 31 dicembre, aggiornato ogni secondo. Vedi giorni, ore, minuti e secondi che mancano al 2027, più i giorni di lavoro e i weekend che restano.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+<section class="calc" id="calc-cd" data-target="capodanno" aria-label="Conto alla rovescia per Capodanno">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl" id="ev-l">Scegli una ricorrenza</span>
+      <div class="opts ev" id="ev" role="group" aria-labelledby="ev-l">
+        <button type="button" data-v="natale" aria-pressed="false">Natale</button>
+        <button type="button" data-v="vigilia" aria-pressed="false">Vigilia</button>
+        <button type="button" data-v="capodanno" aria-pressed="false">Capodanno</button>
+        <button type="button" data-v="befana" aria-pressed="false">Befana</button>
+        <button type="button" data-v="sanvalentino" aria-pressed="false">San Valentino</button>
+        <button type="button" data-v="pasqua" aria-pressed="false">Pasqua</button>
+        <button type="button" data-v="ferragosto" aria-pressed="false">Ferragosto</button>
+        <button type="button" data-v="halloween" aria-pressed="false">Halloween</button>
+      </div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="dt">Oppure scegli una data</label><div class="fld sm"><input id="dt" type="date" min="1900-01-01" max="2200-12-31"></div></div>
+      <div><label class="lbl" for="tm">Ora</label><div class="fld sm"><input id="tm" type="time" value="00:00"></div></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Quanto manca</span>
+    <div class="big" id="r-big">–</div>
+    <div class="cd" id="cd" aria-hidden="true"><div><b id="cd-d">–</b><span>giorni</span></div><div><b id="cd-h">–</b><span>ore</span></div><div><b id="cd-m">–</b><span>minuti</span></div><div><b id="cd-s">–</b><span>secondi</span></div></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Capodanno 2027 cade venerdì 1 gennaio, quindi San Silvestro è giovedì 31 dicembre 2026. Con il weekend del 2 e 3 gennaio il primo ponte dell’anno dura tre giorni, quattro se prendi ferie il 31.</p></div>
+<h2 id="date">Capodanno 2027 in calendario</h2>
+<div class="tw"><table>
+<thead><tr><th>Giorno</th><th>Data</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>San Silvestro</td><td>giovedì 31 dicembre 2026</td><td>giorno lavorativo</td></tr>
+<tr><td>Capodanno</td><td>venerdì 1 gennaio 2027</td><td>festa nazionale</td></tr>
+<tr><td>Weekend</td><td>2 e 3 gennaio 2027</td><td>sabato e domenica</td></tr>
+<tr><td>Epifania</td><td>mercoledì 6 gennaio 2027</td><td>festa nazionale</td></tr>
+</tbody></table></div>
+<p>Per pianificare ferie e ponti di tutto l’anno trovi il <a href="/calendario-2027/">calendario 2027</a> con tutte le festività.</p>
+
+<h2 id="come">Come funziona il conto</h2>
+<p>Conto fino alla mezzanotte tra il 31 dicembre e il 1° gennaio, con l’ora del tuo dispositivo. Se sei in Italia è l’ora italiana. Se vuoi un conto per un altro momento, per esempio il cenone alle 20:00, scegli la data e l’ora nei campi in alto.</p>
+<p>Lo stesso strumento funziona per <a href="/quanto-manca-a-natale/">Natale</a>, Pasqua e qualsiasi altra data nella pagina <a href="/quanti-giorni-mancano/">quanti giorni mancano</a>.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanti giorni mancano a Capodanno?</summary><div><p>Il numero in alto si aggiorna ogni secondo. Dal 1° dicembre mancano 31 giorni, da Natale 7.</p></div></details>
+<details><summary>Che giorno è Capodanno 2027?</summary><div><p>Venerdì 1 gennaio 2027.</p></div></details>
+<details><summary>Il 31 dicembre è festivo?</summary><div><p>No, San Silvestro è un giorno lavorativo. Il 1° gennaio invece è festa nazionale.</p></div></details>
+<details><summary>L’anno 2027 è bisestile?</summary><div><p>No, ha 365 giorni. Il prossimo anno bisestile è il 2028.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

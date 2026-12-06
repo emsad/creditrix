@@ -1,0 +1,118 @@
+<!--meta {
+  "title": "Calcolo tredicesima 2026 netta e lorda, anche quattordicesima",
+  "description": "Calcola la tredicesima 2026 netta dallo stipendio lordo e dai mesi lavorati: contributi, IRPEF a scaglioni mensili ed esempi. Funziona anche per la quattordicesima.",
+  "section": "lavoro",
+  "crumbs": [["Lavoro", "/lavoro/"], ["Calcolo tredicesima", "/calcolo-tredicesima/"]],
+  "app": "Calcolo tredicesima",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/tredicesima.js"],
+  "related": ["stipendio", "tfr", "irpef"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo tredicesima 2026</h1>
+<p class="lead">Scrivi lo stipendio lordo mensile e i mesi lavorati nell’anno. Ti mostro la tredicesima lorda, i contributi, l’IRPEF e quanto ti arriva davvero in busta paga. Puoi passare alla quattordicesima con un clic.</p>
+<p class="upd">Aggiornato il {{updated}} con gli scaglioni IRPEF 2026</p>
+</div>
+
+<section class="calc" id="calc-13" aria-label="Calcolatore tredicesima">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="Mensilità">
+      <button type="button" data-v="13" aria-pressed="true">Tredicesima</button>
+      <button type="button" data-v="14" aria-pressed="false">Quattordicesima</button>
+    </div>
+    <div>
+      <label class="lbl" for="mens">Stipendio lordo mensile</label>
+      <div class="fld" id="mens-f"><input id="mens" data-range="500|8000|50" inputmode="decimal" autocomplete="off" value="2.000"><span>€</span></div>
+      <p class="hint">È la retribuzione lorda di un mese normale, senza straordinari. La trovi in alto nella busta paga.</p>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="mesi">Mesi lavorati</label><div class="fld sm"><select id="mesi">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option>
+      </select></div></div>
+      <div><label class="lbl" for="set">Contratto</label><div class="fld sm"><select id="set">
+        <option value="priv" selected>Privato (9,19%)</option><option value="pub">Pubblico (8,80%)</option><option value="appr">Apprendista (5,84%)</option>
+      </select></div></div>
+    </div>
+    <p class="hint">Un mese conta se hai lavorato almeno 15 giorni. Ferie, malattia e maternità contano come lavorati.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Tredicesima netta 2026</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>La tredicesima lorda è uno stipendio lordo mensile per ogni anno intero di lavoro. Con 2.000 € lordi al mese la tredicesima 2026 netta è circa 1.398 €. È più bassa di uno stipendio netto perché non ha detrazioni né taglio del cuneo fiscale. Nel 2026 non c’è nessuna detassazione.</p></div>
+
+<h2 id="come">Come si calcola la tredicesima</h2>
+<p>La tredicesima matura un dodicesimo alla volta, per ogni mese lavorato da gennaio a dicembre. Chi lavora tutto l’anno riceve uno stipendio lordo intero, chi è stato assunto in corso d’anno solo la parte dei mesi maturati.</p>
+<p class="formula">Tredicesima lorda = stipendio lordo mensile × mesi lavorati ÷ 12<br>Imponibile = lordo − contributi INPS<br>Tredicesima netta = imponibile − IRPEF</p>
+<p>Per l’IRPEF il datore di lavoro usa gli scaglioni annui divisi per dodici, come prevede l’articolo 23 del DPR 600/1973. La tredicesima viene tassata da sola, senza sommarla allo stipendio di dicembre.</p>
+<div class="tw"><table>
+<thead><tr><th>Imponibile della tredicesima</th><th class="r">Aliquota 2026</th></tr></thead>
+<tbody>
+<tr><td>Fino a 2.333,33 €</td><td class="r">23%</td></tr>
+<tr><td>Da 2.333,34 a 4.166,67 €</td><td class="r">33%</td></tr>
+<tr><td>Oltre 4.166,67 €</td><td class="r">43%</td></tr>
+</tbody></table></div>
+
+<h3>Esempio con 3.000 € lordi al mese</h3>
+<p>Contributi 9,19% = 275,70 €, imponibile 2.724,30 €. IRPEF = 2.333,33 × 23% + 390,97 × 33% = 665,69 €. Tredicesima netta 2.058,61 €.</p>
+
+<h3>Esempio con assunzione a marzo</h3>
+<p>Assunto il 1° marzo con 1.800 € lordi al mese, a dicembre hai maturato 10 mesi. La tredicesima lorda è 1.800 × 10 ÷ 12 = 1.500 €, quella netta circa 1.048,86 €.</p>
+
+<h2 id="tabella">Tredicesima netta 2026 per stipendio lordo</h2>
+<div class="tw"><table>
+<thead><tr><th>Lordo mensile</th><th class="r">Contributi 9,19%</th><th class="r">IRPEF</th><th class="r">Tredicesima netta</th></tr></thead>
+<tbody>
+<tr><td>1.200 €</td><td class="r">110,28 €</td><td class="r">250,64 €</td><td class="r">839,08 €</td></tr>
+<tr><td>1.500 €</td><td class="r">137,85 €</td><td class="r">313,29 €</td><td class="r">1.048,86 €</td></tr>
+<tr><td>1.800 €</td><td class="r">165,42 €</td><td class="r">375,95 €</td><td class="r">1.258,63 €</td></tr>
+<tr><td>2.000 €</td><td class="r">183,80 €</td><td class="r">417,73 €</td><td class="r">1.398,47 €</td></tr>
+<tr><td>2.500 €</td><td class="r">229,75 €</td><td class="r">522,16 €</td><td class="r">1.748,09 €</td></tr>
+<tr><td>3.000 €</td><td class="r">275,70 €</td><td class="r">665,69 €</td><td class="r">2.058,61 €</td></tr>
+<tr><td>3.500 €</td><td class="r">321,65 €</td><td class="r">815,52 €</td><td class="r">2.362,83 €</td></tr>
+<tr><td>4.000 €</td><td class="r">367,60 €</td><td class="r">965,36 €</td><td class="r">2.667,04 €</td></tr>
+</tbody></table></div>
+<p class="small muted">Lavoratore del settore privato, 12 mesi lavorati, addizionali escluse.</p>
+
+<h2 id="perche">Perché la tredicesima è più bassa dello stipendio</h2>
+<p>Nello stipendio di ogni mese l’IRPEF viene ridotta dalle detrazioni per lavoro dipendente e dal taglio del cuneo fiscale. Sulla tredicesima queste riduzioni non si applicano, quindi la paghi piena. Per questo con lo stesso lordo la tredicesima netta è quasi sempre più bassa di uno stipendio netto. Le addizionali regionale e comunale invece non si tolgono dalla tredicesima.</p>
+
+<h2 id="quando">Quando arriva la tredicesima</h2>
+<p>Di solito insieme allo stipendio di dicembre, entro Natale. La data esatta dipende dal contratto collettivo e dal datore di lavoro. I pensionati la ricevono con la pensione di dicembre, all’inizio del mese.</p>
+<p>Matura durante ferie, malattia, infortunio, maternità obbligatoria e cassa integrazione. Non matura nei periodi di aspettativa non retribuita e di assenza ingiustificata. Gli straordinari non entrano nel calcolo.</p>
+
+<h2 id="quattordicesima">Quattordicesima</h2>
+<p>La quattordicesima non è prevista dalla legge ma da alcuni contratti collettivi, come commercio, turismo e pubblici esercizi. Matura di solito da luglio a giugno e arriva con lo stipendio di luglio. Si calcola e si tassa come la tredicesima. Nel calcolatore in alto scegli “Quattordicesima”.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcola la tredicesima netta?</summary><div><p>Dalla tredicesima lorda tolgo i contributi INPS (9,19% nel privato) e poi l’IRPEF con gli scaglioni mensili 23, 33 e 43%. Con 2.000 € lordi al mese restano circa 1.398 €.</p></div></details>
+<details><summary>La tredicesima 2026 è detassata?</summary><div><p>No. Per il 2026 non è prevista nessuna detassazione né bonus sulla tredicesima. Si è parlato di una tassazione agevolata, ma non è legge.</p></div></details>
+<details><summary>Quanti giorni servono perché un mese conti?</summary><div><p>Almeno 15 giorni di lavoro nel mese. Con 14 giorni o meno quel mese non matura la tredicesima, salvo regole diverse del tuo contratto.</p></div></details>
+<details><summary>Perché la tredicesima è più bassa dello stipendio?</summary><div><p>Perché non ha le detrazioni per lavoro dipendente e il taglio del cuneo fiscale, che invece riducono le tasse dello stipendio di ogni mese.</p></div></details>
+<details><summary>Se mi licenzio, perdo la tredicesima?</summary><div><p>No. I ratei maturati fino alla fine del rapporto ti vengono pagati nell’ultima busta paga, insieme al TFR.</p></div></details>
+<details><summary>La quattordicesima spetta a tutti?</summary><div><p>No, solo se la prevede il contratto collettivo, per esempio commercio e turismo. Per i pensionati esiste una quattordicesima diversa, pagata dall’INPS a luglio a chi ha redditi bassi.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600" rel="noopener"><span><b>DPR 29 settembre 1973, n. 600</b><span>art. 23, ritenute sulle mensilità aggiuntive</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199" rel="noopener"><span><b>Legge 30 dicembre 2025, n. 199</b><span>Legge di bilancio 2026, scaglioni IRPEF 23, 33 e 43%</span></span></a></li>
+<li><a href="https://www.inps.it/" rel="noopener"><span><b>INPS</b><span>aliquote contributive a carico del lavoratore</span></span></a></li>
+</ul>
+<p class="small muted">Regole e aliquote controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

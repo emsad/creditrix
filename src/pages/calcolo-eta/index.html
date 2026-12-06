@@ -1,0 +1,71 @@
+<!--meta {
+  "title": "Calcolo età online: anni, mesi e giorni dalla data di nascita",
+  "description": "Calcola l’età esatta dalla data di nascita: anni, mesi e giorni, totale in giorni, settimane e ore, età al 31 dicembre e quanti giorni mancano al prossimo compleanno.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Calcolo età", "/calcolo-eta/"]],
+  "app": "Calcolo età",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/eta.js"],
+  "related": ["giorni", "mancano", "percentuale"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo età</h1>
+<p class="lead">Scegli la data di nascita e ti dico l’età esatta in anni, mesi e giorni. Vedi anche quanti giorni hai vissuto, l’età al 31 dicembre e quanto manca al prossimo compleanno. Puoi calcolare l’età anche a una data diversa da oggi.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-eta" aria-label="Calcolatore età">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="nasc">Data di nascita</label>
+      <div class="fld"><input id="nasc" type="date" value="1990-06-15" min="1900-01-01" max="2200-12-31"></div>
+    </div>
+    <div>
+      <label class="lbl" for="rif">Età alla data</label>
+      <div class="fld sm"><input id="rif" type="date" min="1900-01-01" max="2200-12-31"></div>
+      <p class="hint">Lascia oggi oppure scegli un’altra data, per esempio la scadenza di un bando o di un concorso.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">La tua età</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>L’età si calcola in anni compiuti. Un anno si compie il giorno del compleanno, non prima. Chi è nato il 15 giugno 1990 il 6 dicembre 2026 ha 36 anni, 5 mesi e 21 giorni.</p></div>
+<h2 id="come">Come si calcola l’età</h2>
+<p>Conto gli anni interi passati dalla nascita, poi i mesi interi dopo l’ultimo compleanno e infine i giorni che restano. Se il compleanno di quest’anno non è ancora arrivato, l’anno in corso non conta.</p>
+<p class="formula">Età = anno di oggi − anno di nascita<br>Se il compleanno di quest’anno non è ancora arrivato, tolgo 1</p>
+<h3>Esempio</h3>
+<p>Nato il 15 giugno 1990, oggi 6 dicembre 2026. Il compleanno del 2026 è già passato, quindi gli anni sono 2026 − 1990 = 36. Dal 15 giugno al 15 novembre ci sono 5 mesi, dal 15 novembre al 6 dicembre altri 21 giorni.</p>
+
+<h2 id="totali">Età in giorni, settimane e ore</h2>
+<p>Il totale in giorni conta tutti i giorni di calendario dalla nascita alla data scelta, compresi gli anni bisestili. Le settimane sono i giorni divisi per 7, le ore i giorni per 24. Sono numeri curiosi da festeggiare, come il giorno in cui compi 10.000 giorni, intorno ai 27 anni e 4 mesi.</p>
+
+<h2 id="31-dicembre">Età al 31 dicembre</h2>
+<p>Molti limiti di età si guardano all’anno solare. Per lo sport, per alcune agevolazioni e per la scuola conta l’età che compi entro il 31 dicembre, anche se il compleanno non è ancora arrivato. Nel risultato la trovi su una riga apposita.</p>
+
+<h2 id="29-febbraio">Chi è nato il 29 febbraio</h2>
+<p>Negli anni non bisestili conto il compleanno il 28 febbraio, l’ultimo giorno del mese. Lo stesso vale per i mesi più corti: chi è nato il 31 compie i mesi l’ultimo giorno dei mesi che hanno 30 giorni.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come calcolo quanti anni ho?</summary><div><p>Sottrai l’anno di nascita dall’anno in corso. Se quest’anno non hai ancora festeggiato il compleanno, togli 1.</p></div></details>
+<details><summary>Quanti giorni ho vissuto?</summary><div><p>Inserisci la data di nascita in alto. Nel risultato trovi il totale in giorni, settimane e ore.</p></div></details>
+<details><summary>Quanti giorni mancano al mio compleanno?</summary><div><p>Li trovi nella riga “Prossimo compleanno”, con il giorno della settimana in cui cade.</p></div></details>
+<details><summary>In che giorno della settimana sono nato?</summary><div><p>È scritto nell’ultima riga del risultato e nella frase sotto.</p></div></details>
+<details><summary>Si diventa maggiorenni il giorno del compleanno?</summary><div><p>Sì, la maggiore età si raggiunge al compimento del diciottesimo anno, cioè il giorno del diciottesimo compleanno (art. 2 del Codice civile).</p></div></details>
+</div>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

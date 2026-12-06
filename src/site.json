@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "19",
+  "version": "20",
   "categories": [
     {
       "key": "fisco",
@@ -149,6 +149,18 @@
       "ex": "RAL 30.000 € in Lombardia → circa <em>1.670 € al mese</em>"
     },
     {
+      "key": "tredicesima",
+      "cta": "Calcola la tredicesima",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-tredicesima/",
+      "name": "Calcolo tredicesima 2026",
+      "short": "Tredicesima",
+      "desc": "Tredicesima e quattordicesima nette dallo stipendio lordo",
+      "ex": "2.000 € lordi al mese → <em>1.398,47 € netti</em>",
+      "kw": "tredicesima quattordicesima netta lorda dicembre busta paga mensilità aggiuntiva ratei mesi lavorati"
+    },
+    {
       "key": "legali",
       "cta": "Calcola gli interessi legali",
       "cat": "risparmio",
@@ -159,6 +171,30 @@
       "desc": "Interessi legali tra due date, con i tassi dal 1942",
       "ex": "10.000 € per tutto il 2026 → <em>160,00 €</em>",
       "kw": "interessi legali tasso legale 2026 1,6% tra due date conteggio deposito cauzionale risarcimento credito rivalutazione"
+    },
+    {
+      "key": "lire",
+      "cta": "Converti le lire",
+      "cat": "risparmio",
+      "live": true,
+      "url": "/convertitore-lire-euro/",
+      "name": "Convertitore lire euro",
+      "short": "Lire euro",
+      "desc": "Cambio lire euro e valore di oggi con l’inflazione ISTAT",
+      "ex": "1 milione di lire del 1980 → <em>2.964,98 € di oggi</em>",
+      "kw": "lire euro convertitore cambio 1936,27 vecchie lire valore oggi inflazione potere acquisto"
+    },
+    {
+      "key": "istat",
+      "cta": "Calcola la rivalutazione",
+      "cat": "risparmio",
+      "live": true,
+      "url": "/rivalutazione-istat/",
+      "name": "Rivalutazione ISTAT",
+      "short": "Rivalutazione ISTAT",
+      "desc": "Indice FOI per affitti, assegni e crediti, al 100% o al 75%",
+      "ex": "Affitto 800 € a novembre 2026 → <em>832,40 €</em>",
+      "kw": "rivalutazione istat foi indice affitto canone aggiornamento 75% assegno mantenimento inflazione coefficiente"
     },
     {
       "key": "interessi",
@@ -219,6 +255,66 @@
       "desc": "Festività, ponti, Pasqua e cambio dell’ora, da stampare",
       "ex": "Pasqua 2027 → <em>28 marzo</em>",
       "kw": "calendario 2027 festività ponti pasqua ora legale stampare festivi weekend lunghi ferie"
+    },
+    {
+      "key": "eta",
+      "cta": "Calcola l’età",
+      "cat": "utility",
+      "live": true,
+      "url": "/calcolo-eta/",
+      "name": "Calcolo età",
+      "short": "Calcolo età",
+      "desc": "Anni, mesi e giorni dalla data di nascita, prossimo compleanno",
+      "ex": "Nato il 15/6/1990 → <em>36 anni, 5 mesi, 21 giorni</em>",
+      "kw": "età anni compleanno data di nascita quanti anni ho giorni vissuti mesi settimane"
+    },
+    {
+      "key": "mancano",
+      "cta": "Inizia il conto",
+      "cat": "utility",
+      "live": true,
+      "url": "/quanti-giorni-mancano/",
+      "name": "Quanti giorni mancano",
+      "short": "Giorni che mancano",
+      "desc": "Conto alla rovescia verso una data, con ore e minuti",
+      "ex": "A Pasqua 2027 → <em>domenica 28 marzo</em>",
+      "kw": "quanti giorni mancano conto alla rovescia countdown data compleanno matrimonio vacanze"
+    },
+    {
+      "key": "natale",
+      "cta": "Vedi quanto manca",
+      "cat": "utility",
+      "live": true,
+      "url": "/quanto-manca-a-natale/",
+      "name": "Quanto manca a Natale",
+      "short": "Quanto manca a Natale",
+      "desc": "Conto alla rovescia per Natale in giorni, ore e minuti",
+      "ex": "Natale 2026 → <em>venerdì 25 dicembre</em>",
+      "kw": "natale quanto manca conto alla rovescia countdown giorni 25 dicembre vigilia"
+    },
+    {
+      "key": "capodanno",
+      "cta": "Vedi quanto manca",
+      "cat": "utility",
+      "live": true,
+      "url": "/quanto-manca-a-capodanno/",
+      "name": "Quanto manca a Capodanno",
+      "short": "Quanto manca a Capodanno",
+      "desc": "Conto alla rovescia per la mezzanotte del 31 dicembre",
+      "ex": "Capodanno 2027 → <em>venerdì 1 gennaio</em>",
+      "kw": "capodanno quanto manca conto alla rovescia countdown mezzanotte 31 dicembre san silvestro 2027"
+    },
+    {
+      "key": "festivi",
+      "cta": "Vedi le festività",
+      "cat": "utility",
+      "live": true,
+      "url": "/giorni-festivi/",
+      "name": "Giorni festivi 2026 e 2027",
+      "short": "Giorni festivi",
+      "desc": "Festività nazionali con il giorno della settimana e i patroni",
+      "ex": "San Francesco 2027 → <em>lunedì 4 ottobre</em>",
+      "kw": "giorni festivi festività 2026 2027 feste nazionali patrono pasqua ponti 4 ottobre"
     }
   ]
 }

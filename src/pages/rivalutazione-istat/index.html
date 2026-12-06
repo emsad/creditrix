@@ -1,0 +1,106 @@
+<!--meta {
+  "title": "Rivalutazione ISTAT 2026: calcolo per affitto, assegno e crediti",
+  "description": "Calcola la rivalutazione ISTAT di un importo tra due mesi con l’indice FOI ufficiale: aggiornamento dell’affitto al 75% o al 100%, assegno di mantenimento e crediti.",
+  "section": "risparmio",
+  "crumbs": [["Risparmio", "/risparmio/"], ["Rivalutazione ISTAT", "/rivalutazione-istat/"]],
+  "app": "Calcolo rivalutazione ISTAT",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/istat.js"],
+  "related": ["lire", "legali", "interessi"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Rivalutazione ISTAT 2026</h1>
+<p class="lead">Scrivi l’importo e scegli il mese di partenza e quello di arrivo. Ti calcolo la variazione dei prezzi con l’indice ISTAT FOI e l’importo rivalutato, al 100% o al 75% come per gli affitti.</p>
+<p class="upd">Aggiornato il {{updated}} con l’indice di ottobre 2026</p>
+</div>
+
+<section class="calc" id="calc-istat" aria-label="Calcolo rivalutazione ISTAT">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="amt">Importo da rivalutare</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="0|5000|10" inputmode="decimal" autocomplete="off" value="800"><span>€</span></div>
+      <p class="hint">Per esempio il canone d’affitto mensile o l’assegno di mantenimento.</p>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="m1">Dal mese</label><div class="fld sm"><select id="m1"></select></div></div>
+      <div><label class="lbl" for="y1">Anno</label><div class="fld sm"><select id="y1"></select></div></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="m2">Al mese</label><div class="fld sm"><select id="m2"></select></div></div>
+      <div><label class="lbl" for="y2">Anno</label><div class="fld sm"><select id="y2"></select></div></div>
+    </div>
+    <div>
+      <span class="lbl" id="p-l">Quota della variazione</span>
+      <div class="seg" id="pct" role="group" aria-labelledby="p-l">
+        <button type="button" data-v="100" aria-pressed="true">100%</button>
+        <button type="button" data-v="75" aria-pressed="false">75%, affitti</button>
+      </div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Importo rivalutato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>A ottobre 2026 l’indice FOI è salito del 5,4% rispetto a un anno prima. Il 75% per gli affitti è il 4,05%: un canone di 800 € che si aggiorna a novembre passa a 832,40 €. Con la cedolare secca l’aggiornamento ISTAT non si applica.</p></div>
+
+<h2 id="come">Come si calcola la rivalutazione ISTAT</h2>
+<p>Si usa l’indice dei prezzi al consumo per le famiglie di operai e impiegati senza tabacchi, detto FOI. È l’indice che l’ISTAT pubblica apposta per le rivalutazioni monetarie. Divido l’indice del mese di arrivo per quello del mese di partenza e ottengo il coefficiente.</p>
+<p class="formula">Coefficiente = indice finale ÷ indice iniziale<br>Variazione % = (coefficiente − 1) × 100<br>Importo rivalutato = importo × coefficiente</p>
+<p>Da gennaio 2026 l’ISTAT ha cambiato base, e gli indici ora valgono 100 nella media del 2025. Se il periodo attraversa uno o più cambi di base moltiplico anche per i coefficienti di raccordo: 1,214 tra base 2015 e 2025, 1,071 tra 2010 e 2015, 1,373 tra 1995 e 2010. Il calcolatore lo fa da solo.</p>
+
+<h2 id="affitto">Aggiornamento ISTAT dell’affitto</h2>
+<p>Per i contratti di locazione la legge permette di aggiornare il canone ogni anno fino al 75% della variazione dell’indice FOI (art. 32 della Legge 392/1978). Nei contratti a canone libero si può arrivare al 100% se il contratto lo prevede. L’aggiornamento va chiesto dal proprietario con lettera raccomandata o PEC.</p>
+<p>Di solito si confronta il mese che precede la scadenza annuale con lo stesso mese dell’anno prima. Per un contratto firmato a novembre si usa la variazione di ottobre.</p>
+<h3>Esempio</h3>
+<p>Canone di 800 €, aggiornamento a novembre 2026. Variazione FOI da ottobre 2025 a ottobre 2026 = 5,4%. Il 75% è 4,05%, quindi il nuovo canone è 800 × 1,0405 = 832,40 €, con 32,40 € in più al mese.</p>
+<p>Con la cedolare secca il proprietario rinuncia per tutta la durata dell’opzione a qualsiasi aggiornamento del canone, ISTAT compreso (art. 3 del D.Lgs. 23/2011).</p>
+
+<h2 id="altri-usi">Assegno di mantenimento e crediti</h2>
+<p>L’assegno di mantenimento per figli o coniuge si rivaluta di solito ogni anno al 100% della variazione ISTAT, se la sentenza o l’accordo lo prevedono. Per i crediti di lavoro la rivalutazione si somma agli interessi legali (art. 429 c.p.c.). Puoi calcolare gli interessi con il <a href="/calcolo-interessi-legali/">calcolo degli interessi legali</a>.</p>
+
+<h2 id="indici">Indici FOI e variazioni annue</h2>
+<div class="tw"><table>
+<thead><tr><th>Mese</th><th class="r">Indice FOI base 2025</th><th class="r">Variazione su un anno</th><th class="r">75% per gli affitti</th></tr></thead>
+<tbody>
+<tr><td>Ottobre 2026</td><td class="r">105,4</td><td class="r">+5,4%</td><td class="r">4,05%</td></tr>
+<tr><td>Settembre 2026</td><td class="r">104,3</td><td class="r">+4,0%</td><td class="r">3,00%</td></tr>
+<tr><td>Agosto 2026</td><td class="r">103,7</td><td class="r">+3,4%</td><td class="r">2,55%</td></tr>
+<tr><td>Luglio 2026</td><td class="r">103,1</td><td class="r">+2,8%</td><td class="r">2,10%</td></tr>
+<tr><td>Giugno 2026</td><td class="r">102,8</td><td class="r">+2,9%</td><td class="r">2,175%</td></tr>
+<tr><td>Maggio 2026</td><td class="r">102,8</td><td class="r">+3,0%</td><td class="r">2,25%</td></tr>
+<tr><td>Aprile 2026</td><td class="r">102,5</td><td class="r">+2,6%</td><td class="r">1,95%</td></tr>
+<tr><td>Marzo 2026</td><td class="r">101,5</td><td class="r">+1,5%</td><td class="r">1,125%</td></tr>
+<tr><td>Febbraio 2026</td><td class="r">100,9</td><td class="r">+1,1%</td><td class="r">0,825%</td></tr>
+<tr><td>Gennaio 2026</td><td class="r">100,4</td><td class="r">+0,8%</td><td class="r">0,60%</td></tr>
+</tbody></table></div>
+<p class="small muted">L’indice di novembre 2026 esce a metà dicembre: lo aggiungo appena è pubblicato. Il calcolatore ha tutti gli indici mensili dal 2000.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Qual è l’ultimo indice ISTAT?</summary><div><p>Ottobre 2026, con indice FOI 105,4 in base 2025 e variazione annua del 5,4%.</p></div></details>
+<details><summary>Come si calcola l’aumento ISTAT dell’affitto?</summary><div><p>Canone × 75% della variazione FOI annua. Con 800 € e variazione 5,4% l’aumento è 800 × 4,05% = 32,40 € al mese.</p></div></details>
+<details><summary>L’aumento ISTAT è automatico?</summary><div><p>No, il proprietario deve chiederlo per iscritto e l’aumento vale dal mese dopo la richiesta. Gli aumenti degli anni passati mai chiesti di solito non si recuperano.</p></div></details>
+<details><summary>Con la cedolare secca si applica l’ISTAT?</summary><div><p>No. Finché dura l’opzione per la cedolare secca il canone resta fermo, senza aggiornamento ISTAT.</p></div></details>
+<details><summary>Che differenza c’è tra FOI e inflazione NIC?</summary><div><p>Il NIC misura i prezzi per tutta la popolazione ed è il dato dell’inflazione dei telegiornali. Il FOI riguarda le famiglie di operai e impiegati, senza tabacchi, ed è quello previsto dalla legge per le rivalutazioni.</p></div></details>
+</div>
+<h2 id="fonti">Fonti</h2>
+<ul class="src">
+<li><a href="https://www.istat.it/notizia/indice-dei-prezzi-per-le-rivalutazioni-monetarie/" rel="noopener"><span><b>ISTAT</b><span>indice dei prezzi per le rivalutazioni monetarie e coefficienti di raccordo</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392" rel="noopener"><span><b>Legge 27 luglio 1978, n. 392</b><span>art. 32, aggiornamento del canone</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-03-14;23" rel="noopener"><span><b>D.Lgs. 14 marzo 2011, n. 23</b><span>art. 3, cedolare secca</span></span></a></li>
+</ul>
+<p class="small muted">Indici controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

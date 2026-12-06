@@ -1,0 +1,83 @@
+<!--meta {
+  "title": "Quanti giorni mancano a una data: conto alla rovescia online",
+  "description": "Calcola quanti giorni mancano a una data: compleanno, matrimonio, vacanze, esame o scadenza. Conto alla rovescia con ore e minuti, settimane e giorni lavorativi.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Quanti giorni mancano", "/quanti-giorni-mancano/"]],
+  "app": "Quanti giorni mancano",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/countdown.js"],
+  "related": ["giorni", "natale", "eta"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Quanti giorni mancano</h1>
+<p class="lead">Scegli una data e ti dico quanti giorni mancano, con ore, minuti e secondi in tempo reale. Vedi anche le settimane, i weekend e i giorni lavorativi in mezzo. Ci sono già pronte le ricorrenze più cercate.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+<section class="calc" id="calc-cd" data-target="" aria-label="Quanti giorni mancano a una data">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl" id="ev-l">Scegli una ricorrenza</span>
+      <div class="opts ev" id="ev" role="group" aria-labelledby="ev-l">
+        <button type="button" data-v="natale" aria-pressed="false">Natale</button>
+        <button type="button" data-v="vigilia" aria-pressed="false">Vigilia</button>
+        <button type="button" data-v="capodanno" aria-pressed="false">Capodanno</button>
+        <button type="button" data-v="befana" aria-pressed="false">Befana</button>
+        <button type="button" data-v="sanvalentino" aria-pressed="false">San Valentino</button>
+        <button type="button" data-v="pasqua" aria-pressed="false">Pasqua</button>
+        <button type="button" data-v="ferragosto" aria-pressed="false">Ferragosto</button>
+        <button type="button" data-v="halloween" aria-pressed="false">Halloween</button>
+      </div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="dt">Oppure scegli una data</label><div class="fld sm"><input id="dt" type="date" min="1900-01-01" max="2200-12-31"></div></div>
+      <div><label class="lbl" for="tm">Ora</label><div class="fld sm"><input id="tm" type="time" value="00:00"></div></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Quanto manca</span>
+    <div class="big" id="r-big">–</div>
+    <div class="cd" id="cd" aria-hidden="true"><div><b id="cd-d">–</b><span>giorni</span></div><div><b id="cd-h">–</b><span>ore</span></div><div><b id="cd-m">–</b><span>minuti</span></div><div><b id="cd-s">–</b><span>secondi</span></div></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Scegli la data nel campo in alto, anche con l’ora. Il conto alla rovescia parte subito e puoi condividerlo con il link. Per contare i giorni tra due date qualsiasi, anche nel passato, usa il <a href="/calcolo-giorni-tra-date/">calcolo dei giorni tra due date</a>.</p></div>
+<h2 id="come">Come conto i giorni che mancano</h2>
+<p>Faccio la differenza tra la data scelta e oggi, contando i giorni di calendario. Domani è a 1 giorno, il giorno dopo a 2. Il conto di ore, minuti e secondi arriva invece all’ora esatta che hai indicato, mezzanotte se lasci 00:00.</p>
+<p class="formula">Giorni che mancano = data scelta − oggi<br>Settimane = giorni ÷ 7</p>
+<p>I giorni lavorativi in mezzo sono quelli dal lunedì al venerdì, esclusi oggi, il giorno scelto e le festività nazionali. Se ti serve contare anche il sabato o il patrono usa il <a href="/calcolo-giorni-lavorativi/">calcolo dei giorni lavorativi</a>.</p>
+
+<h2 id="ricorrenze">Le prossime ricorrenze</h2>
+<div class="tw"><table>
+<thead><tr><th>Ricorrenza</th><th>Data</th></tr></thead>
+<tbody>
+<tr><td>Natale 2026</td><td>venerdì 25 dicembre 2026</td></tr>
+<tr><td>Capodanno 2027</td><td>venerdì 1 gennaio 2027</td></tr>
+<tr><td>Befana</td><td>mercoledì 6 gennaio 2027</td></tr>
+<tr><td>San Valentino</td><td>domenica 14 febbraio 2027</td></tr>
+<tr><td>Pasqua 2027</td><td>domenica 28 marzo 2027</td></tr>
+<tr><td>Ferragosto</td><td>domenica 15 agosto 2027</td></tr>
+<tr><td>Halloween</td><td>domenica 31 ottobre 2027</td></tr>
+</tbody></table></div>
+
+<h2 id="usi">Quando serve</h2>
+<p>Per un compleanno, un matrimonio, un viaggio, l’inizio delle vacanze, un esame o la scadenza di un pagamento. Se la scadenza è fiscale e l’hai già superata, il <a href="/calcolo-ravvedimento-operoso/">ravvedimento operoso</a> ti dice quanto pagare.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come calcolo quanti giorni mancano a una data?</summary><div><p>Scegli la data nel campo in alto. Il risultato è la differenza in giorni di calendario tra oggi e quel giorno.</p></div></details>
+<details><summary>Il giorno di oggi è compreso?</summary><div><p>No. Se la data è domani manca 1 giorno. È lo stesso modo in cui si contano le notti da dormire.</p></div></details>
+<details><summary>Posso condividere il conto alla rovescia?</summary><div><p>Sì, con il pulsante per copiare il link. Chi lo apre vede lo stesso conto alla rovescia, aggiornato al momento in cui lo guarda.</p></div></details>
+<details><summary>Quante settimane mancano?</summary><div><p>Le trovi nel riquadro del risultato, insieme ai giorni che avanzano. Per esempio 45 giorni sono 6 settimane e 3 giorni.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

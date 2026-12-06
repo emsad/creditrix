@@ -1,0 +1,81 @@
+<!--meta {
+  "title": "Quanto manca a Natale 2026? Conto alla rovescia in giorni, ore e minuti",
+  "description": "Quanti giorni mancano a Natale 2026: conto alla rovescia in tempo reale con giorni, ore, minuti e secondi, notti da dormire e giorni lavorativi rimasti.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Quanto manca a Natale", "/quanto-manca-a-natale/"]],
+  "app": "Conto alla rovescia per Natale",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/countdown.js"],
+  "related": ["capodanno", "mancano", "calendario"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Quanto manca a Natale 2026</h1>
+<p class="lead">Il conto alla rovescia per Natale, aggiornato ogni secondo. Ti dico quanti giorni, ore e minuti mancano al 25 dicembre, quante notti devi ancora dormire e quanti giorni di lavoro restano.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+<section class="calc" id="calc-cd" data-target="natale" aria-label="Conto alla rovescia per Natale">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl" id="ev-l">Scegli una ricorrenza</span>
+      <div class="opts ev" id="ev" role="group" aria-labelledby="ev-l">
+        <button type="button" data-v="natale" aria-pressed="false">Natale</button>
+        <button type="button" data-v="vigilia" aria-pressed="false">Vigilia</button>
+        <button type="button" data-v="capodanno" aria-pressed="false">Capodanno</button>
+        <button type="button" data-v="befana" aria-pressed="false">Befana</button>
+        <button type="button" data-v="sanvalentino" aria-pressed="false">San Valentino</button>
+        <button type="button" data-v="pasqua" aria-pressed="false">Pasqua</button>
+        <button type="button" data-v="ferragosto" aria-pressed="false">Ferragosto</button>
+        <button type="button" data-v="halloween" aria-pressed="false">Halloween</button>
+      </div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="dt">Oppure scegli una data</label><div class="fld sm"><input id="dt" type="date" min="1900-01-01" max="2200-12-31"></div></div>
+      <div><label class="lbl" for="tm">Ora</label><div class="fld sm"><input id="tm" type="time" value="00:00"></div></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Quanto manca</span>
+    <div class="big" id="r-big">–</div>
+    <div class="cd" id="cd" aria-hidden="true"><div><b id="cd-d">–</b><span>giorni</span></div><div><b id="cd-h">–</b><span>ore</span></div><div><b id="cd-m">–</b><span>minuti</span></div><div><b id="cd-s">–</b><span>secondi</span></div></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Natale 2026 cade venerdì 25 dicembre. Il 6 dicembre mancano 19 giorni. Con Santo Stefano di sabato 26 e la domenica 27, chi è in ferie dal 24 si gode un weekend lungo di quattro giorni.</p></div>
+<h2 id="date">Natale 2026: le date che contano</h2>
+<div class="tw"><table>
+<thead><tr><th>Giorno</th><th>Data</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Immacolata</td><td>martedì 8 dicembre</td><td>festa nazionale, ponte possibile lunedì 7</td></tr>
+<tr><td>Vigilia di Natale</td><td>giovedì 24 dicembre</td><td>giorno lavorativo</td></tr>
+<tr><td>Natale</td><td>venerdì 25 dicembre</td><td>festa nazionale</td></tr>
+<tr><td>Santo Stefano</td><td>sabato 26 dicembre</td><td>festa nazionale</td></tr>
+<tr><td>San Silvestro</td><td>giovedì 31 dicembre</td><td>giorno lavorativo</td></tr>
+<tr><td>Capodanno</td><td>venerdì 1 gennaio 2027</td><td>festa nazionale</td></tr>
+<tr><td>Epifania</td><td>mercoledì 6 gennaio 2027</td><td>festa nazionale</td></tr>
+</tbody></table></div>
+<p>Dal 24 dicembre al 6 gennaio ci sono 7 giorni lavorativi: 24, 28, 29, 30 e 31 dicembre e 4 e 5 gennaio, più il 7 e l’8 se vuoi allungare fino al weekend. Il calendario completo dell’anno nuovo è nel <a href="/calendario-2027/">calendario 2027 con festività e ponti</a>.</p>
+
+<h2 id="come">Come conto i giorni</h2>
+<p>Il conto arriva alla mezzanotte tra il 24 e il 25 dicembre, con l’ora del tuo telefono o computer. Le notti da dormire sono i giorni di calendario che separano oggi da Natale. I giorni lavorativi sono quelli dal lunedì al venerdì tra domani e la Vigilia, senza le festività nazionali.</p>
+<p>Puoi usare lo stesso conto alla rovescia per altre ricorrenze, come <a href="/quanto-manca-a-capodanno/">Capodanno</a>, Pasqua o San Valentino, oppure per una data tutta tua con la pagina <a href="/quanti-giorni-mancano/">quanti giorni mancano</a>.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanti giorni mancano a Natale?</summary><div><p>Il numero in alto si aggiorna da solo. Dal 1° dicembre mancano 24 giorni, dal 6 dicembre 19, dal 15 dicembre 10.</p></div></details>
+<details><summary>In che giorno cade Natale 2026?</summary><div><p>Venerdì 25 dicembre 2026. Santo Stefano è sabato 26.</p></div></details>
+<details><summary>In che giorno cade Natale 2027?</summary><div><p>Sabato 25 dicembre 2027, con Santo Stefano domenica 26.</p></div></details>
+<details><summary>La Vigilia di Natale è festiva?</summary><div><p>No, il 24 dicembre è un giorno lavorativo. Molti contratti prevedono però l’uscita anticipata e molte aziende chiudono.</p></div></details>
+<details><summary>Quando arriva la tredicesima?</summary><div><p>Di solito con lo stipendio di dicembre, prima di Natale. Puoi stimarla con il <a href="/calcolo-tredicesima/">calcolo della tredicesima</a>.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
