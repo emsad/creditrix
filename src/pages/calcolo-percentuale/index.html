@@ -1,16 +1,16 @@
 <!--meta {
-  "title": "Calcolo percentuale online: di un numero, sconti e tra due numeri",
-  "description": "Calcola la percentuale di un numero, sconti, aumenti, variazione percentuale, prezzo prima dello sconto, ricarico e margine. Con formule ed esempi.",
+  "title": "Calcolo percentuale online: tra due numeri, sconti, incidenza e ribasso",
+  "description": "Calcola la percentuale di un numero e tra due numeri, sconti, aumenti, variazione, incidenza percentuale, scorporo, ribasso d’asta, ricarico e margine.",
   "section": "utility",
   "crumbs": [["Utility", "/utility/"], ["Calcolo percentuale", "/calcolo-percentuale/"]],
   "app": "Calcolo percentuale",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "scripts": ["/assets/js/percentuale.js"],
   "related": ["iva", "scorporo", "interessi"]
 } -->
 <div class="phead">{{crumbs}}
 <h1>Calcolo percentuale</h1>
-<p class="lead">Sette calcolatrici in una pagina. Scrivi i numeri nella riga che ti serve e il risultato appare subito, con il passaggio usato.</p>
+<p class="lead">Dieci calcolatrici in una pagina. Scrivi i numeri nella riga che ti serve e il risultato appare subito, con il passaggio usato.</p>
 <p class="upd">Aggiornato il {{updated}}</p>
 </div>
 
@@ -23,6 +23,11 @@
   <div class="pc" data-f="what">
     <h2 class="pc-t">Che percentuale è un numero rispetto a un altro</h2>
     <p class="pc-q"><span class="fld in"><input data-i="a" inputmode="decimal" value="45" aria-label="Parte"></span> è che percentuale di <span class="fld in"><input data-i="b" inputmode="decimal" value="180" aria-label="Totale"></span>?</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="inc">
+    <h2 class="pc-t">Incidenza percentuale di una voce sul totale</h2>
+    <p class="pc-q">Una voce di <span class="fld in"><input data-i="a" inputmode="decimal" value="18.500" aria-label="Voce"><span>€</span></span> su un totale di <span class="fld in"><input data-i="b" inputmode="decimal" value="92.500" aria-label="Totale"><span>€</span></span> incide per</p>
     <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
   </div>
   <div class="pc" data-f="chg">
@@ -43,6 +48,16 @@
   <div class="pc" data-f="orig">
     <h2 class="pc-t">Prezzo prima dello sconto</h2>
     <p class="pc-q">Ho pagato <span class="fld in"><input data-i="b" inputmode="decimal" value="63" aria-label="Prezzo pagato"><span>€</span></span> con uno sconto del <span class="fld in"><input data-i="a" inputmode="decimal" value="30" aria-label="Sconto"><span>%</span></span>. Il prezzo pieno era</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="scorp">
+    <h2 class="pc-t">Scorporare una percentuale da un totale</h2>
+    <p class="pc-q">Da <span class="fld in"><input data-i="b" inputmode="decimal" value="1.220" aria-label="Totale"></span> tolgo il <span class="fld in"><input data-i="a" inputmode="decimal" value="22" aria-label="Percentuale inclusa"><span>%</span></span> già compreso. La base è</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="rib">
+    <h2 class="pc-t">Ribasso percentuale su una base d’asta</h2>
+    <p class="pc-q">Base d’asta <span class="fld in"><input data-i="a" inputmode="decimal" value="150.000" aria-label="Base d’asta"><span>€</span></span>, offerta <span class="fld in"><input data-i="b" inputmode="decimal" value="127.500" aria-label="Importo offerto"><span>€</span></span>. Il ribasso è</p>
     <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
   </div>
   <div class="pc" data-f="mark">
@@ -68,12 +83,30 @@
 <tr><td>Da 1.200 a 1.380</td><td>180 ÷ 1.200 × 100</td><td class="r">+15%</td></tr>
 <tr><td>89,90 € scontato del 30%</td><td>89,90 × 0,70</td><td class="r">62,93 €</td></tr>
 <tr><td>63 € dopo uno sconto del 30%</td><td>63 ÷ 0,70</td><td class="r">90 €</td></tr>
+<tr><td>Incidenza di 18.500 € su 92.500 €</td><td>18.500 ÷ 92.500 × 100</td><td class="r">20%</td></tr>
+<tr><td>Scorporo del 22% da 1.220</td><td>1.220 ÷ 1,22</td><td class="r">1.000</td></tr>
+<tr><td>Ribasso da 150.000 € a 127.500 €</td><td>22.500 ÷ 150.000 × 100</td><td class="r">15%</td></tr>
 </tbody></table></div>
 
 <h2 id="sconti">Sconti e aumenti</h2>
 <p>Per applicare uno sconto moltiplico il prezzo per 1 meno lo sconto. Con il 30% il moltiplicatore è 0,70. Per un aumento moltiplico per 1 più la percentuale, quindi con il 3% per 1,03.</p>
 <p>Attenzione agli sconti in sequenza. Uno sconto del 20% seguito da un altro del 10% non fa il 30%. Il prezzo diventa 0,80 × 0,90 = 0,72 volte quello iniziale, quindi lo sconto totale è del 28%.</p>
 <p>Lo stesso vale al contrario. Se un prezzo scende del 50% e poi sale del 50% non torna al valore di partenza: 100 diventa 50 e poi 75.</p>
+
+<h2 id="incidenza">Come si calcola l’incidenza percentuale</h2>
+<p>L’incidenza percentuale dice quanto pesa una voce sul totale. Si usa per i costi in un bilancio, per il costo del personale sul fatturato o per una spesa sul budget di casa. Il calcolo è lo stesso della percentuale tra due numeri: divido la voce per il totale e moltiplico per 100.</p>
+<p class="formula">Incidenza % = voce ÷ totale × 100</p>
+<p>Se l’affitto costa 18.500 € l’anno su 92.500 € di costi totali, incide per il 20%. Sommando le incidenze di tutte le voci devo ottenere 100%, ed è un buon modo per controllare i conti.</p>
+
+<h2 id="scorporo">Come scorporare una percentuale</h2>
+<p>Scorporare vuol dire togliere da un totale una percentuale che è già compresa, come l’IVA in un prezzo o una commissione in un importo. L’errore più comune è sottrarre la percentuale dal totale. Il 22% di 1.220 è 268,40, ma la base non è 951,60. La percentuale era calcolata sulla base, quindi divido il totale per 1 più la percentuale.</p>
+<p class="formula">Base = totale ÷ (1 + percentuale ÷ 100)<br>Quota scorporata = totale − base</p>
+<p>Con 1.220 e il 22% la base è 1.220 ÷ 1,22 = 1.000 e la quota scorporata è 220. Per l’IVA trovi un calcolatore dedicato nella pagina dello <a href="/scorporo-iva/">scorporo IVA</a>.</p>
+
+<h2 id="ribasso">Come si calcola il ribasso percentuale</h2>
+<p>Nelle gare d’appalto il ribasso è lo sconto che l’impresa offre sulla base d’asta. Si esprime in percentuale e si calcola sulla base d’asta, non sull’offerta.</p>
+<p class="formula">Ribasso % = (base d’asta − importo offerto) ÷ base d’asta × 100<br>Importo offerto = base d’asta × (1 − ribasso ÷ 100)</p>
+<p>Con una base di 150.000 € e un’offerta di 127.500 € il ribasso è del 15%. Gli oneri per la sicurezza non sono soggetti a ribasso, quindi vanno tolti dalla base prima del calcolo e aggiunti dopo.</p>
 
 <h2 id="ricarico">Differenza tra ricarico e margine</h2>
 <p>Il ricarico si calcola sul costo, il margine sul prezzo di vendita. Se compro a 40 € e vendo a 60 €, guadagno 20 €. Il ricarico è 20 ÷ 40 = 50%, il margine è 20 ÷ 60 = 33,33%. Chi confonde i due rischia di sbagliare i listini.</p>
@@ -85,6 +118,9 @@
 <details><summary>Come si calcola la percentuale tra due numeri?</summary><div><p>Dividi la parte per il totale e moltiplica per 100. Su 250 studenti, 60 promossi con lode sono il 60 ÷ 250 × 100 = 24%.</p></div></details>
 <details><summary>Come si calcola uno sconto del 20%?</summary><div><p>Moltiplica il prezzo per 0,80. Su 120 € lo sconto è 24 € e paghi 96 €.</p></div></details>
 <details><summary>Come trovo il prezzo originale da un prezzo scontato?</summary><div><p>Dividi il prezzo scontato per 1 meno lo sconto. Se hai pagato 63 € con il 30% di sconto, il prezzo pieno era 63 ÷ 0,70 = 90 €.</p></div></details>
+<details><summary>Come si calcola l’incidenza percentuale di un costo?</summary><div><p>Dividi il costo per il totale e moltiplica per 100. Un costo del personale di 30.000 € su 120.000 € di fatturato incide per il 25%.</p></div></details>
+<details><summary>Come si scorpora una percentuale da un importo?</summary><div><p>Dividi l’importo per 1 più la percentuale. Per togliere il 10% già compreso in 550 fai 550 ÷ 1,10 = 500. Sottrarre il 10% di 550 darebbe 495, che è sbagliato.</p></div></details>
+<details><summary>Come si calcola il ribasso d’asta?</summary><div><p>Sottrai l’offerta dalla base d’asta, dividi per la base d’asta e moltiplica per 100. Un’offerta di 85.000 € su una base di 100.000 € è un ribasso del 15%.</p></div></details>
 <details><summary>Qual è la differenza tra punti percentuali e percentuale?</summary><div><p>Se un tasso passa dal 2% al 3% è salito di 1 punto percentuale, ma in termini relativi è aumentato del 50%. Sono due modi diversi di misurare lo stesso cambiamento.</p></div></details>
 </div>
 {{disclaimer}}

@@ -1,10 +1,10 @@
 <!--meta {
-  "title": "Calcolo fattura avvocato e professionista 2026, IVA e ritenuta",
-  "description": "Calcola la fattura di avvocati e professionisti: spese generali 15%, CPA o rivalsa INPS 4%, IVA, ritenuta 20% e bollo. Anche al contrario, dal netto.",
+  "title": "Calcolo fattura avvocato e professionista 2026: IVA, CPA e scorporo",
+  "description": "Calcola la fattura di avvocati e professionisti: spese generali 15%, CPA o rivalsa INPS 4%, IVA, ritenuta 20% e bollo. Scorporo IVA e CPA dal totale o dal netto.",
   "section": "fisco",
   "crumbs": [["Fisco", "/fisco/"], ["Calcolo fattura avvocato e professionista", "/calcolo-fattura/"]],
   "app": "Calcolo fattura professionista",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "scripts": ["/assets/js/fattura.js"],
   "related": ["iva", "scorporo", "forfettario"]
 } -->
@@ -149,6 +149,22 @@
 </tbody></table></div>
 <p>Per rifare il calcolo scegli “Avvocati, Cassa Forense 4%” nella previdenza: le spese generali si attivano da sole. Per lo scorporo, cioè per partire dal totale o dal netto, usa “Parto da”.</p>
 
+<h2 id="scorporo-iva-cpa">Scorporo IVA e CPA dal totale</h2>
+<p>Lo scorporo serve quando conosci il totale della fattura, o la cifra concordata con il cliente, e devi trovare il compenso. Non basta togliere il 22% e poi il 4%, perché ogni voce è calcolata su quella precedente. Divido il totale per il prodotto dei coefficienti.</p>
+<p class="formula">Avvocato: compenso = totale ÷ (1,15 × 1,04 × 1,22) = totale ÷ 1,45912<br>Professionista con cassa al 4%: compenso = totale ÷ (1,04 × 1,22) = totale ÷ 1,2688</p>
+<h3>Esempio con 1.000 € di totale fattura</h3>
+<div class="tw"><table>
+<thead><tr><th>Voce</th><th class="r">Avvocato</th><th class="r">Cassa al 4%</th></tr></thead>
+<tbody>
+<tr><td>Compenso</td><td class="r">685,34 €</td><td class="r">788,15 €</td></tr>
+<tr><td>Spese generali 15%</td><td class="r">102,80 €</td><td class="r">non previste</td></tr>
+<tr><td>CPA o contributo integrativo 4%</td><td class="r">31,53 €</td><td class="r">31,53 €</td></tr>
+<tr><td>Imponibile IVA</td><td class="r">819,67 €</td><td class="r">819,67 €</td></tr>
+<tr><td>IVA 22%</td><td class="r">180,33 €</td><td class="r">180,33 €</td></tr>
+<tr><td><b>Totale fattura</b></td><td class="r"><b>1.000,00 €</b></td><td class="r"><b>1.000,00 €</b></td></tr>
+</tbody></table></div>
+<p>L’imponibile IVA è lo stesso nei due casi, perché IVA e contributo sono uguali. Cambia solo come si divide tra compenso e spese generali. Nel calcolatore scegli “Parto da Totale” e la tua cassa, e ottieni anche la ritenuta e il netto.</p>
+
 <h2 id="ritenuta">Quando si applica la ritenuta d’acconto</h2>
 <p>La ritenuta del 20% si applica quando il cliente è un sostituto d’imposta: aziende, enti pubblici, condomini, studi e altri professionisti. Il cliente la trattiene dal pagamento e la versa con F24 entro il 16 del mese successivo. Per te è un anticipo delle tasse, che scali nella dichiarazione dei redditi.</p>
 <p>Se il cliente è un privato la ritenuta non si applica e incassi tutto il totale della fattura.</p>
@@ -162,6 +178,8 @@
 <details><summary>Come calcolo il compenso partendo dal netto che voglio incassare?</summary><div><p>Scegli “Parto da Netto” e scrivi la cifra. Con Inarcassa, IVA 22% e ritenuta, per incassare 1.000 € netti il compenso è 935,63 €. Con la Gestione separata e la rivalsa del 4% è 942,68 €.</p></div></details>
 <details><summary>Come si calcola la fattura di un avvocato?</summary><div><p>Al compenso aggiungo il 15% di spese generali, poi la CPA del 4% su compenso e spese generali, poi l’IVA al 22% su tutto. Se il cliente è un’azienda trattiene il 20% di ritenuta su compenso e spese generali. Con 1.000 € di compenso la fattura è di 1.459,12 € e il netto 1.229,12 €.</p></div></details>
 <details><summary>Come faccio lo scorporo della fattura dell’avvocato?</summary><div><p>Scegli “Parto da Totale” o “Parto da Netto” e la Cassa Forense. Trovo il compenso che porta a quel totale, con spese generali, CPA, IVA e ritenuta già calcolate.</p></div></details>
+<details><summary>Come si calcolano IVA e CPA in una fattura?</summary><div><p>Prima calcolo la CPA del 4% sul compenso, più le spese generali se sei avvocato. Poi applico l’IVA al 22% sulla somma di compenso, spese generali e CPA. La CPA quindi entra nella base dell’IVA.</p></div></details>
+<details><summary>Come si scorporano IVA e CPA da un importo?</summary><div><p>Per un professionista con cassa al 4% divido l’importo per 1,2688. Per un avvocato, che ha anche le spese generali del 15%, divido per 1,45912. Da 1.000 € di totale l’avvocato ha un compenso di 685,34 €.</p></div></details>
 <details><summary>La rivalsa INPS del 4% è obbligatoria?</summary><div><p>No. Chi è iscritto alla Gestione separata può addebitarla ma non è obbligato. Se non la addebiti togli la spunta in “Altre opzioni”.</p></div></details>
 <details><summary>Il contributo integrativo della cassa subisce la ritenuta?</summary><div><p>No. La ritenuta si calcola sul compenso e sull’eventuale rivalsa INPS, non sul contributo integrativo delle casse professionali.</p></div></details>
 <details><summary>Chi paga la marca da bollo da 2 €?</summary><div><p>Il bollo è dovuto su fatture senza IVA sopra 77,47 €. Lo versa chi emette la fattura, ma può addebitarlo al cliente. Se l’addebiti, il bollo non entra nel calcolo della previdenza.</p></div></details>
