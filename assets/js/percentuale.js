@@ -1,4 +1,4 @@
-/* Calcolo percentuale: sette calcolatrici indipendenti nella stessa pagina. */
+/* Calcolo percentuale: dieci calcolatrici indipendenti nella stessa pagina. */
 (function () {
   'use strict';
   var C = window.CX;
@@ -14,6 +14,12 @@
   var F = {
     of: function (a, b) { var r = b * a / 100; return [n(r), b + ' × ' + n(a) + ' ÷ 100']; },
     what: function (a, b) { if (!b) return null; var r = a / b * 100; return [n(r) + '%', n(a) + ' ÷ ' + n(b) + ' × 100']; },
+    inc: function (a, b) { if (!b) return null; var r = a / b * 100; return [n(r) + '%', 'La voce pesa ' + n(r) + ' su 100. Calcolo ' + n(a) + ' ÷ ' + n(b) + ' × 100']; },
+    scorp: function (a, b) { if (a <= -100) return null; var r = b / (1 + a / 100); return [n(r), 'Quota scorporata ' + n(b - r) + '. Calcolo ' + n(b) + ' ÷ ' + n(1 + a / 100, 4)]; },
+    rib: function (a, b) {
+      if (!a) return null; var r = (a - b) / a * 100;
+      return [n(r, 3) + '%', 'Sconto di ' + C.eur(a - b) + ' sulla base d’asta. Calcolo ' + n(a - b) + ' ÷ ' + n(a) + ' × 100'];
+    },
     chg: function (a, b) {
       if (!a) return null; var r = (b - a) / Math.abs(a) * 100;
       return [(r > 0 ? '+' : r < 0 ? '−' : '') + n(Math.abs(r)) + '%', (r >= 0 ? 'Aumento' : 'Diminuzione') + ' di ' + n(Math.abs(b - a)) + ' su ' + n(a)];
