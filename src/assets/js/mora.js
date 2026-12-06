@@ -90,7 +90,7 @@
     }).join('');
     last = 'Fattura ' + C.eur(cap) + ' · scadenza ' + fmtD(scad) + ' · pagamento ' + fmtD(pag) + ' · ' + r.days + ' giorni · Interessi di mora ' + C.eur(r.tot) + (forf ? ' · Forfettario 40,00 €' : '') + ' · Totale ' + C.eur(cap + due);
     C.next('Prima di chiedere gli interessi manda un sollecito scritto con il conteggio. Ecco cosa ti può servire.', [
-      { t: 'Il debitore è un privato?', d: 'Calcola gli interessi legali tra le stesse date', u: '/calcolo-interessi/' + C.q({ calcolo: 'legal', capitale: C.num(cap), dal: s1, al: s2 }) },
+      { t: 'Il debitore è un privato?', d: 'Calcola gli interessi legali tra le stesse date', u: '/calcolo-interessi-legali/' + C.q({ capitale: C.num(cap), dal: s1, al: s2 }) },
       { t: 'Quanti giorni lavorativi di ritardo?', d: 'Conta i giorni tra scadenza e pagamento', u: '/calcolo-giorni-tra-date/' },
       { t: 'Devi rifare la fattura?', d: 'Compenso, IVA, ritenuta e netto', u: '/calcolo-fattura/' }]);
     C.state({ imp: raw.trim(), scad: s1, pag: s2 === iso(Date.now()) ? '' : s2, tipo: agri ? 'agri' : '', vecchio: old && !pre ? 'si' : '', forf: forf ? '' : 'no' });

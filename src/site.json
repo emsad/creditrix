@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "17",
+  "version": "18",
   "categories": [
     {
       "key": "fisco",
@@ -101,6 +101,18 @@
       "ex": "40.000 € di ricavi e 8.000 € di costi → <em>forfettario +2.053 €</em>"
     },
     {
+      "key": "ravvedimento",
+      "cta": "Calcola il ravvedimento",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-ravvedimento-operoso/",
+      "name": "Calcolo ravvedimento operoso 2026",
+      "short": "Ravvedimento operoso",
+      "desc": "Sanzione ridotta e interessi per un F24 pagato in ritardo",
+      "ex": "1.000 € pagati con 10 giorni di ritardo → <em>1.008,77 €</em>",
+      "kw": "ravvedimento operoso sprint f24 ritardo omesso versamento sanzione ridotta interessi tasso legale codice tributo"
+    },
+    {
       "key": "tfr",
       "cta": "Calcola il tuo TFR",
       "cat": "lavoro",
@@ -125,6 +137,18 @@
       "ex": "RAL 30.000 € in Lombardia → circa <em>1.670 € al mese</em>"
     },
     {
+      "key": "legali",
+      "cta": "Calcola gli interessi legali",
+      "cat": "risparmio",
+      "live": true,
+      "url": "/calcolo-interessi-legali/",
+      "name": "Calcolo interessi legali 2026",
+      "short": "Interessi legali",
+      "desc": "Interessi legali tra due date, con i tassi dal 1942",
+      "ex": "10.000 € per tutto il 2026 → <em>160,00 €</em>",
+      "kw": "interessi legali tasso legale 2026 1,6% tra due date conteggio deposito cauzionale risarcimento credito rivalutazione"
+    },
+    {
       "key": "interessi",
       "cta": "Calcola gli interessi",
       "cat": "risparmio",
@@ -132,9 +156,9 @@
       "url": "/calcolo-interessi/",
       "name": "Calcolo interessi",
       "short": "Calcolo interessi",
-      "desc": "Interesse semplice, composto e tasso legale",
+      "desc": "Interesse semplice e composto, risparmio con versamenti",
       "ex": "10.000 € al 3% per 5 anni → <em>1.500,00 €</em>",
-      "kw": "interesse composto semplice tasso legale rendimento"
+      "kw": "interesse composto semplice capitalizzazione rendimento risparmio pac versamenti mensili inflazione"
     },
     {
       "key": "percentuale",
@@ -159,6 +183,18 @@
       "desc": "Giorni di calendario e lavorativi, con le festività italiane",
       "kw": "giorni tra due date differenza date giorni lavorativi festivi calendario aggiungere giorni scadenza",
       "ex": "Dal 1/1 al 31/12/2026 → <em>254 giorni lavorativi</em>"
+    },
+    {
+      "key": "lavorativi",
+      "cta": "Conta i giorni lavorativi",
+      "cat": "utility",
+      "live": true,
+      "url": "/calcolo-giorni-lavorativi/",
+      "name": "Calcolo giorni lavorativi",
+      "short": "Giorni lavorativi",
+      "desc": "Giorni lavorativi tra due date e scadenze, con festività",
+      "ex": "Dicembre 2026 → <em>21 giorni lavorativi</em>",
+      "kw": "giorni lavorativi lavorativo feriali festività calendario 2026 2027 sabato patrono scadenza"
     }
   ]
 }

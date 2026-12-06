@@ -1,0 +1,188 @@
+<!--meta {
+  "title": "Calcolo interessi legali 2026 tra due date, con tassi storici",
+  "description": "Calcola gli interessi legali su una somma tra due date, con il tasso legale 2026 all’1,6% e tutti i tassi dal 1942. Dettaglio tratto per tratto e capitalizzazione annua.",
+  "section": "risparmio",
+  "crumbs": [["Risparmio", "/risparmio/"], ["Calcolo interessi legali", "/calcolo-interessi-legali/"]],
+  "app": "Calcolo interessi legali",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/interessi.js"],
+  "related": ["mora", "giorni", "interessi"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo interessi legali 2026</h1>
+<p class="lead">Scrivi la somma e le due date. Divido il periodo nei tratti in cui è rimasto in vigore lo stesso tasso legale e ti mostro gli interessi di ognuno, dal 1942 a oggi.</p>
+<p class="upd">Aggiornato il {{updated}} con il tasso legale 2026 all’1,6%</p>
+</div>
+
+<section class="calc" id="calc-int" data-only="legal" aria-label="Calcolatore interessi legali tra due date">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="Cosa vuoi calcolare" hidden>
+      <button type="button" data-v="base" aria-pressed="false">Capitale e tasso</button>
+      <button type="button" data-v="legal" aria-pressed="true">Interessi legali</button>
+      <button type="button" data-v="pac" aria-pressed="false">Risparmio</button>
+    </div>
+    <div>
+      <label class="lbl" for="cap" id="cap-l">Somma dovuta</label>
+      <div class="fld" id="cap-f"><input id="cap" data-range="1000|200000|500" inputmode="decimal" autocomplete="off" value="10.000"><span>€</span></div>
+    </div>
+
+    <div class="grp" data-k="base" hidden>
+      <div class="seg sm" id="mode" role="group" aria-label="Tipo di interesse">
+        <button type="button" data-v="simple" aria-pressed="true">Interesse semplice</button>
+        <button type="button" data-v="compound" aria-pressed="false">Interesse composto</button>
+      </div>
+      <div>
+        <label class="lbl" for="rate">Tasso annuo</label>
+        <div class="fld"><input id="rate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="3"><span>%</span></div>
+        <p class="hint"><button type="button" class="linkbtn" id="legal">Usa il tasso legale 2026, 1,6%</button></p>
+      </div>
+      <div>
+        <span class="lbl" id="d-l">Durata</span>
+        <div class="cols3" role="group" aria-labelledby="d-l">
+          <div class="fld"><input id="yy" inputmode="numeric" value="5" aria-label="Anni"><span>anni</span></div>
+          <div class="fld"><input id="mm" inputmode="numeric" value="0" aria-label="Mesi"><span>mesi</span></div>
+          <div class="fld"><input id="dd" inputmode="numeric" value="0" aria-label="Giorni"><span>gg</span></div>
+        </div>
+      </div>
+      <div id="cap-w" hidden>
+        <label class="lbl" for="cap-n">Capitalizzazione</label>
+        <div class="fld"><select id="cap-n"><option value="1">Annuale</option><option value="2">Semestrale</option><option value="4">Trimestrale</option><option value="12">Mensile</option><option value="365">Giornaliera</option></select></div>
+      </div>
+    </div>
+
+    <div class="grp" data-k="legal">
+      <div class="mini">
+        <div><label class="lbl" for="d1">Dal giorno</label><div class="fld sm"><input id="d1" type="date" value="2020-01-01" min="1942-04-19" max="2099-12-31"></div></div>
+        <div><label class="lbl" for="d2">Al giorno</label><div class="fld sm"><input id="d2" type="date" value="2026-12-04" min="1942-04-19" max="2099-12-31"></div></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="anat"> Capitalizzo gli interessi ogni anno, solo se previsto da contratto o sentenza</label>
+      <p class="hint">Uso per ogni periodo il tasso legale in vigore in quei giorni, dal 1942 a oggi.</p>
+    </div>
+
+    <div class="grp" data-k="pac" hidden>
+      <div>
+        <label class="lbl" for="dep">Versamento ogni mese</label>
+        <div class="fld sm"><input id="dep" data-range="0|2000|10" inputmode="decimal" autocomplete="off" value="200"><span>€ al mese</span></div>
+      </div>
+      <div class="mini">
+        <div><label class="lbl" for="prate">Rendimento annuo</label><div class="fld sm"><input id="prate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="4"><span>%</span></div></div>
+        <div><label class="lbl" for="pyy">Durata</label><div class="fld sm"><input id="pyy" data-range="1|50|1" inputmode="numeric" autocomplete="off" value="20"><span>anni</span></div></div>
+      </div>
+      <div>
+        <label class="lbl" for="infl">Inflazione media prevista</label>
+        <div class="fld sm"><input id="infl" inputmode="decimal" autocomplete="off" value="2"><span>% l’anno</span></div>
+        <p class="hint">Serve a stimare quanto varrà il capitale in potere d’acquisto di oggi.</p>
+      </div>
+    </div>
+
+    <div id="tax-w">
+      <span class="lbl" id="t-l">Tasse sugli interessi</span>
+      <div class="opts" id="tax" role="group" aria-labelledby="t-l">
+        <button type="button" data-v="0" aria-pressed="true">Nessuna</button>
+        <button type="button" data-v="26" aria-pressed="false">26%</button>
+        <button type="button" data-v="12.5" aria-pressed="false">12,5%</button>
+      </div>
+      <p class="hint">26% per conti deposito, conti correnti, obbligazioni e fondi. 12,5% per i titoli di Stato.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Interessi maturati</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<section class="chartbox" id="chart-w" hidden aria-labelledby="chart-t">
+  <h2 id="chart-t" class="ch-t">Come cresce il capitale, anno per anno</h2>
+  <div class="legend"><span><i style="background:#a3adf5"></i>Versato</span><span><i style="background:#2438ff"></i>Interessi lordi</span></div>
+  <div class="chart" id="chart"></div>
+  <div class="tip" id="tip" hidden></div>
+</section>
+
+<details class="yr" id="yr" hidden><summary id="yr-s">Vedi il dettaglio</summary>
+<div class="tw"><table><thead id="th"></thead><tbody id="tbl"></tbody></table></div>
+</details>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il tasso di interesse legale nel 2026 è l’1,6% annuo. Su 10.000 € per un anno intero gli interessi legali sono 160 €. Per periodi a cavallo di più anni applico a ogni tratto il tasso in vigore in quei giorni.</p></div>
+<h2 id="come">Come si calcolano gli interessi legali</h2>
+<p>Gli interessi legali sono interessi semplici. Si calcolano sulla somma dovuta, per i giorni effettivi, con il tasso fissato ogni anno dal Ministero dell’Economia. Se il periodo attraversa più anni divido il calcolo in tratti, uno per ogni tasso.</p>
+<p class="formula">Interessi del tratto = somma × tasso ÷ 100 × giorni ÷ 365<br>Interessi totali = somma degli interessi di tutti i tratti</p>
+<p>Il giorno iniziale non si conta, quello finale sì. Gli anni bisestili si contano comunque su 365 giorni, come fa l’Agenzia delle Entrate per il ravvedimento.</p>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Caso</th><th>Calcolo</th><th class="r">Interessi</th></tr></thead>
+<tbody>
+<tr><td>10.000 € per tutto il 2026</td><td>10.000 × 1,6% × 365 ÷ 365</td><td class="r">160,00 €</td></tr>
+<tr><td>5.000 € per 90 giorni nel 2026</td><td>5.000 × 1,6% × 90 ÷ 365</td><td class="r">19,73 €</td></tr>
+<tr><td>10.000 € dal 01/01/2025 al 01/01/2027</td><td>365 giorni al 2% + 365 giorni all’1,6%</td><td class="r">360,00 €</td></tr>
+</tbody></table></div>
+
+<h2 id="tasso">Il tasso di interesse legale 2026</h2>
+<p>Dal 1° gennaio 2026 il tasso legale è l’1,6% annuo, fissato con decreto del Ministero dell’Economia e delle Finanze del 10 dicembre 2025. Nel 2025 era il 2%. Il Ministero lo aggiorna ogni anno entro il 15 dicembre, in base al rendimento dei titoli di Stato e all’inflazione, come prevede l’art. 1284 del codice civile.</p>
+
+<h2 id="quando">Quando si applicano gli interessi legali</h2>
+<p>Si applicano quando una somma è dovuta e il contratto non prevede un tasso diverso. I casi più comuni sono rimborsi, risarcimenti, restituzione del deposito cauzionale dell’affitto, assegni di mantenimento pagati in ritardo e debiti tra privati. Si usano anche nel ravvedimento operoso, per regolarizzare un F24 pagato in ritardo.</p>
+<p>Se il debitore è un’impresa o la pubblica amministrazione e il credito nasce da una fattura, spettano invece gli interessi di mora, molto più alti. Li calcoli con il <a href="/calcolo-interessi-moratori/">calcolatore degli interessi di mora</a>.</p>
+
+<h2 id="capitalizzazione">Capitalizzazione degli interessi</h2>
+<p>Di regola gli interessi legali non producono altri interessi. La capitalizzazione, chiamata anatocismo, è ammessa solo dal giorno della domanda giudiziale o per un accordo successivo alla scadenza, e solo per interessi dovuti da almeno sei mesi, come prevede l’art. 1283 del codice civile. Spunta l’opzione nel calcolatore solo se rientri in questi casi.</p>
+
+<h2 id="storico">Tutti i tassi legali dal 1942 a oggi</h2>
+
+<div class="tw"><table><thead><tr><th>In vigore</th><th class="r">Tasso annuo</th></tr></thead><tbody>
+<tr><td>dal 01/01/2026</td><td class="r">1,6%</td></tr>
+<tr><td>dal 01/01/2025</td><td class="r">2%</td></tr>
+<tr><td>dal 01/01/2024</td><td class="r">2,5%</td></tr>
+<tr><td>dal 01/01/2023</td><td class="r">5%</td></tr>
+<tr><td>dal 01/01/2022</td><td class="r">1,25%</td></tr>
+<tr><td>dal 01/01/2021</td><td class="r">0,01%</td></tr>
+<tr><td>dal 01/01/2020</td><td class="r">0,05%</td></tr>
+<tr><td>dal 01/01/2019</td><td class="r">0,8%</td></tr>
+<tr><td>dal 01/01/2018</td><td class="r">0,3%</td></tr>
+<tr><td>dal 01/01/2017</td><td class="r">0,1%</td></tr>
+<tr><td>dal 01/01/2016</td><td class="r">0,2%</td></tr>
+<tr><td>dal 01/01/2015</td><td class="r">0,5%</td></tr>
+<tr><td>dal 01/01/2014</td><td class="r">1%</td></tr>
+<tr><td>dal 01/01/2012</td><td class="r">2,5%</td></tr>
+<tr><td>dal 01/01/2011</td><td class="r">1,5%</td></tr>
+<tr><td>dal 01/01/2010</td><td class="r">1%</td></tr>
+<tr><td>dal 01/01/2008</td><td class="r">3%</td></tr>
+<tr><td>dal 01/01/2004</td><td class="r">2,5%</td></tr>
+<tr><td>dal 01/01/2002</td><td class="r">3%</td></tr>
+<tr><td>dal 01/01/2001</td><td class="r">3,5%</td></tr>
+<tr><td>dal 01/01/1999</td><td class="r">2,5%</td></tr>
+<tr><td>dal 01/01/1997</td><td class="r">5%</td></tr>
+<tr><td>dal 16/12/1990</td><td class="r">10%</td></tr>
+<tr><td>dal 19/04/1942</td><td class="r">5%</td></tr>
+</tbody></table></div>
+<p>Fonte: decreti del Ministero dell’Economia pubblicati in Gazzetta Ufficiale, raccolti nella tabella storica di rivaluta.it.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Qual è il tasso di interesse legale 2026?</summary><div><p>L’1,6% annuo, in vigore dal 1° gennaio 2026. Nel 2025 era il 2% e nel 2024 il 2,5%.</p></div></details>
+<details><summary>Come si calcolano gli interessi legali tra due date?</summary><div><p>Divido il periodo nei tratti in cui è rimasto in vigore lo stesso tasso. Per ogni tratto moltiplico la somma per il tasso e per i giorni e divido per 365, poi sommo i risultati. Il calcolatore mostra il dettaglio di ogni tratto.</p></div></details>
+<details><summary>Come si calcolano gli interessi legali giornalieri?</summary><div><p>Divido l’interesse annuo per 365. Nel 2026 su 10.000 € l’interesse legale è di circa 0,44 € al giorno.</p></div></details>
+<details><summary>Gli interessi legali sul deposito cauzionale spettano all’inquilino?</summary><div><p>Sì. L’art. 11 della Legge 392/1978 prevede che il deposito produca interessi legali, da corrispondere all’inquilino alla fine di ogni anno.</p></div></details>
+<details><summary>Che differenza c’è tra interessi legali e interessi di mora?</summary><div><p>Gli interessi legali valgono tra privati e quando il contratto non dice nulla. Gli interessi di mora del D.Lgs. 231/2002 valgono per le fatture tra imprese e verso la pubblica amministrazione e sono pari al tasso BCE più 8 punti.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1284" rel="noopener"><span><b>Codice civile, art. 1284</b><span>saggio degli interessi legali, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1283" rel="noopener"><span><b>Codice civile, art. 1283</b><span>anatocismo</span></span></a></li>
+<li><a href="https://www.gazzettaufficiale.it/" rel="noopener"><span><b>D.M. MEF 10 dicembre 2025</b><span>tasso legale 1,6% dal 1° gennaio 2026, Gazzetta Ufficiale n. 289 del 13 dicembre 2025</span></span></a></li>
+<li><a href="https://www.rivaluta.it/tabellasaggiolegale.asp" rel="noopener"><span><b>Tabella storica del saggio legale</b><span>tassi dal 1942 a oggi, su rivaluta.it</span></span></a></li>
+</ul>
+<p class="small muted">Tasso legale controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

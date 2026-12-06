@@ -140,6 +140,9 @@ const IC = {
   tfr: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32"/><path class="a-grow" d="M14 34V24"/><path class="a-grow a-d2" d="M24 34V16"/><path class="a-grow" style="animation-delay:.6s" d="M34 34V10"/></svg>`,
   interessi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38c10 0 14-4 20-12s10-14 16-16"/><path class="a-draw" d="M34 10h8v8"/></svg>`,
   piva: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v32M16 40h16"/><path class="a-write" d="M10 14h28"/><path d="M10 14 5 26h10zM38 14l-5 12h10z"/></svg>`,
+  legali: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v36M14 42h20"/><path d="M8 16h32"/><path d="M8 16 4 28h8zM40 16l-4 12h8z"/><circle class="a-pop" cx="24" cy="10" r="2"/></svg>`,
+  lavorativi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 6v8M32 6v8"/><path class="a-write" d="m16 30 5 5 11-11"/></svg>`,
+  ravvedimento: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="16"/><path class="a-write" d="M24 18v8l6 4"/><path d="M18 4h12M24 4v6"/></svg>`,
   scorporo: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 24h28"/><circle class="a-pop" cx="24" cy="14" r="3" fill="currentColor"/><circle class="a-pop a-d2" cx="24" cy="34" r="3" fill="currentColor"/></svg>`
 };
 function feat(keys, hot) {

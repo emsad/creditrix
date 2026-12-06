@@ -1,0 +1,151 @@
+<!--meta {
+  "title": "Calcolo giorni lavorativi 2026 tra due date, con festività",
+  "description": "Conta i giorni lavorativi tra due date senza sabati, domeniche e festività italiane, patrono compreso. Trova una scadenza in giorni lavorativi. Tabella mese per mese 2026 e 2027.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Calcolo giorni lavorativi", "/calcolo-giorni-lavorativi/"]],
+  "app": "Calcolo giorni lavorativi",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/giorni.js"],
+  "related": ["giorni", "tfr", "stipendio"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo giorni lavorativi</h1>
+<p class="lead">Scrivi due date e conto i giorni lavorativi, tolti sabati, domeniche e festività nazionali. Puoi aggiungere il patrono del tuo comune, includere il sabato o trovare la data che cade dopo un certo numero di giorni lavorativi.</p>
+<p class="upd">Aggiornato il {{updated}} con il calendario delle festività 2026 e 2027</p>
+</div>
+
+<section class="calc" id="calc-gg" data-focus="work" aria-label="Calcolatore giorni lavorativi">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="Cosa vuoi calcolare">
+      <button type="button" data-v="diff" aria-pressed="true">Giorni lavorativi tra due date</button>
+      <button type="button" data-v="add" aria-pressed="false">Scadenza in giorni lavorativi</button>
+    </div>
+    <div class="grp" data-k="diff">
+      <div class="mini">
+        <div><label class="lbl" for="d1">Dal giorno</label><div class="fld sm"><input id="d1" type="date" value="2026-12-01" min="1900-01-01" max="2200-12-31"></div></div>
+        <div><label class="lbl" for="d2">Al giorno</label><div class="fld sm"><input id="d2" type="date" value="2026-12-31" min="1900-01-01" max="2200-12-31"></div></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="incl" checked> Conto sia il giorno iniziale sia quello finale</label>
+    </div>
+    <div class="grp" data-k="add" hidden>
+      <div><label class="lbl" for="d0">Data di partenza</label><div class="fld sm"><input id="d0" type="date" value="2026-12-04" min="1900-01-01" max="2200-12-31"></div></div>
+      <div class="mini">
+        <div><label class="lbl" for="nn">Giorni</label><div class="fld sm"><input id="nn" data-range="1|365|1" inputmode="numeric" value="30"><span>giorni</span></div></div>
+        <div><label class="lbl" for="sign">Operazione</label><div class="fld sm"><select id="sign"><option value="1">Aggiungo</option><option value="-1">Tolgo</option></select></div></div>
+      </div>
+      <div class="seg sm" id="unit" role="group" aria-label="Tipo di giorni">
+        <button type="button" data-v="cal" aria-pressed="false">Di calendario</button>
+        <button type="button" data-v="work" aria-pressed="true">Lavorativi</button>
+      </div>
+    </div>
+    <details class="more">
+      <summary>Giorni lavorativi e festività</summary>
+      <div>
+        <label class="chk"><input type="checkbox" id="sat"> Il sabato è un giorno lavorativo</label>
+        <label class="chk"><input type="checkbox" id="hol" checked> Escludo le festività nazionali italiane</label>
+        <div>
+          <label class="lbl" for="pat">Santo patrono del tuo comune, facoltativo</label>
+          <div class="mini">
+            <div class="fld sm"><select id="patd" aria-label="Giorno del patrono"><option value="">Giorno</option></select></div>
+            <div class="fld sm"><select id="patm" aria-label="Mese del patrono"><option value="">Mese</option></select></div>
+          </div>
+          <p class="hint">Per esempio Milano 7 dicembre, Roma 29 giugno, Napoli 19 settembre, Torino 24 giugno.</p>
+        </div>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Giorni lavorativi</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>I giorni lavorativi sono i giorni dal lunedì al venerdì, tolte le festività nazionali che cadono in settimana. Nel 2026 sono 254, e 254 anche nel 2027. A dicembre 2026 sono 21.</p></div>
+<h2 id="come">Come si calcolano i giorni lavorativi</h2>
+<p>Parto dai giorni di calendario tra le due date e tolgo sabati e domeniche. Poi tolgo le festività nazionali che cadono dal lunedì al venerdì. Se nel tuo lavoro il sabato è lavorativo lo tengo, e se il comune ha un santo patrono lo tolgo.</p>
+<p class="formula">Giorni lavorativi = giorni di calendario − sabati e domeniche − festività in giorni feriali</p>
+<p>Per un periodo come un mese o un contratto di solito si contano entrambe le date, ed è l’impostazione di partenza. Togli la spunta se ti serve la sola differenza tra le date, per esempio per un termine che parte dal giorno dopo.</p>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Periodo</th><th class="r">Giorni di calendario</th><th class="r">Lavorativi lun-ven</th></tr></thead>
+<tbody>
+<tr><td>Dicembre 2026</td><td class="r">31</td><td class="r">21</td></tr>
+<tr><td>Anno 2026</td><td class="r">365</td><td class="r">254</td></tr>
+<tr><td>Anno 2027</td><td class="r">365</td><td class="r">254</td></tr>
+</tbody></table></div>
+
+<h2 id="mesi">Giorni lavorativi mese per mese, 2026 e 2027</h2>
+<p>Conteggio con le sole festività nazionali, senza il patrono. La colonna con il sabato serve a chi lavora sei giorni su sette, per esempio nel commercio.</p>
+<div class="tw"><table>
+<thead><tr><th>Mese</th><th class="r">2026 lun-ven</th><th class="r">2026 lun-sab</th><th class="r">2027 lun-ven</th><th class="r">2027 lun-sab</th></tr></thead>
+<tbody>
+<tr><td>Gennaio</td><td class="r">20</td><td class="r">25</td><td class="r">19</td><td class="r">24</td></tr>
+<tr><td>Febbraio</td><td class="r">20</td><td class="r">24</td><td class="r">20</td><td class="r">24</td></tr>
+<tr><td>Marzo</td><td class="r">22</td><td class="r">26</td><td class="r">22</td><td class="r">26</td></tr>
+<tr><td>Aprile</td><td class="r">21</td><td class="r">24</td><td class="r">22</td><td class="r">26</td></tr>
+<tr><td>Maggio</td><td class="r">20</td><td class="r">25</td><td class="r">21</td><td class="r">25</td></tr>
+<tr><td>Giugno</td><td class="r">21</td><td class="r">25</td><td class="r">21</td><td class="r">25</td></tr>
+<tr><td>Luglio</td><td class="r">23</td><td class="r">27</td><td class="r">22</td><td class="r">27</td></tr>
+<tr><td>Agosto</td><td class="r">21</td><td class="r">25</td><td class="r">22</td><td class="r">26</td></tr>
+<tr><td>Settembre</td><td class="r">22</td><td class="r">26</td><td class="r">22</td><td class="r">26</td></tr>
+<tr><td>Ottobre</td><td class="r">22</td><td class="r">27</td><td class="r">20</td><td class="r">25</td></tr>
+<tr><td>Novembre</td><td class="r">21</td><td class="r">25</td><td class="r">21</td><td class="r">25</td></tr>
+<tr><td>Dicembre</td><td class="r">21</td><td class="r">24</td><td class="r">22</td><td class="r">25</td></tr>
+<tr><td><b>Totale</b></td><td class="r"><b>254</b></td><td class="r"><b>303</b></td><td class="r"><b>254</b></td><td class="r"><b>304</b></td></tr>
+</tbody></table></div>
+<p>Nel 2026 Pasquetta cade il 6 aprile, nel 2027 il 29 marzo. Dal 2026 il 4 ottobre, San Francesco d’Assisi, è di nuovo festa nazionale.</p>
+
+<h2 id="scadenza">Trovare una scadenza in giorni lavorativi</h2>
+<p>Molti termini si contano in giorni lavorativi, per esempio il preavviso in alcuni contratti, i tempi di consegna o le pratiche d’ufficio. Scegli “Scadenza in giorni lavorativi”, scrivi la data di partenza e il numero di giorni. Salto sabati, domeniche e festivi e ti dico in che giorno cade la scadenza.</p>
+<p>I termini di legge invece si contano quasi sempre in giorni di calendario, detti anche naturali e consecutivi. Per quelli usa il <a href="/calcolo-giorni-tra-date/">calcolo dei giorni tra due date</a>.</p>
+
+<h2 id="festivita">Le festività nazionali in Italia</h2>
+<div class="tw"><table>
+<thead><tr><th>Data</th><th>Festività</th></tr></thead>
+<tbody>
+<tr><td>1° gennaio</td><td>Capodanno</td></tr>
+<tr><td>6 gennaio</td><td>Epifania</td></tr>
+<tr><td>Variabile</td><td>Lunedì dell’Angelo, il giorno dopo Pasqua</td></tr>
+<tr><td>25 aprile</td><td>Festa della Liberazione</td></tr>
+<tr><td>1° maggio</td><td>Festa del Lavoro</td></tr>
+<tr><td>2 giugno</td><td>Festa della Repubblica</td></tr>
+<tr><td>15 agosto</td><td>Ferragosto</td></tr>
+<tr><td>4 ottobre</td><td>San Francesco d’Assisi, dal 2026</td></tr>
+<tr><td>1° novembre</td><td>Ognissanti</td></tr>
+<tr><td>8 dicembre</td><td>Immacolata Concezione</td></tr>
+<tr><td>25 dicembre</td><td>Natale</td></tr>
+<tr><td>26 dicembre</td><td>Santo Stefano</td></tr>
+</tbody></table></div>
+
+<h3>Giorni lavorativi per anno</h3>
+<div class="tw"><table id="yt">
+<thead><tr><th>Anno</th><th class="r">Giorni</th><th class="r">Lavorativi lun-ven</th><th class="r">Festività in settimana</th></tr></thead>
+<tbody></tbody></table></div>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanti giorni lavorativi ci sono nel 2026?</summary><div><p>254 dal lunedì al venerdì e 303 dal lunedì al sabato, tolte le festività nazionali. Il patrono del tuo comune può toglierne uno.</p></div></details>
+<details><summary>Quanti giorni lavorativi ci sono nel 2027?</summary><div><p>Anche nel 2027 sono 254 dal lunedì al venerdì. Dal lunedì al sabato sono 304, uno in più del 2026.</p></div></details>
+<details><summary>Il sabato è un giorno lavorativo?</summary><div><p>Dipende dal contratto. Per la maggior parte degli uffici no, nel commercio e in alcuni settori sì. Nel calcolatore puoi includerlo dalle opzioni.</p></div></details>
+<details><summary>Come calcolo 10 giorni lavorativi da oggi?</summary><div><p>Scegli “Scadenza in giorni lavorativi”, lascia la data di oggi e scrivi 10. Salto sabati, domeniche e festività e ti mostro la data di arrivo.</p></div></details>
+<details><summary>Il santo patrono conta come festivo?</summary><div><p>Di solito sì, nel comune in cui si festeggia, come prevedono i contratti collettivi. Inseriscilo nelle opzioni, per esempio il 7 dicembre a Milano o il 29 giugno a Roma.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260" rel="noopener"><span><b>Legge 27 maggio 1949, n. 260</b><span>ricorrenze festive, con le modifiche successive</span></span></a></li>
+<li><a href="https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL" rel="noopener"><span><b>Legge 10 ottobre 2025, n. 151</b><span>4 ottobre festa nazionale dal 2026</span></span></a></li>
+</ul>
+<p class="small muted">Festività controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

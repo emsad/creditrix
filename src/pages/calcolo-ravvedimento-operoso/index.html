@@ -1,0 +1,109 @@
+<!--meta {
+  "title": "Calcolo ravvedimento operoso 2026: sanzioni e interessi F24",
+  "description": "Calcola il ravvedimento operoso per un F24 pagato in ritardo: sanzione ridotta con le regole del D.Lgs. 87/2024, interessi legali giorno per giorno e totale da versare.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Calcolo ravvedimento operoso", "/calcolo-ravvedimento-operoso/"]],
+  "app": "Calcolo ravvedimento operoso",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/ravvedimento.js"],
+  "related": ["piva", "forfettario", "legali"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo ravvedimento operoso 2026</h1>
+<p class="lead">Hai saltato o pagato in ritardo un F24? Scrivi l’importo, la scadenza e il giorno in cui paghi. Calcolo la sanzione ridotta, gli interessi legali e il totale da versare.</p>
+<p class="upd">Aggiornato il {{updated}} con il tasso legale 2026 e le sanzioni del D.Lgs. 87/2024</p>
+</div>
+
+<section class="calc" id="calc-rv" aria-label="Calcolatore ravvedimento operoso">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="amt">Imposta non versata</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="50|20000|50" inputmode="decimal" autocomplete="off" value="1.000"><span>€</span></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="scad">Scadenza del versamento</label><div class="fld sm"><input id="scad" type="date" value="2026-06-30" min="2015-01-01" max="2099-12-31"></div></div>
+      <div><label class="lbl" for="pay">Giorno in cui paghi</label><div class="fld sm"><input id="pay" type="date" value="2026-12-06" min="2015-01-01" max="2099-12-31"></div></div>
+    </div>
+    <p class="hint">Se la scadenza cadeva di sabato, domenica o in un festivo, scrivi il primo giorno lavorativo successivo.</p>
+    <div>
+      <label class="lbl" for="decl">Tipo di imposta</label>
+      <div class="fld sm"><select id="decl">
+        <option value="red">IRPEF, IRES, IRAP, addizionali, ritenute, imposta sostitutiva</option>
+        <option value="iva">IVA</option>
+        <option value="imu">IMU</option>
+      </select></div>
+      <p class="hint">Serve a sapere entro quando vale la riduzione a 1/8, cioè il termine della dichiarazione dell’anno.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Totale da versare</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c3" id="b3"></i><i class="c2" id="b2"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Se paghi un F24 da 1.000 € scaduto il 30 giugno 2026 con 10 giorni di ritardo, versi 8,33 € di sanzione e 0,44 € di interessi, in tutto 1.008,77 €. Se paghi il 6 dicembre 2026 la sanzione sale al 3,125% e il totale è 1.038,22 €.</p></div>
+<h2 id="come">Come funziona il ravvedimento operoso</h2>
+<p>Il ravvedimento operoso ti permette di sistemare da solo un versamento saltato o fatto in ritardo, prima che lo contesti l’Agenzia delle Entrate. Paghi l’imposta, una sanzione ridotta e gli interessi legali per i giorni di ritardo. Più presto paghi, più bassa è la sanzione.</p>
+<p class="formula">Sanzione = imposta × percentuale ridotta<br>Interessi = imposta × tasso legale × giorni di ritardo ÷ 365<br>Totale = imposta + sanzione + interessi</p>
+
+<h2 id="sanzioni">Sanzioni ridotte per le violazioni dal 1° settembre 2024</h2>
+<p>Con il D.Lgs. 87/2024 la sanzione per omesso versamento è scesa dal 30% al 25%, ed è dimezzata se paghi entro 90 giorni. Nei primi 14 giorni si riduce ancora di 1/15 per ogni giorno. Sopra queste regole il ravvedimento applica le sue riduzioni.</p>
+<div class="tw"><table>
+<thead><tr><th>Quando paghi</th><th>Riduzione</th><th class="r">Sanzione effettiva</th></tr></thead>
+<tbody>
+<tr><td>Entro 14 giorni</td><td>1/10 di 12,5%, per giorno ÷ 15</td><td class="r">0,0833% al giorno</td></tr>
+<tr><td>Dal 15° al 30° giorno</td><td>1/10 di 12,5%</td><td class="r">1,25%</td></tr>
+<tr><td>Dal 31° al 90° giorno</td><td>1/9 di 12,5%</td><td class="r">1,3889%</td></tr>
+<tr><td>Entro il termine della dichiarazione dell’anno</td><td>1/8 di 25%</td><td class="r">3,125%</td></tr>
+<tr><td>Oltre quel termine</td><td>1/7 di 25%</td><td class="r">3,5714%</td></tr>
+</tbody></table></div>
+<p>Il termine della dichiarazione è il 31 ottobre dell’anno dopo per le imposte sui redditi, il 30 aprile per l’IVA e il 30 giugno per l’IMU. Per le violazioni fino al 31 agosto 2024 valgono le regole precedenti, con sanzione base del 30%, e il calcolatore le applica da solo in base alla data di scadenza.</p>
+
+<h2 id="interessi">Come si calcolano gli interessi</h2>
+<p>Gli interessi si calcolano sull’imposta, non sulla sanzione, al tasso legale in vigore giorno per giorno. Conto i giorni dal giorno dopo la scadenza fino al giorno del pagamento compreso, sempre su 365. Il tasso legale è l’1,6% nel 2026, il 2% nel 2025 e il 2,5% nel 2024.</p>
+
+<h3>Esempi pratici, imposta di 1.000 €</h3>
+<div class="tw"><table>
+<thead><tr><th>Scadenza 30/06/2026, pagamento</th><th class="r">Giorni</th><th class="r">Sanzione</th><th class="r">Interessi</th><th class="r">Totale</th></tr></thead>
+<tbody>
+<tr><td>10/07/2026</td><td class="r">10</td><td class="r">8,33 €</td><td class="r">0,44 €</td><td class="r">1.008,77 €</td></tr>
+<tr><td>25/07/2026</td><td class="r">25</td><td class="r">12,50 €</td><td class="r">1,10 €</td><td class="r">1.013,60 €</td></tr>
+<tr><td>29/08/2026</td><td class="r">60</td><td class="r">13,89 €</td><td class="r">2,63 €</td><td class="r">1.016,52 €</td></tr>
+<tr><td>06/12/2026</td><td class="r">159</td><td class="r">31,25 €</td><td class="r">6,97 €</td><td class="r">1.038,22 €</td></tr>
+<tr><td>30/11/2027</td><td class="r">518</td><td class="r">35,71 €</td><td class="r">22,71 €</td><td class="r">1.058,42 €</td></tr>
+</tbody></table></div>
+<p>Nell’ultima riga gli interessi si dividono in due tratti, all’1,6% per i giorni del 2026 e al tasso del 2027 per gli altri. Per il 2027 uso l’1,6% finché il Ministero non pubblica il nuovo tasso, entro il 15 dicembre.</p>
+
+<h2 id="f24">Come si paga con l’F24</h2>
+<p>Usi il modello F24 come per un versamento normale. L’imposta va con il suo codice tributo e lo stesso anno di riferimento. La sanzione e gli interessi vanno su righe separate, con i codici tributo dedicati. Per l’IVA invece gli interessi si sommano all’imposta, nella stessa riga. Nel ravvedimento non serve nessuna comunicazione: basta il pagamento.</p>
+<p>Il ravvedimento non è più possibile se hai già ricevuto la cartella di pagamento o un avviso di accertamento per quella violazione.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcola il ravvedimento operoso?</summary><div><p>Moltiplichi l’imposta per la percentuale di sanzione che corrisponde ai giorni di ritardo, poi aggiungi gli interessi legali per gli stessi giorni. Con 1.000 € pagati 10 giorni dopo la scadenza la sanzione è lo 0,8333%, cioè 8,33 €.</p></div></details>
+<details><summary>Quanto costa il ravvedimento sprint?</summary><div><p>Per le violazioni dal 1° settembre 2024 la sanzione è lo 0,0833% per ogni giorno di ritardo, fino al 14° giorno. Dal 15° al 30° giorno diventa l’1,25%.</p></div></details>
+<details><summary>Qual è il tasso di interesse per il ravvedimento nel 2026?</summary><div><p>Il tasso legale dell’1,6% annuo, in vigore dal 1° gennaio 2026. Per i giorni di ritardo caduti nel 2025 si usa il 2%.</p></div></details>
+<details><summary>Posso fare il ravvedimento dopo un anno?</summary><div><p>Sì. Oltre il termine della dichiarazione dell’anno della violazione la sanzione è ridotta a 1/7, cioè il 3,5714% per le violazioni dal 1° settembre 2024. Non c’è un limite di tempo, finché non ricevi un atto di accertamento.</p></div></details>
+<details><summary>Il ravvedimento vale anche per i contributi INPS?</summary><div><p>No. I contributi INPS hanno regole proprie sulle sanzioni civili, diverse dal ravvedimento operoso delle imposte.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;472~art13" rel="noopener"><span><b>D.Lgs. 18 dicembre 1997, n. 472, art. 13</b><span>ravvedimento operoso</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13" rel="noopener"><span><b>D.Lgs. 18 dicembre 1997, n. 471, art. 13</b><span>sanzione per ritardati od omessi versamenti</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-06-14;87" rel="noopener"><span><b>D.Lgs. 14 giugno 2024, n. 87</b><span>revisione delle sanzioni tributarie, dal 1° settembre 2024</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/portale/schede/pagamenti/ravvedimento-operoso" rel="noopener"><span><b>Agenzia delle Entrate</b><span>scheda sul ravvedimento operoso</span></span></a></li>
+</ul>
+<p class="small muted">Sanzioni e tassi controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

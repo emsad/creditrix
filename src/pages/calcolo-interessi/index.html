@@ -1,6 +1,6 @@
 <!--meta {
-  "title": "Calcolo interessi legali 2026 tra due date, composti e risparmio",
-  "description": "Calcola interessi semplici e composti, interessi legali tra due date con i tassi dal 1942 e la crescita del risparmio con versamenti, tasse e inflazione.",
+  "title": "Calcolo interessi 2026: interesse semplice, composto e risparmio",
+  "description": "Calcola interesse semplice e composto su un capitale, con capitalizzazione e tasse, e quanto cresce un risparmio con versamenti mensili e inflazione.",
   "section": "risparmio",
   "crumbs": [
     [
@@ -13,19 +13,19 @@
     ]
   ],
   "app": "Calcolo interessi",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "scripts": [
     "/assets/js/interessi.js"
   ],
   "related": [
-    "giorni",
+    "legali",
     "percentuale",
-    "tfr"
+    "giorni"
   ]
 } -->
 <div class="phead">{{crumbs}}
 <h1>Calcolo interessi 2026</h1>
-<p class="lead">Tre calcolatori in uno: interessi su un capitale, semplici o composti, interessi legali tra due date con i tassi storici, e crescita di un risparmio con versamenti mensili, tasse e inflazione.</p>
+<p class="lead">Calcola gli interessi su un capitale, semplici o composti, e quanto cresce un risparmio con versamenti mensili, tasse e inflazione. Per gli interessi legali tra due date c’è il <a href="/calcolo-interessi-legali/">calcolatore dedicato</a>.</p>
 <p class="upd">Aggiornato il {{updated}}</p>
 </div>
 
@@ -125,7 +125,7 @@
 {{trust}}
 
 <div class="page"><article class="article">
-<div class="tldr" id="in-breve"><b>In breve</b><p>Il tasso di interesse legale nel 2026 è l’1,6%. Su 10.000 € per un anno gli interessi legali sono 160 €. Per periodi diversi moltiplico capitale, tasso e giorni e divido per 365.</p></div>
+<div class="tldr" id="in-breve"><b>In breve</b><p>Con l’interesse semplice 10.000 € al 3% per 5 anni rendono 1.500 €. Con l’interesse composto annuale, cioè reinvestendo gli interessi, rendono 1.592,74 €. Più lunga è la durata, più cresce la differenza.</p></div>
 <h2 id="come">Come si calcolano gli interessi</h2>
 <h3>Interesse semplice</h3>
 <p>Gli interessi si calcolano sempre sul capitale iniziale. È il metodo usato per gli interessi legali, per i ritardi di pagamento e per molti calcoli brevi.</p>
@@ -144,39 +144,8 @@
 <tr><td>5.000 € al tasso legale 1,6% per 90 giorni</td><td class="r">19,73 €</td></tr>
 </tbody></table></div>
 
-<h2 id="tasso">Il tasso di interesse legale nel 2026 e negli anni passati</h2>
-<p>Dal 1° gennaio 2026 il tasso di interesse legale è l’1,6% annuo, fissato con decreto del Ministero dell’Economia e delle Finanze del 10 dicembre 2025. Si usa per le somme dovute quando il contratto non prevede un tasso diverso, per esempio rimborsi, risarcimenti e ravvedimento operoso. Il Ministero lo aggiorna ogni anno entro il 15 dicembre.</p>
-<p>Per calcolare gli interessi legali su un periodo lungo bisogna usare il tasso in vigore giorno per giorno. Nella modalità <b>Interessi legali</b> divido il periodo in tratti e applico a ognuno il suo tasso, contando i giorni effettivi su 365.</p>
-<p class="formula">Interessi del tratto = capitale × tasso ÷ 100 × giorni ÷ 365</p>
-<details class="yr"><summary>Tutti i tassi legali dal 1942 a oggi</summary>
-<div class="tw"><table><thead><tr><th>In vigore</th><th class="r">Tasso annuo</th></tr></thead><tbody>
-<tr><td>dal 01/01/2026</td><td class="r">1,6%</td></tr>
-<tr><td>dal 01/01/2025</td><td class="r">2%</td></tr>
-<tr><td>dal 01/01/2024</td><td class="r">2,5%</td></tr>
-<tr><td>dal 01/01/2023</td><td class="r">5%</td></tr>
-<tr><td>dal 01/01/2022</td><td class="r">1,25%</td></tr>
-<tr><td>dal 01/01/2021</td><td class="r">0,01%</td></tr>
-<tr><td>dal 01/01/2020</td><td class="r">0,05%</td></tr>
-<tr><td>dal 01/01/2019</td><td class="r">0,8%</td></tr>
-<tr><td>dal 01/01/2018</td><td class="r">0,3%</td></tr>
-<tr><td>dal 01/01/2017</td><td class="r">0,1%</td></tr>
-<tr><td>dal 01/01/2016</td><td class="r">0,2%</td></tr>
-<tr><td>dal 01/01/2015</td><td class="r">0,5%</td></tr>
-<tr><td>dal 01/01/2014</td><td class="r">1%</td></tr>
-<tr><td>dal 01/01/2012</td><td class="r">2,5%</td></tr>
-<tr><td>dal 01/01/2011</td><td class="r">1,5%</td></tr>
-<tr><td>dal 01/01/2010</td><td class="r">1%</td></tr>
-<tr><td>dal 01/01/2008</td><td class="r">3%</td></tr>
-<tr><td>dal 01/01/2004</td><td class="r">2,5%</td></tr>
-<tr><td>dal 01/01/2002</td><td class="r">3%</td></tr>
-<tr><td>dal 01/01/2001</td><td class="r">3,5%</td></tr>
-<tr><td>dal 01/01/1999</td><td class="r">2,5%</td></tr>
-<tr><td>dal 01/01/1997</td><td class="r">5%</td></tr>
-<tr><td>dal 16/12/1990</td><td class="r">10%</td></tr>
-<tr><td>dal 19/04/1942</td><td class="r">5%</td></tr>
-</tbody></table></div>
-<p>Fonte: decreti del Ministero dell’Economia pubblicati in Gazzetta Ufficiale, raccolti nella tabella storica di rivaluta.it.</p>
-</details>
+<h2 id="tasso">Interessi legali</h2>
+<p>Il tasso di interesse legale nel 2026 è l’1,6% annuo. Per calcolare gli interessi legali su un periodo che attraversa più anni serve il tasso in vigore giorno per giorno. Lo trovi nel <a href="/calcolo-interessi-legali/">calcolo degli interessi legali tra due date</a>, con tutti i tassi dal 1942 e il dettaglio tratto per tratto.</p>
 
 <h2 id="risparmio">Quanto cresce un risparmio con versamenti mensili</h2>
 <p>Nella modalità <b>Risparmio</b> parto dal capitale iniziale e aggiungo ogni mese il versamento. Il rendimento annuo è convertito in un tasso mensile equivalente, così 12 mesi al tasso mensile danno esattamente il rendimento annuo che hai scritto. Alla fine tolgo le tasse sui soli guadagni e ti mostro anche il valore reale, cioè quanto varrebbe oggi quel capitale tenendo conto dell’inflazione.</p>
@@ -187,9 +156,8 @@
 <div class="faq">
 <details><summary>Come si calcolano gli interessi su una somma?</summary><div><p>Con l’interesse semplice moltiplico capitale, tasso e durata in anni. Su 10.000 € al 3% per 2 anni gli interessi sono 600 €.</p></div></details>
 <details><summary>Qual è la differenza tra interesse semplice e composto?</summary><div><p>Nel semplice gli interessi si calcolano solo sul capitale iniziale. Nel composto si calcolano anche sugli interessi già maturati, quindi su periodi lunghi il risultato è più alto.</p></div></details>
-<details><summary>Qual è il tasso di interesse legale 2026?</summary><div><p>L’1,6% annuo, in vigore dal 1° gennaio 2026.</p></div></details>
+<details><summary>Come si calcola l’interesse composto?</summary><div><p>Moltiplico il capitale per (1 + tasso) elevato al numero di anni. 10.000 € al 3% per 5 anni diventano 10.000 × 1,03<sup>5</sup> = 11.592,74 €, quindi 1.592,74 € di interessi.</p></div></details>
 <details><summary>Come si calcolano gli interessi giornalieri?</summary><div><p>Divido l’interesse annuo per 365 e lo moltiplico per i giorni. Su 5.000 € all’1,6% per 90 giorni ottengo 19,73 €.</p></div></details>
-<details><summary>Come si calcolano gli interessi legali tra due date?</summary><div><p>Divido il periodo nei tratti in cui è rimasto in vigore lo stesso tasso legale. Per ogni tratto moltiplico capitale, tasso e giorni e divido per 365, poi sommo. Il calcolatore lo fa da solo e mostra il dettaglio di ogni tratto.</p></div></details>
 <details><summary>Quanto diventano 200 € al mese per 20 anni?</summary><div><p>Versando 200 € al mese per 20 anni metti da parte 48.000 €. Con un rendimento costante del 4% annuo, al lordo delle tasse, il capitale arriva a circa 73.000 €. Prova i tuoi numeri nella modalità Risparmio.</p></div></details>
 <details><summary>Quanto si paga di tasse sugli interessi?</summary><div><p>Il 26% sugli interessi di conti correnti, conti deposito e obbligazioni. Il 12,5% sugli interessi dei titoli di Stato italiani e di alcuni emittenti assimilati.</p></div></details>
 
