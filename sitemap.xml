@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://creditrix.it/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://creditrix.it/calcolatori/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://creditrix.it/calcolo-eta/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/calcolo-fattura/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/calcolo-forfettario/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://creditrix.it/calcolo-giorni-lavorativi/</loc><lastmod>2026-12-06</lastmod></url>
@@ -15,15 +16,22 @@
   <url><loc>https://creditrix.it/calcolo-stipendio-netto/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://creditrix.it/calcolo-tasse-partita-iva/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/calcolo-tfr/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://creditrix.it/calcolo-tredicesima/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/calendario-2027/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/contatti/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://creditrix.it/convertitore-lire-euro/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/cookie/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://creditrix.it/fisco/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://creditrix.it/giorni-festivi/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/lavoro/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://creditrix.it/metodologia/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://creditrix.it/note-legali/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://creditrix.it/privacy/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://creditrix.it/quanti-giorni-mancano/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://creditrix.it/quanto-manca-a-capodanno/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://creditrix.it/quanto-manca-a-natale/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/risparmio/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://creditrix.it/rivalutazione-istat/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/scaglioni-irpef/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://creditrix.it/scorporo-iva/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
