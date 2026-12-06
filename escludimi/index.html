@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Statistiche | creditrix.it</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,-apple-system,sans-serif;background:#f4f7fd;color:#0f1d3a}
+main{max-width:420px;margin:24px;padding:32px;background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(20,50,120,.08);text-align:center}
+h1{font-size:22px;margin:0 0 8px}
+p{margin:0 0 20px;color:#47567a}
+.ok{color:#127a3d;font-weight:600}.no{color:#b3261e;font-weight:600}
+button{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:12px;background:#1d4ed8;color:#fff;cursor:pointer}
+a{display:block;margin-top:16px;color:#1d4ed8}
+</style>
+</head>
+<body>
+<main>
+<h1>Statistiche Umami</h1>
+<p id="st"></p>
+<button id="tg" type="button"></button>
+<a href="/">Vai alla home</a>
+</main>
+<script>
+(function(){
+  var K='umami.disabled', st=document.getElementById('st'), tg=document.getElementById('tg');
+  function get(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+  function set(v){try{v?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(e){}}
+  function show(){
+    var off=get();
+    st.innerHTML=off?'<span class="ok">Questo dispositivo è escluso.</span><br>Le tue visite su creditrix.it non vengono conteggiate.':'<span class="no">Questo dispositivo viene conteggiato.</span>';
+    tg.textContent=off?'Riattiva il conteggio':'Escludi di nuovo';
+  }
+  set(true); show();
+  tg.onclick=function(){set(!get());show();};
+})();
+</script>
+</body>
+</html>
