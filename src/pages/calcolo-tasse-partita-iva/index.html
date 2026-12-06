@@ -1,0 +1,147 @@
+<!--meta {
+  "title": "Calcolo tasse partita IVA 2026: forfettario o ordinario?",
+  "description": "Simula le tasse della partita IVA 2026 e confronta forfettario e regime ordinario: contributi INPS, IRPEF, addizionali, netto e soglia di costi oltre cui conviene l’ordinario.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Tasse partita IVA, forfettario o ordinario", "/calcolo-tasse-partita-iva/"]],
+  "app": "Calcolo tasse partita IVA forfettario o ordinario",
+  "updated": "2026-12-06",
+  "scripts": ["/assets/js/partita-iva.js"],
+  "related": ["forfettario", "fattura", "stipendio"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo tasse partita IVA 2026: forfettario o ordinario</h1>
+<p class="lead">Scrivi quanto incassi e quanto spendi davvero per lavorare. Metto i due regimi uno accanto all’altro, con contributi, imposte e netto, e ti dico da quale livello di costi l’ordinario diventa più conveniente.</p>
+<p class="upd">Aggiornato il {{updated}} con IRPEF, aliquote INPS e addizionali 2026</p>
+</div>
+
+<section class="calc" id="calc-pi" aria-label="Calcolatore tasse partita IVA, forfettario o ordinario">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="ric">Ricavi o compensi dell’anno</label>
+      <div class="fld" id="ric-f"><input id="ric" data-range="5000|150000|500" inputmode="decimal" autocomplete="off" value="40.000"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="costi">Costi reali dell’attività</label>
+      <div class="fld"><input id="costi" data-range="0|80000|500" inputmode="decimal" autocomplete="off" value="8.000"><span>€</span></div>
+      <p class="hint">Affitto, attrezzatura, software, auto, consulenze. Contano solo nell’ordinario.</p>
+    </div>
+    <div>
+      <label class="lbl" for="att">Attività e coefficiente del forfettario</label>
+      <div class="fld sm"><select id="att"></select></div>
+    </div>
+    <div>
+      <span class="lbl" id="rate-l">Imposta sostitutiva del forfettario</span>
+      <div class="seg" id="rate" role="group" aria-labelledby="rate-l">
+        <button type="button" data-v="15" aria-pressed="true">15%</button>
+        <button type="button" data-v="5" aria-pressed="false">5%, nuova attività</button>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="gest">Dove versi i contributi</label>
+      <div class="fld sm"><select id="gest"></select></div>
+    </div>
+    <label class="chk" id="rid-w" hidden><input type="checkbox" id="rid"> Nel forfettario chiedo la riduzione del 35% dei contributi</label>
+    <div id="cassa-w" hidden>
+      <label class="lbl" for="cassa">Aliquota della tua cassa</label>
+      <div class="fld sm" style="max-width:160px"><input id="cassa" inputmode="decimal" value="16"><span>%</span></div>
+    </div>
+    <details class="more" id="more">
+      <summary>Addizionali IRPEF, per l’ordinario</summary>
+      <div>
+        <label class="lbl" for="reg">Regione di residenza</label>
+        <div class="fld sm"><select id="reg"></select></div>
+        <label class="lbl" for="com">Addizionale comunale</label>
+        <div class="fld sm" style="max-width:160px"><input id="com" inputmode="decimal" value="0,8"><span>%</span></div>
+        <p class="hint">La trovi sul sito del tuo comune o del Dipartimento delle Finanze. Di solito va da 0 a 0,8%.</p>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Ti conviene</span>
+    <div class="big" id="r-big">–</div>
+    <p class="sub" id="r-sub"></p>
+    <div id="cmp"></div>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Con 40.000 € di compensi da professionista, 8.000 € di costi e la Gestione separata, nel forfettario ti restano 20.406 € e nell’ordinario 18.353 €. Il forfettario conviene finché i costi restano sotto 12.336 €, cioè il 31% dei ricavi.</p></div>
+<h2 id="come">Come si calcolano le tasse della partita IVA</h2>
+<p>Nel forfettario il reddito non dipende dalle spese vere. Moltiplico i ricavi per il coefficiente della tua attività, tolgo i contributi e applico l’imposta sostitutiva del 15%, o del 5% per i primi cinque anni. Non paghi IRPEF, addizionali e IRAP.</p>
+<p>Nell’ordinario, che per una partita IVA individuale di solito è la contabilità semplificata, il reddito è la differenza tra ricavi e costi. Tolgo i contributi, calcolo l’IRPEF a scaglioni, sottraggo la detrazione per lavoro autonomo e aggiungo le addizionali regionale e comunale.</p>
+<p class="formula">Forfettario: (ricavi × coefficiente − contributi) × 15%<br>Ordinario: IRPEF su (ricavi − costi − contributi) − detrazione + addizionali</p>
+
+<h3>Esempio con 40.000 € di compensi e 8.000 € di costi</h3>
+<div class="tw"><table>
+<thead><tr><th>Voce</th><th class="r">Forfettario</th><th class="r">Ordinario</th></tr></thead>
+<tbody>
+<tr><td>Compensi</td><td class="r">40.000,00 €</td><td class="r">40.000,00 €</td></tr>
+<tr><td>Reddito tassabile</td><td class="r">31.200,00 €</td><td class="r">32.000,00 €</td></tr>
+<tr><td>Contributi Gestione separata 26,07%</td><td class="r">−8.133,84 €</td><td class="r">−8.342,40 €</td></tr>
+<tr><td>Imponibile</td><td class="r">23.066,16 €</td><td class="r">23.657,60 €</td></tr>
+<tr><td>Imposta sostitutiva 15% o IRPEF lorda 23%</td><td class="r">−3.459,92 €</td><td class="r">−5.441,25 €</td></tr>
+<tr><td>Detrazione lavoro autonomo</td><td class="r">non prevista</td><td class="r">+647,65 €</td></tr>
+<tr><td>Addizionali, Lombardia e comune allo 0,8%</td><td class="r">non dovute</td><td class="r">−510,55 €</td></tr>
+<tr><td>Costi reali</td><td class="r">−8.000,00 €</td><td class="r">−8.000,00 €</td></tr>
+<tr><td><b>Netto annuo</b></td><td class="r"><b>20.406,24 €</b></td><td class="r"><b>18.353,45 €</b></td></tr>
+</tbody></table></div>
+<p>Il forfettario rende 2.053 € in più. Il suo reddito tassabile è perfino più basso, perché il coefficiente del 78% presume 8.800 € di costi, più di quelli reali.</p>
+
+<h2 id="soglia">Quando conviene il regime ordinario</h2>
+<p>Il forfettario conviene quasi sempre quando hai pochi costi, perché l’imposta del 15% è più bassa del 23% del primo scaglione IRPEF. Il vantaggio si riduce man mano che le spese crescono, perché nell’ordinario ogni euro di costo riduce il reddito tassato.</p>
+<p>Il calcolatore trova la soglia esatta per il tuo caso. Come regola pratica, l’ordinario comincia a valere la pena quando i costi reali superano di molto quelli stimati dal coefficiente. Per un professionista al 78% il forfettario presume costi del 22% dei ricavi. Con 40.000 € di compensi la soglia è 12.336 € di costi, il 31%, perché nell’ordinario all’IRPEF si aggiungono le addizionali e contributi un po’ più alti.</p>
+<p>Conta anche altro. L’ordinario ti fa detrarre l’IVA sugli acquisti, scaricare spese per familiari, mutuo o salute, e non ha limiti di ricavi. Il forfettario ha meno adempimenti, niente IVA in fattura e niente ritenuta d’acconto.</p>
+
+<h2 id="irpef">IRPEF 2026 e detrazione per lavoro autonomo</h2>
+<p>Dal 2026 il secondo scaglione IRPEF è sceso dal 35% al 33%, con la Legge di bilancio 2026.</p>
+<div class="tw"><table>
+<thead><tr><th>Reddito complessivo</th><th class="r">Aliquota</th></tr></thead>
+<tbody>
+<tr><td>Fino a 28.000 €</td><td class="r">23%</td></tr>
+<tr><td>Da 28.000 a 50.000 €</td><td class="r">33%</td></tr>
+<tr><td>Oltre 50.000 €</td><td class="r">43%</td></tr>
+</tbody></table></div>
+<p>Chi ha redditi di lavoro autonomo o d’impresa in contabilità semplificata ha una detrazione che scende al crescere del reddito, prevista dall’art. 13, comma 5, del TUIR.</p>
+<div class="tw"><table>
+<thead><tr><th>Reddito complessivo</th><th>Detrazione</th></tr></thead>
+<tbody>
+<tr><td>Fino a 5.500 €</td><td>1.265 €</td></tr>
+<tr><td>Da 5.500 a 28.000 €</td><td>500 € + 765 € × (28.000 − reddito) ÷ 22.500</td></tr>
+<tr><td>Da 28.000 a 50.000 €</td><td>500 € × (50.000 − reddito) ÷ 22.000</td></tr>
+<tr><td>Oltre 50.000 €</td><td>nessuna</td></tr>
+</tbody></table></div>
+<p>Tra 11.000 e 17.000 € di reddito la detrazione aumenta di altri 50 €. Le persone fisiche con partita IVA non pagano l’IRAP dal 2022, in nessuno dei due regimi.</p>
+
+<h2 id="inps">Contributi INPS nei due regimi</h2>
+<p>I contributi si calcolano sul reddito, quindi cambiano con il regime. Nel forfettario la base è il reddito stimato con il coefficiente, nell’ordinario è ricavi meno costi. In entrambi i casi i contributi si deducono dal reddito prima delle imposte.</p>
+<p>Nel 2026 la Gestione separata chiede il 26,07%, o il 24% a chi ha già un’altra copertura. Artigiani e commercianti pagano un fisso sul minimale di 18.808 € e poi il 24% o il 24,48%. Solo nel forfettario possono chiedere la riduzione del 35%.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si fa una simulazione delle tasse con partita IVA?</summary><div><p>Ti servono ricavi, costi, tipo di attività e cassa previdenziale. Con questi dati il calcolatore stima contributi, imposte e netto sia nel forfettario sia nell’ordinario, così vedi subito quanto ti resta e quale regime conviene.</p></div></details>
+<details><summary>Quanto si paga di tasse con la partita IVA in regime ordinario?</summary><div><p>Dipende da reddito e costi. Con 40.000 € di compensi, 8.000 € di costi e la Gestione separata paghi circa 8.342 € di contributi e circa 5.304 € tra IRPEF e addizionali in Lombardia. Ti restano circa 18.353 € oltre ai costi.</p></div></details>
+<details><summary>Come calcolo il netto della mia partita IVA?</summary><div><p>Dai ricavi togli costi, contributi e imposte. Il risultato è il netto annuo, che diviso per 12 ti dà il netto al mese. Il calcolatore lo mostra per tutti e due i regimi.</p></div></details>
+<details><summary>Posso passare dal forfettario all’ordinario?</summary><div><p>Sì, scegliendo il regime ordinario per comportamento concludente dall’inizio dell’anno e comunicandolo nella dichiarazione IVA. La scelta vale almeno per tre anni. Se superi 85.000 € di ricavi passi all’ordinario dall’anno dopo, sopra 100.000 € subito.</p></div></details>
+<details><summary>Nel forfettario posso scaricare le spese?</summary><div><p>No. Le spese sono già stimate dal coefficiente di redditività. Per questo, se spendi molto più di quella stima, l’ordinario può convenire anche con un’aliquota più alta.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917" rel="noopener"><span><b>DPR 22 dicembre 1986, n. 917 (TUIR)</b><span>art. 11 aliquote IRPEF, art. 13 comma 5 e 5-ter detrazione per lavoro autonomo</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199" rel="noopener"><span><b>Legge 30 dicembre 2025, n. 199</b><span>Legge di bilancio 2026, secondo scaglione IRPEF al 33%</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190" rel="noopener"><span><b>Legge 23 dicembre 2014, n. 190, art. 1, commi 54-89</b><span>regime forfettario e coefficienti di redditività</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-12-30;234" rel="noopener"><span><b>Legge 30 dicembre 2021, n. 234, art. 1, comma 8</b><span>esenzione IRAP per le persone fisiche</span></span></a></li>
+<li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html" rel="noopener"><span><b>INPS</b><span>Gestione separata, aliquote contributive 2026</span></span></a></li>
+<li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestioni-artigiani-e-commercianti-i-contributi-per-il-2026.html" rel="noopener"><span><b>INPS</b><span>artigiani e commercianti, contributi 2026</span></span></a></li>
+<li><a href="https://www1.finanze.gov.it/finanze/pagina_dichiarazioni/public/dichiarazioni.php" rel="noopener"><span><b>Dipartimento delle Finanze</b><span>aliquote delle addizionali regionali e comunali</span></span></a></li>
+</ul>
+<p class="small muted">Regole e aliquote controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

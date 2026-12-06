@@ -139,6 +139,7 @@ const IC = {
   giorni: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><rect class="a-tick" x="14" y="25" width="6" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg>`,
   tfr: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32"/><path class="a-grow" d="M14 34V24"/><path class="a-grow a-d2" d="M24 34V16"/><path class="a-grow" style="animation-delay:.6s" d="M34 34V10"/></svg>`,
   interessi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38c10 0 14-4 20-12s10-14 16-16"/><path class="a-draw" d="M34 10h8v8"/></svg>`,
+  piva: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v32M16 40h16"/><path class="a-write" d="M10 14h28"/><path d="M10 14 5 26h10zM38 14l-5 12h10z"/></svg>`,
   scorporo: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 24h28"/><circle class="a-pop" cx="24" cy="14" r="3" fill="currentColor"/><circle class="a-pop a-d2" cx="24" cy="34" r="3" fill="currentColor"/></svg>`
 };
 function feat(keys, hot) {

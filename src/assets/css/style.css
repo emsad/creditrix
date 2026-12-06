@@ -643,3 +643,15 @@ a.next-i i{position:absolute;right:14px;top:50%;transform:translateY(-50%);width
 a.next-i:hover{background:#eaeefc;transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(36,56,255,.45)}
 a.next-i:hover i{transform:translate(3px,-50%)}
 @media (max-width:900px){.next{grid-template-columns:1fr;gap:16px;padding:22px 18px;border-radius:24px}.next-l{grid-template-columns:1fr}}
+
+/* confronto forfettario / ordinario */
+.calc-out .sub{margin:-8px 0 16px;color:rgba(255,255,255,.85);font-size:15px}
+.ctab{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}
+.ctab th{font-size:13px;font-weight:600;text-align:left;padding:0 0 8px;color:rgba(255,255,255,.75)}
+.ctab td{padding:7px 0;border-top:1px solid rgba(255,255,255,.14);vertical-align:top}
+.ctab .r{text-align:right;padding-left:12px;white-space:nowrap}
+.ctab .w{color:#fff;font-weight:600}
+.ctab th.w{color:#fff}
+.ctab tr.tot td{border-top:1px solid rgba(255,255,255,.45);font-weight:700;color:#fff;font-size:16px}
+@media (max-width:420px){.ctab{font-size:14px}.ctab .r{padding-left:8px}}
+.ctab th{background:none;border:0}

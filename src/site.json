@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "16",
+  "version": "17",
   "categories": [
     {
       "key": "fisco",
@@ -87,6 +87,18 @@
       "desc": "Imposta sostitutiva 15% o 5%, contributi INPS e netto in tasca",
       "kw": "partita iva forfettario tasse imposta sostitutiva inps gestione separata artigiani commercianti coefficiente redditività netto",
       "ex": "40.000 € di ricavi da professionista → <em>28.406 € netti</em>"
+    },
+    {
+      "key": "piva",
+      "cta": "Confronta i regimi",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-tasse-partita-iva/",
+      "name": "Calcolo tasse partita IVA, forfettario o ordinario",
+      "short": "Forfettario o ordinario",
+      "desc": "Contributi, IRPEF, netto e soglia di costi per scegliere il regime",
+      "kw": "partita iva tasse simulazione regime ordinario semplificato forfettario confronto conviene irpef detrazione lavoro autonomo netto professionista ditta individuale",
+      "ex": "40.000 € di ricavi e 8.000 € di costi → <em>forfettario +2.053 €</em>"
     },
     {
       "key": "tfr",
