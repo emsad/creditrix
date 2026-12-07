@@ -35,6 +35,25 @@
     last = res.map(function (r) { return r.v + ': ' + (r.ok ? 'scritta correttamente' : 'non valida. ' + r.msg); }).join('\n');
     C.state(lines.length === 1 ? { piva: f.v } : {});
   }
+  /* VIES: solo su richiesta, passando dal piccolo script /api/vies.php (il VIES non accetta chiamate dirette dal browser) */
+  var vb = $('#vies-go'), vo = $('#vies-out');
+  function viesReset() { vo.innerHTML = ''; }
+  vb.addEventListener('click', function () {
+    var f = verify($('#pv').value.split(/\n+/)[0]);
+    if (!f || !f.ok) { vo.innerHTML = '<p class="vr ko">Prima correggi la partita IVA: il controllo formale non è passato.</p>'; return; }
+    vb.disabled = true; vb.textContent = 'Controllo nel VIES…'; viesReset();
+    fetch('/api/vies.php?cc=IT&n=' + f.v).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.error || (j.userError && !/VALID|INVALID/.test(j.userError))) throw new Error('vies');
+      var e = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+      vo.innerHTML = j.valid
+        ? '<div class="vr ok"><b>Registrata nel VIES</b>' + (j.name ? '<span>' + e(j.name) + '</span>' : '') + (j.address ? '<small>' + e(j.address) + '</small>' : '') + '<small>Risposta del VIES del ' + e(j.date.split('-').reverse().join('/')) + '</small></div>'
+        : '<div class="vr ko"><b>Non registrata nel VIES</b><small>Può essere cessata, inesistente oppure attiva in Italia ma non abilitata alle operazioni con l’estero. Per lo stato in Italia usa il servizio dell’Agenzia delle Entrate.</small></div>';
+      try { if (window.umami) umami.track('vies', { esito: j.valid ? 'valida' : 'non-valida' }); } catch (x) {}
+    }).catch(function () {
+      vo.innerHTML = '<p class="vr ko">Il VIES in questo momento non risponde. Riprova tra qualche minuto o usa il link qui sotto.</p>';
+    }).then(function () { vb.disabled = false; vb.textContent = 'Controlla se è registrata nel VIES'; });
+  });
+  $('#pv').addEventListener('input', viesReset);
   $('#pv').addEventListener('input', run);
   $('#f').addEventListener('submit', function (e) { e.preventDefault(); run(); });
   C.copyBtn($('#cp'), function () { return last; });
