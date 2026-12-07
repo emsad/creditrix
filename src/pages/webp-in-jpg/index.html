@@ -1,0 +1,76 @@
+<!--meta {
+  "title": "WebP in JPG: converti immagini WebP online gratis",
+  "description": "Converti immagini WebP in JPG, e anche in PNG, direttamente nel browser. Gratis, più file insieme, senza caricarle su un server.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "WebP in JPG",
+      "/webp-in-jpg/"
+    ]
+  ],
+  "app": "Convertitore WebP in JPG",
+  "appCat": "MultimediaApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/img.js"
+  ],
+  "related": [
+    "png2jpg",
+    "imgresize",
+    "imgcompress"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Convertire WebP in JPG</h1>
+<p class="lead">Scegli le immagini WebP e le converto in JPG, pronte da aprire con qualsiasi programma. Le immagini non escono dal tuo dispositivo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc pdft" id="imgt" data-mode="conv" aria-label="Convertitore WebP in JPG">
+  <div class="calc-in">
+    <label class="drop" id="drop">
+      <input type="file" id="fi" accept="image/*" multiple>
+      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+      <b>Scegli le immagini</b><small>Oppure trascinale qui. Restano sul tuo dispositivo.</small>
+    </label>
+    <ul class="flist" id="flist"></ul>
+    <div class="err" id="err" aria-live="polite"></div>
+    <div class="row2"><div><label class="lbl" for="fmt">Formato di arrivo</label><div class="fld sm"><select id="fmt"><option value="image/jpeg" selected>JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div></div>
+    <div><label class="lbl" for="q">Qualità <b id="qv">92%</b></label><input id="q" type="range" min="40" max="100" value="92" style="width:100%;margin-top:14px"></div></div>
+    <p class="hint">La qualità vale per JPG e WebP. Le parti trasparenti diventano bianche nel JPG.</p>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="say" id="r-say">Le immagini non vengono caricate su nessun server: lavoro tutto nel tuo browser.</p>
+    <div class="dl" id="dl"></div>
+    <button class="t-go" type="button" id="go" disabled>Converti</button>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il WebP è un formato di Google, leggero e usato da molti siti, ma alcuni programmi non lo aprono. Convertendolo in JPG lo apri ovunque. Il JPG non ha trasparenza: le parti trasparenti diventano bianche.</p></div>
+<h2 id="come">Come convertire WebP in JPG</h2>
+<ol><li>Scegli o trascina le immagini WebP.</li><li>Lascia JPG come formato di arrivo e la qualità al 92%, che è ottima per quasi tutto.</li><li>Premi <b>Converti</b> e scarica i file.</li></ol>
+<h2 id="differenze">WebP, JPG e PNG a confronto</h2>
+<div class="tw"><table><thead><tr><th>Formato</th><th>Pregi</th><th>Limiti</th></tr></thead><tbody>
+<tr><td>JPG</td><td>Si apre ovunque, ottimo per le foto</td><td>Niente trasparenza, perde qualità a ogni salvataggio</td></tr>
+<tr><td>PNG</td><td>Senza perdita, trasparenza</td><td>File pesanti per le foto</td></tr>
+<tr><td>WebP</td><td>File leggeri, trasparenza</td><td>Alcuni programmi vecchi non lo aprono</td></tr>
+</tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Posso convertire più immagini insieme?</summary><div><p>Sì, scegline quante vuoi. Ognuna diventa un file da scaricare.</p></div></details>
+<details><summary>Funziona su iPhone e Android?</summary><div><p>Sì, apri la pagina dal browser del telefono e scegli le foto dalla galleria.</p></div></details>
+<details><summary>Perde qualità?</summary><div><p>Con qualità al 92% la differenza non si vede. Se ti serve senza perdita scegli PNG come formato di arrivo.</p></div></details>
+</div>
+<h2 id="privacy">Le tue immagini restano tue</h2>
+<p>Non carico le immagini su un server. Le apro, le elaboro e le salvo direttamente nel tuo browser, con le funzioni grafiche del dispositivo. Puoi verificarlo staccando internet dopo aver aperto la pagina: funziona lo stesso.</p>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

@@ -1,0 +1,71 @@
+<!--meta {
+  "title": "Comprimere immagini online: riduci il peso di JPG, PNG e WebP",
+  "description": "Comprimi foto e immagini online per ridurne il peso, scegliendo qualità e dimensione massima. Gratis, più file insieme, senza caricarli su un server.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Comprimere immagini",
+      "/comprimere-immagini/"
+    ]
+  ],
+  "app": "Comprimi immagini",
+  "appCat": "MultimediaApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/img.js"
+  ],
+  "related": [
+    "imgresize",
+    "pdfcompress",
+    "webp2jpg"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Comprimere immagini</h1>
+<p class="lead">Scegli le immagini, la qualità e se vuoi una dimensione massima. Le comprimo nel tuo browser e ti mostro quanto spazio risparmi.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc pdft" id="imgt" data-mode="compress" aria-label="Comprimi immagini">
+  <div class="calc-in">
+    <label class="drop" id="drop">
+      <input type="file" id="fi" accept="image/*" multiple>
+      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+      <b>Scegli le immagini</b><small>Oppure trascinale qui. Restano sul tuo dispositivo.</small>
+    </label>
+    <ul class="flist" id="flist"></ul>
+    <div class="err" id="err" aria-live="polite"></div>
+    <div class="row2"><div><label class="lbl" for="fmt">Formato</label><div class="fld sm"><select id="fmt"><option value="image/jpeg">JPG, il più compatibile</option><option value="image/webp">WebP, il più leggero</option><option value="same">Come l’originale</option></select></div></div>
+    <div><label class="lbl" for="maxd">Lato lungo massimo</label><div class="fld sm"><select id="maxd"><option value="0">Non cambiare</option><option value="3840">3840 px</option><option value="2560">2560 px</option><option value="1920" selected>1920 px</option><option value="1600">1600 px</option><option value="1280">1280 px</option><option value="1024">1024 px</option></select></div></div></div>
+    <div><label class="lbl" for="q">Qualità <b id="qv">75%</b></label><input id="q" type="range" min="30" max="95" value="75" style="width:100%"></div>
+    <p class="hint">75% è un buon compromesso: il file pesa molto meno e la differenza quasi non si vede.</p>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="say" id="r-say">Le immagini non vengono caricate su nessun server: lavoro tutto nel tuo browser.</p>
+    <div class="dl" id="dl"></div>
+    <button class="t-go" type="button" id="go" disabled>Comprimi</button>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Per ridurre il peso di una foto conviene fare due cose insieme: limitare il lato lungo, per esempio a 1920 px, e salvarla in JPG o WebP con qualità intorno al 75%. Una foto da telefono di 4 MB scende spesso sotto i 500 KB.</p></div>
+<h2 id="come">Come comprimo le immagini</h2>
+<p>Ridisegno l’immagine alla dimensione scelta e la salvo con la compressione del formato. JPG e WebP eliminano i dettagli che l’occhio nota meno. Se il risultato pesa più dell’originale e non hai cambiato le dimensioni, ti restituisco l’originale.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come riduco una foto sotto 1 MB o 200 KB?</summary><div><p>Scegli un lato lungo di 1600 o 1280 px e qualità al 70-75%. Se non basta, abbassa ancora la qualità o il lato lungo.</p></div></details>
+<details><summary>Posso comprimere un PNG con trasparenza?</summary><div><p>Sì, scegli WebP o “Come l’originale” per mantenere la trasparenza. In JPG lo sfondo diventa bianco.</p></div></details>
+<details><summary>E per i PDF?</summary><div><p>Usa <a href="/comprimere-pdf/">comprimere PDF</a>.</p></div></details>
+</div>
+<h2 id="privacy">Le tue immagini restano tue</h2>
+<p>Non carico le immagini su un server. Le apro, le elaboro e le salvo direttamente nel tuo browser, con le funzioni grafiche del dispositivo. Puoi verificarlo staccando internet dopo aver aperto la pagina: funziona lo stesso.</p>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

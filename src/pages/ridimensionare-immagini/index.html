@@ -1,0 +1,81 @@
+<!--meta {
+  "title": "Ridimensionare immagini online: cambia dimensioni in pixel o %",
+  "description": "Ridimensiona foto e immagini online in pixel o in percentuale, mantenendo le proporzioni. Più file insieme, gratis e senza caricarli su un server.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Ridimensionare immagini",
+      "/ridimensionare-immagini/"
+    ]
+  ],
+  "app": "Ridimensiona immagini",
+  "appCat": "MultimediaApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/img.js"
+  ],
+  "related": [
+    "imgcompress",
+    "webp2jpg",
+    "png2jpg"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Ridimensionare immagini</h1>
+<p class="lead">Scegli le immagini e la nuova misura in pixel o in percentuale. Mantengo le proporzioni, se vuoi, e le ridimensiono nel tuo browser.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc pdft" id="imgt" data-mode="resize" aria-label="Ridimensiona immagini">
+  <div class="calc-in">
+    <label class="drop" id="drop">
+      <input type="file" id="fi" accept="image/*" multiple>
+      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+      <b>Scegli le immagini</b><small>Oppure trascinale qui. Restano sul tuo dispositivo.</small>
+    </label>
+    <ul class="flist" id="flist"></ul>
+    <div class="err" id="err" aria-live="polite"></div>
+    <div><label class="lbl" for="rk">Come ridimensionare</label><div class="fld sm"><select id="rk"><option value="px">In pixel</option><option value="pct">In percentuale</option></select></div></div>
+    <div id="p-px"><div class="row2"><div><label class="lbl" for="w">Larghezza</label><div class="fld sm"><input id="w" type="number" min="1" value="1200" inputmode="numeric"><span>px</span></div></div>
+    <div><label class="lbl" for="h">Altezza</label><div class="fld sm"><input id="h" type="number" min="1" placeholder="auto" inputmode="numeric"><span>px</span></div></div></div>
+    <label class="chk"><input type="checkbox" id="keep" checked> Mantieni le proporzioni</label>
+    <p class="hint">Con le proporzioni attive l’immagine sta dentro la misura che scrivi. Lascia vuota l’altezza per calcolarla in automatico.</p></div>
+    <div id="p-pct" hidden><label class="lbl" for="pct">Percentuale</label><div class="fld sm"><input id="pct" inputmode="decimal" value="50"><span>%</span></div></div>
+    <div class="row2"><div><label class="lbl" for="fmt">Formato</label><div class="fld sm"><select id="fmt"><option value="same">Come l’originale</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div></div>
+    <div><label class="lbl" for="q">Qualità <b id="qv">90%</b></label><input id="q" type="range" min="40" max="100" value="90" style="width:100%;margin-top:14px"></div></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="say" id="r-say">Le immagini non vengono caricate su nessun server: lavoro tutto nel tuo browser.</p>
+    <div class="dl" id="dl"></div>
+    <button class="t-go" type="button" id="go" disabled>Ridimensiona</button>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Scrivi la larghezza in pixel e lascio l’altezza in automatico per non deformare la foto. Oppure scegli una percentuale, per esempio 50% per dimezzare. Ingrandire troppo un’immagine la rende sfocata.</p></div>
+<h2 id="misure">Misure utili</h2>
+<div class="tw"><table><thead><tr><th>Uso</th><th>Misura consigliata</th></tr></thead><tbody>
+<tr><td>Post Instagram quadrato</td><td>1080 × 1080 px</td></tr>
+<tr><td>Post Instagram verticale</td><td>1080 × 1350 px</td></tr>
+<tr><td>Storie e reel</td><td>1080 × 1920 px</td></tr>
+<tr><td>Immagine per un sito</td><td>1200-1920 px di larghezza</td></tr>
+<tr><td>Allegato email</td><td>1600 px sul lato lungo</td></tr>
+<tr><td>Foto tessera digitale</td><td>dipende dal modulo, controlla le istruzioni</td></tr>
+</tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Ridimensionare riduce il peso del file?</summary><div><p>Sì, meno pixel significano un file più leggero. Per ridurre ancora usa <a href="/comprimere-immagini/">comprimere immagini</a>.</p></div></details>
+<details><summary>Posso ingrandire una foto?</summary><div><p>Sì, ma non aggiungo dettagli: oltre il 150-200% la foto appare morbida.</p></div></details>
+</div>
+<h2 id="privacy">Le tue immagini restano tue</h2>
+<p>Non carico le immagini su un server. Le apro, le elaboro e le salvo direttamente nel tuo browser, con le funzioni grafiche del dispositivo. Puoi verificarlo staccando internet dopo aver aperto la pagina: funziona lo stesso.</p>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

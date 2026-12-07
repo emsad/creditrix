@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "38",
+  "version": "39",
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -623,6 +623,54 @@
       "desc": "Password sicure e casuali",
       "ex": "16 caratteri → <em>fortissima</em>",
       "kw": "generatore password sicura casuale online robustezza"
+    },
+    {
+      "key": "webp2jpg",
+      "cta": "Converti",
+      "cat": "utility",
+      "live": true,
+      "url": "/webp-in-jpg/",
+      "name": "WebP in JPG",
+      "short": "WebP in JPG",
+      "desc": "Converti immagini WebP in JPG o PNG",
+      "ex": "foto.webp → <em>foto.jpg</em>",
+      "kw": "webp in jpg convertire webp jpg png immagini online"
+    },
+    {
+      "key": "png2jpg",
+      "cta": "Converti",
+      "cat": "utility",
+      "live": true,
+      "url": "/png-in-jpg/",
+      "name": "PNG in JPG",
+      "short": "PNG in JPG",
+      "desc": "Converti PNG in JPG più leggeri",
+      "ex": "logo.png → <em>logo.jpg</em>",
+      "kw": "png in jpg convertire png jpg immagini online"
+    },
+    {
+      "key": "imgresize",
+      "cta": "Ridimensiona",
+      "cat": "utility",
+      "live": true,
+      "url": "/ridimensionare-immagini/",
+      "name": "Ridimensionare immagini",
+      "short": "Ridimensiona immagini",
+      "desc": "Cambia dimensioni in pixel o %",
+      "ex": "4000 px → <em>1200 px</em>",
+      "kw": "ridimensionare immagini foto pixel ridurre dimensioni online"
+    },
+    {
+      "key": "imgcompress",
+      "cta": "Comprimi",
+      "cat": "utility",
+      "live": true,
+      "url": "/comprimere-immagini/",
+      "name": "Comprimere immagini",
+      "short": "Comprimi immagini",
+      "desc": "Riduci il peso di foto e immagini",
+      "ex": "4 MB → <em>circa 400 KB</em>",
+      "kw": "comprimere immagini foto ridurre peso jpg png webp online"
     },
     {
       "key": "tombola",

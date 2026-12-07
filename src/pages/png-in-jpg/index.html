@@ -1,0 +1,70 @@
+<!--meta {
+  "title": "PNG in JPG: converti immagini online gratis",
+  "description": "Converti PNG in JPG direttamente nel browser per avere file più leggeri. Gratis, più immagini insieme, senza caricarle su un server.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "PNG in JPG",
+      "/png-in-jpg/"
+    ]
+  ],
+  "app": "Convertitore PNG in JPG",
+  "appCat": "MultimediaApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/img.js"
+  ],
+  "related": [
+    "webp2jpg",
+    "imgcompress",
+    "jpgpdf"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Convertire PNG in JPG</h1>
+<p class="lead">Scegli le immagini PNG e le converto in JPG, di solito molto più leggeri. Le immagini restano sul tuo dispositivo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc pdft" id="imgt" data-mode="conv" aria-label="Convertitore PNG in JPG">
+  <div class="calc-in">
+    <label class="drop" id="drop">
+      <input type="file" id="fi" accept="image/*" multiple>
+      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+      <b>Scegli le immagini</b><small>Oppure trascinale qui. Restano sul tuo dispositivo.</small>
+    </label>
+    <ul class="flist" id="flist"></ul>
+    <div class="err" id="err" aria-live="polite"></div>
+    <div class="row2"><div><label class="lbl" for="fmt">Formato di arrivo</label><div class="fld sm"><select id="fmt"><option value="image/jpeg" selected>JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div></div>
+    <div><label class="lbl" for="q">Qualità <b id="qv">92%</b></label><input id="q" type="range" min="40" max="100" value="92" style="width:100%;margin-top:14px"></div></div>
+    <p class="hint">La qualità vale per JPG e WebP. Le parti trasparenti diventano bianche nel JPG.</p>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="say" id="r-say">Le immagini non vengono caricate su nessun server: lavoro tutto nel tuo browser.</p>
+    <div class="dl" id="dl"></div>
+    <button class="t-go" type="button" id="go" disabled>Converti</button>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il PNG è senza perdita e supporta la trasparenza, ma per le foto i file sono pesanti. Il JPG pesa spesso 5-10 volte meno. Se l’immagine ha parti trasparenti, nel JPG diventano bianche.</p></div>
+<h2 id="quando">Quando conviene il JPG</h2>
+<p>Per foto e immagini con sfumature, da mandare per email, caricare su un modulo online o pubblicare sul web. Tieni il PNG per loghi, icone, grafiche con testo e immagini con trasparenza.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Posso convertire più immagini insieme?</summary><div><p>Sì, scegline quante vuoi. Ognuna diventa un file da scaricare.</p></div></details>
+<details><summary>Funziona su iPhone e Android?</summary><div><p>Sì, apri la pagina dal browser del telefono e scegli le foto dalla galleria.</p></div></details>
+<details><summary>Perché il JPG è venuto più pesante del PNG?</summary><div><p>Succede con grafiche semplici a pochi colori, come screenshot o loghi. In quel caso tieni il PNG.</p></div></details>
+</div>
+<h2 id="privacy">Le tue immagini restano tue</h2>
+<p>Non carico le immagini su un server. Le apro, le elaboro e le salvo direttamente nel tuo browser, con le funzioni grafiche del dispositivo. Puoi verificarlo staccando internet dopo aver aperto la pagina: funziona lo stesso.</p>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>
