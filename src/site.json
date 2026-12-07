@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "29",
+  "version": "30",
   "adsense": {
     "client": "",
     "ads": false,
@@ -215,6 +215,18 @@
       "desc": "Disoccupazione INPS: importo, durata e riduzione mese per mese",
       "ex": "RAL 24.000 € → <em>1.228,36 € al mese</em>",
       "kw": "naspi disoccupazione inps indennità licenziamento importo durata decalage 2026 quanto prendo"
+    },
+    {
+      "key": "imu",
+      "cta": "Calcola l’IMU",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-imu/",
+      "name": "Calcolo IMU 2026",
+      "short": "Calcolo IMU",
+      "desc": "IMU dalla rendita catastale, con acconto, saldo e riduzioni",
+      "ex": "Seconda casa, rendita 800 €, 1,06% → <em>1.424,64 €</em>",
+      "kw": "imu seconda casa rendita catastale acconto saldo giugno dicembre aliquota comune f24 3918 3912 comodato canone concordato terreni aree fabbricabili capannone"
     },
     {
       "key": "superbollo",

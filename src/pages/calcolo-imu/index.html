@@ -1,0 +1,141 @@
+<!--meta {
+  "title": "Calcolo IMU 2026: acconto e saldo dalla rendita catastale",
+  "description": "Calcola l’IMU 2026 dalla rendita catastale: seconda casa, abitazione di lusso, negozi, capannoni, aree e terreni. Con riduzioni, acconto di giugno, saldo di dicembre e codici tributo.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Calcolo IMU", "/calcolo-imu/"]],
+  "app": "Calcolo IMU",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/imu.js"],
+  "related": ["ravvedimento", "legali", "irpef"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo IMU 2026</h1>
+<p class="lead">Scegli il tipo di immobile e scrivi la rendita catastale e l’aliquota del tuo Comune. Ti dico quanta IMU paghi nel 2026, quanto versare di acconto a giugno e di saldo a dicembre e con quale codice tributo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-imu" aria-label="Calcolo IMU">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="tipo">Tipo di immobile</label>
+      <div class="fld"><select id="tipo">
+        <option value="altra">Seconda casa o casa affittata (A)</option>
+        <option value="pert">Cantina, box, tettoia (C/2, C/6, C/7)</option>
+        <option value="princ">Abitazione principale (non di lusso)</option>
+        <option value="lusso">Abitazione principale di lusso (A/1, A/8, A/9)</option>
+        <option value="uff">Ufficio (A/10)</option>
+        <option value="neg">Negozio (C/1)</option>
+        <option value="lab">Laboratorio, palestra, scuola (B, C/3, C/4, C/5)</option>
+        <option value="d">Capannone, albergo (gruppo D)</option>
+        <option value="d5">Banca, assicurazione (D/5)</option>
+        <option value="area">Area fabbricabile</option>
+        <option value="terr">Terreno agricolo</option>
+      </select></div>
+    </div>
+    <div>
+      <label class="lbl" for="ren" id="l-ren">Rendita catastale</label>
+      <div class="fld"><input id="ren" inputmode="decimal" value="800"><span>€</span></div>
+      <p class="hint" id="h-ren">La trovi nella visura catastale, senza rivalutazione: il 5% lo aggiungo io.</p>
+    </div>
+    <div id="p-aliq">
+      <label class="lbl" for="aliq">Aliquota del Comune</label>
+      <div class="fld sm"><input id="aliq" inputmode="decimal" value="0,86"><span>%</span></div>
+      <p class="hint">Metto l’aliquota di base. Quella del tuo Comune la trovi nel prospetto aliquote pubblicato sul sito del MEF.</p>
+    </div>
+    <div class="row2">
+      <div>
+        <label class="lbl" for="quota">Quota di possesso</label>
+        <div class="fld sm"><input id="quota" inputmode="decimal" value="100"><span>%</span></div>
+      </div>
+      <div>
+        <label class="lbl" for="mesi">Mesi di possesso</label>
+        <div class="fld sm"><input id="mesi" type="number" min="1" max="12" value="12" inputmode="numeric"><span>mesi</span></div>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="rid">Riduzioni</label>
+      <div class="fld"><select id="rid">
+        <option value="no">Nessuna</option>
+        <option value="comodato">Comodato a figli o genitori (base −50%)</option>
+        <option value="concordato">Canone concordato (paghi il 75%)</option>
+        <option value="inagibile">Inagibile o inabitabile (base −50%)</option>
+        <option value="storico">Immobile storico vincolato (base −50%)</option>
+        <option value="estero">Pensionato residente all’estero (paghi il 50%)</option>
+      </select></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">IMU 2026</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>L’IMU si calcola così: rendita catastale × 1,05 × moltiplicatore × aliquota del Comune. Per una casa il moltiplicatore è 160 e l’aliquota di base è lo 0,86%, ma i Comuni possono alzarla fino all’1,06%. Si paga in due rate, l’acconto entro il 16 giugno e il saldo entro il 16 dicembre. L’abitazione principale non di lusso non paga.</p></div>
+<h2 id="come">Come si calcola l’IMU</h2>
+<p class="formula">IMU = rendita × 1,05 × moltiplicatore × aliquota × quota × mesi / 12</p>
+<ol>
+<li><b>Base imponibile.</b> Prendi la rendita catastale, la rivaluti del 5% e la moltiplichi per il coefficiente della categoria catastale.</li>
+<li><b>Aliquota.</b> Applichi l’aliquota che il tuo Comune ha deliberato per quel tipo di immobile.</li>
+<li><b>Quota e mesi.</b> Se l’immobile è in comproprietà paghi per la tua quota. Se l’hai posseduto solo per una parte dell’anno paghi per i mesi di possesso.</li>
+<li><b>Riduzioni e detrazioni.</b> Togli quelle che ti spettano, per esempio la detrazione di 200 € sull’abitazione principale di lusso.</li>
+</ol>
+<h2 id="moltiplicatori">Moltiplicatori per categoria catastale</h2>
+<div class="tw"><table>
+<thead><tr><th>Categoria</th><th>Moltiplicatore</th></tr></thead>
+<tbody>
+<tr><td>A (escluso A/10), C/2, C/6, C/7</td><td>160</td></tr>
+<tr><td>B, C/3, C/4, C/5</td><td>140</td></tr>
+<tr><td>A/10 e D/5</td><td>80</td></tr>
+<tr><td>Gruppo D (escluso D/5)</td><td>65</td></tr>
+<tr><td>C/1</td><td>55</td></tr>
+<tr><td>Terreni agricoli (reddito dominicale × 1,25)</td><td>135</td></tr>
+</tbody></table></div>
+<h2 id="aliquote">Aliquote di base IMU 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Immobile</th><th>Aliquota di base</th><th>Il Comune può</th></tr></thead>
+<tbody>
+<tr><td>Altri fabbricati e aree fabbricabili</td><td>0,86%</td><td>alzarla fino a 1,06% o azzerarla</td></tr>
+<tr><td>Abitazione principale A/1, A/8, A/9</td><td>0,5%</td><td>alzarla fino a 0,6% o azzerarla</td></tr>
+<tr><td>Gruppo D</td><td>0,86%, di cui 0,76% allo Stato</td><td>alzarla fino a 1,06% o scendere a 0,76%</td></tr>
+<tr><td>Terreni agricoli</td><td>0,76%</td><td>alzarla fino a 1,06% o azzerarla</td></tr>
+<tr><td>Fabbricati rurali strumentali</td><td>0,1%</td><td>solo ridurla</td></tr>
+</tbody></table></div>
+<p>Alcuni Comuni che applicavano la vecchia maggiorazione TASI possono arrivare all’1,14%. L’aliquota esatta del tuo Comune è nel prospetto delle aliquote sul sito del Dipartimento delle Finanze.</p>
+<h2 id="esempi">Esempi di calcolo</h2>
+<p>Una seconda casa A/2 con rendita di 800 €, in un Comune con aliquota all’1,06%, ha una base imponibile di 800 × 1,05 × 160 = 134.400 €. L’IMU dell’anno è 134.400 × 1,06% = 1.424,64 €, cioè 712,32 € di acconto e 712,32 € di saldo.</p>
+<p>Un’abitazione principale A/8 con rendita di 2.000 € ha una base di 336.000 €. Allo 0,5% fanno 1.680 €, meno 200 € di detrazione restano 1.480 € l’anno.</p>
+<h2 id="scadenze">Scadenze 2026</h2>
+<p>L’acconto si paga entro il 16 giugno 2026 ed è la metà dell’imposta calcolata con le aliquote dell’anno prima. Il saldo si paga entro il 16 dicembre 2026 con le aliquote del 2026 e conguaglia la differenza. Puoi anche pagare tutto in una volta a giugno. Se hai saltato una scadenza puoi rimediare con il <a href="/calcolo-ravvedimento-operoso/">ravvedimento operoso</a>.</p>
+<h2 id="riduzioni">Riduzioni ed esenzioni</h2>
+<ul>
+<li><b>Abitazione principale.</b> Non paga se non è A/1, A/8 o A/9. Vale anche per una pertinenza per categoria tra C/2, C/6 e C/7.</li>
+<li><b>Comodato a parenti di primo grado.</b> Base ridotta del 50% se il contratto è registrato, il figlio o il genitore ci risiede e tu possiedi al massimo un’altra abitazione nello stesso Comune, dove vivi.</li>
+<li><b>Canone concordato.</b> L’imposta si paga al 75%.</li>
+<li><b>Inagibili e storici.</b> Base ridotta del 50%. Per gli inagibili serve la perizia o la dichiarazione sostitutiva.</li>
+<li><b>Pensionati residenti all’estero.</b> L’IMU è ridotta della metà su una sola abitazione non affittata e non data in comodato, se la pensione è in regime di convenzione internazionale con l’Italia.</li>
+</ul>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si contano i mesi di possesso?</summary><div><p>Conta il mese in cui hai posseduto l’immobile per più della metà dei giorni. Se compri il 10 marzo, marzo conta per te. Se i giorni sono uguali tra chi vende e chi compra, il mese va a chi compra.</p></div></details>
+<details><summary>Dove trovo la rendita catastale?</summary><div><p>Nella visura catastale, che puoi scaricare gratis dal sito dell’Agenzia delle Entrate con SPID, o nell’atto di acquisto. Inserisci la rendita così com’è, senza rivalutazione.</p></div></details>
+<details><summary>Con quale codice tributo pago l’IMU?</summary><div><p>3912 per l’abitazione principale di lusso, 3914 per i terreni, 3916 per le aree fabbricabili, 3918 per gli altri fabbricati. Per il gruppo D usi il 3925 per la quota dello Stato e il 3930 per la parte del Comune. Nell’F24 serve anche il codice catastale del Comune.</p></div></details>
+<details><summary>La seconda casa paga sempre l’IMU?</summary><div><p>Sì, se non è la tua abitazione principale. Paghi anche se è sfitta o affittata, con l’aliquota che il Comune ha deciso per gli altri fabbricati.</p></div></details>
+<details><summary>Sotto quale importo non si paga?</summary><div><p>Lo decide il Comune. Molti fissano un minimo di 12 € l’anno. Controlla il regolamento IMU del tuo Comune.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160" rel="noopener"><span><b>Legge 27 dicembre 2019, n. 160</b><span>art. 1, commi 738-783, disciplina dell’IMU</span></span></a></li>
+<li><a href="https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/" rel="noopener"><span><b>Dipartimento delle Finanze</b><span>IMU, aliquote e prospetti dei Comuni</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2020-12-30;178" rel="noopener"><span><b>Legge 30 dicembre 2020, n. 178</b><span>art. 1, comma 48, pensionati residenti all’estero</span></span></a></li>
+</ul>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
