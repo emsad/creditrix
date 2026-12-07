@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo tasse partita IVA forfettario o ordinario | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-tasse-partita-iva/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=44">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-pi" aria-label="Calcolatore tasse partita IVA, forfettario o ordinario">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="ric">Ricavi o compensi dell’anno</label>
+      <div class="fld" id="ric-f"><input id="ric" data-range="5000|150000|500" inputmode="decimal" autocomplete="off" value="40.000"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="costi">Costi reali dell’attività</label>
+      <div class="fld"><input id="costi" data-range="0|80000|500" inputmode="decimal" autocomplete="off" value="8.000"><span>€</span></div>
+      <p class="hint">Affitto, attrezzatura, software, auto, consulenze. Contano solo nell’ordinario.</p>
+    </div>
+    <div>
+      <label class="lbl" for="att">Attività e coefficiente del forfettario</label>
+      <div class="fld sm"><select id="att"></select></div>
+    </div>
+    <div>
+      <span class="lbl" id="rate-l">Imposta sostitutiva del forfettario</span>
+      <div class="seg" id="rate" role="group" aria-labelledby="rate-l">
+        <button type="button" data-v="15" aria-pressed="true">15%</button>
+        <button type="button" data-v="5" aria-pressed="false">5%, nuova attività</button>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="gest">Dove versi i contributi</label>
+      <div class="fld sm"><select id="gest"></select></div>
+    </div>
+    <label class="chk" id="rid-w" hidden><input type="checkbox" id="rid"> Nel forfettario chiedo la riduzione del 35% dei contributi</label>
+    <div id="cassa-w" hidden>
+      <label class="lbl" for="cassa">Aliquota della tua cassa</label>
+      <div class="fld sm" style="max-width:160px"><input id="cassa" inputmode="decimal" value="16"><span>%</span></div>
+    </div>
+    <details class="more" id="more">
+      <summary>Addizionali IRPEF, per l’ordinario</summary>
+      <div>
+        <label class="lbl" for="reg">Regione di residenza</label>
+        <div class="fld sm"><select id="reg"></select></div>
+        <label class="lbl" for="com">Addizionale comunale</label>
+        <div class="fld sm" style="max-width:160px"><input id="com" inputmode="decimal" value="0,8"><span>%</span></div>
+        <p class="hint">La trovi sul sito del tuo comune o del Dipartimento delle Finanze. Di solito va da 0 a 0,8%.</p>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Ti conviene</span>
+    <div class="big" id="r-big">–</div>
+    <p class="sub" id="r-sub"></p>
+    <div id="cmp"></div>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-tasse-partita-iva/" rel="noopener">Calcolo tasse partita IVA forfettario o ordinario</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=44" defer></script>
+<script src="/assets/js/partita-iva.js?v=44" defer></script>
+</body>
+</html>

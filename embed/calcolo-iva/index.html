@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo IVA | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-iva/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=44">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-iva" data-mode="add" aria-label="Calcolatore IVA">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="Tipo di calcolo">
+      <button type="button" data-v="one" aria-pressed="true">Un importo</button>
+      <button type="button" data-v="multi" aria-pressed="false">Più righe</button>
+    </div>
+    <div>
+      <span class="lbl" id="rates-l">Aliquota IVA</span>
+      <div class="opts" id="rates" role="group" aria-labelledby="rates-l">
+        <button type="button" data-v="22" aria-pressed="true">22%</button>
+        <button type="button" data-v="10" aria-pressed="false">10%</button>
+        <button type="button" data-v="5" aria-pressed="false">5%</button>
+        <button type="button" data-v="4" aria-pressed="false">4%</button>
+        <button type="button" data-v="x" aria-pressed="false">Altra</button>
+      </div>
+      <div class="fld sm" id="rx-f" hidden><input id="rx" inputmode="decimal" autocomplete="off" value="" placeholder="Per esempio 19 o 8,5" aria-label="Altra aliquota"><span>%</span></div>
+    </div>
+    <div id="one" class="linked">
+      <div>
+        <label class="lbl" for="imp">Imponibile, senza IVA</label>
+        <div class="fld" id="imp-f"><input id="imp" data-range="0|10000|10" inputmode="decimal" autocomplete="off" value="1.000"><span>€</span></div>
+      </div>
+      <div>
+        <label class="lbl" for="iva" id="iva-l">IVA</label>
+        <div class="fld" id="iva-f"><input id="iva" inputmode="decimal" autocomplete="off" value=""><span>€</span></div>
+      </div>
+      <div>
+        <label class="lbl" for="tot">Totale, con IVA</label>
+        <div class="fld" id="tot-f"><input id="tot" inputmode="decimal" autocomplete="off" value=""><span>€</span></div>
+      </div>
+      <p class="hint">Scrivi in una casella qualsiasi, calcolo io le altre due.</p>
+    </div>
+    <div id="multi" hidden>
+      <div class="seg sm" id="pin" role="group" aria-label="I prezzi delle righe sono">
+        <button type="button" data-v="net" aria-pressed="true">Prezzi senza IVA</button>
+        <button type="button" data-v="gross" aria-pressed="false">Prezzi con IVA</button>
+      </div>
+      <div class="lines-h" aria-hidden="true"><span>Q.tà</span><span>Prezzo unitario</span><span>IVA</span><span></span></div>
+      <div class="lines" id="lines"></div>
+      <button type="button" class="linkbtn" id="add">+ Aggiungi una riga</button>
+      <p class="hint">Come in fattura, l’IVA si calcola sul totale di ogni aliquota e non riga per riga.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Totale con IVA</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i></div>
+    <dl class="rows" id="rows">
+      <dt class="c1">Imponibile</dt><dd id="r-net">–</dd>
+      <dt class="c2" id="r-vat-l">IVA 22%</dt><dd id="r-vat">–</dd>
+      <dt class="tot">Totale</dt><dd id="r-tot">–</dd>
+    </dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-iva/" rel="noopener">Calcolo IVA</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=44" defer></script>
+<script src="/assets/js/iva.js?v=44" defer></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo TFR | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-tfr/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=44">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-tfr" aria-label="Calcolatore TFR">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="ral">Retribuzione annua lorda</label>
+      <div class="fld" id="ral-f"><input id="ral" data-range="10000|100000|500" inputmode="decimal" autocomplete="off" value="30.000" aria-describedby="ral-h err"><span>€ l’anno</span></div>
+      <p class="hint" id="ral-h">La RAL con tredicesima ed eventuale quattordicesima. Per il calcolo uso questa cifra nel primo anno.</p>
+    </div>
+    <div>
+      <span class="lbl" id="s-l">Inizio del rapporto</span>
+      <div class="cols2" role="group" aria-labelledby="s-l">
+        <div class="fld"><select id="sm" aria-label="Mese di inizio"></select></div>
+        <div class="fld"><select id="sy" aria-label="Anno di inizio"></select></div>
+      </div>
+    </div>
+    <div>
+      <span class="lbl" id="e-l">Fine del rapporto</span>
+      <div class="cols2" role="group" aria-labelledby="e-l">
+        <div class="fld"><select id="em" aria-label="Mese di fine"></select></div>
+        <div class="fld"><select id="ey" aria-label="Anno di fine"></select></div>
+      </div>
+      <div class="err" id="err" aria-live="polite"></div>
+    </div>
+    <details class="more" id="more">
+      <summary>Aumenti, anticipi e fondo pensione</summary>
+      <div>
+        <div>
+          <label class="lbl" for="gr">Aumento medio della RAL ogni anno</label>
+          <div class="fld sm"><input id="gr" inputmode="decimal" autocomplete="off" placeholder="0"><span>% l’anno</span></div>
+          <p class="hint">Per anni diversi puoi anche cambiare la RAL di ogni anno nella tabella sotto il calcolatore.</p>
+        </div>
+        <div>
+          <span class="lbl">Anticipi di TFR già ricevuti</span>
+          <div class="lines" id="ant"></div>
+          <button type="button" class="linkbtn" id="ant-add">+ Aggiungi un anticipo</button>
+        </div>
+        <div>
+          <label class="chk"><input type="checkbox" id="fp"> Dal 1° gennaio di questo anno il TFR va a un fondo pensione</label>
+          <div class="fld sm" id="fp-f" hidden style="margin-top:10px;max-width:160px"><select id="fpy" aria-label="Anno di adesione al fondo pensione"></select></div>
+        </div>
+      </div>
+    </details>
+    <p class="hint">Calcolo per rapporti iniziati dal 2005 in poi. Vale anche se il TFR va al Fondo di Tesoreria INPS, perché si calcola allo stesso modo.</p>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">TFR netto stimato</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows">
+      <dt class="c1">Quote accantonate</dt><dd id="r-q">–</dd>
+      <dt class="c2">Rivalutazione</dt><dd id="r-r">–</dd>
+      <dt>TFR lordo maturato</dt><dd id="r-g">–</dd>
+      <dt id="r-a-l" hidden>Anticipi già ricevuti</dt><dd id="r-a" hidden>–</dd>
+      <dt id="r-p-l" hidden>Quote versate al fondo pensione</dt><dd id="r-p" hidden>–</dd>
+      <dt class="c3">Imposta sostitutiva 17%</dt><dd id="r-s">–</dd>
+      <dt class="c3" id="r-i-l">IRPEF stimata</dt><dd id="r-i">–</dd>
+      <dt class="tot">TFR netto</dt><dd id="r-n">–</dd>
+    </dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="notes"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-tfr/" rel="noopener">Calcolo TFR</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=44" defer></script>
+<script src="/assets/js/tfr.js?v=44" defer></script>
+</body>
+</html>

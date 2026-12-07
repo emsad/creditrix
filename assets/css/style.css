@@ -1194,3 +1194,34 @@ a.promo-line:hover{color:#fff;background:#1d2a8f}
 /* le CTA restano dentro il padding della card */
 .tgo{max-width:100%;white-space:normal;line-height:1.25;text-align:left}
 .tgo i{flex:none}
+
+/* Box affiliazioni (Amazon) */
+.aff{margin:28px 0 40px;padding:24px 26px;border-radius:24px;background:#fff8e1;border:1px solid #f5e3a3}
+.aff .aff-t{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.aff-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+a.aff-i{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(11,16,32,.05);transition:transform .2s,box-shadow .2s}
+a.aff-i b{font-size:15px;line-height:1.3}
+a.aff-i span{font-size:13px;line-height:1.4;color:var(--mut)}
+a.aff-i i{margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:var(--blue)}
+a.aff-i:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(11,16,32,.35)}
+.aff .aff-d{margin:12px 0 0;font-size:12px;color:var(--mut)}
+@media (max-width:700px){.aff-l{grid-template-columns:1fr}.aff{padding:20px 18px}}
+
+/* Widget incorporabili */
+.embx{margin:48px 0 8px;padding:26px 28px;border-radius:24px;background:#f3f5fe}
+.embx>h2{margin-top:0!important;padding-top:0!important}
+.embx textarea,.embi textarea{width:100%;box-sizing:border-box;margin:6px 0 10px;padding:12px 14px;border:1px solid #d9def7;border-radius:12px;background:#fff;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);resize:vertical}
+.embx-a{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.embx-n{font-size:14px;color:var(--mut);margin:12px 0 0}
+.embl{display:grid;gap:10px;margin:8px 0 24px}
+.embi{border-radius:16px;background:#f3f5fe;padding:14px 18px}
+.embi summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}
+.embi summary::-webkit-details-marker{display:none}
+.embi summary span{font-size:14px;color:var(--mut)}
+.embi[open] summary{margin-bottom:8px}
+.embi p{margin:0;font-size:14px}
+body.is-embed{background:transparent}
+.is-embed main{padding:4px}
+.is-embed .promo,.is-embed .aff,.is-embed .adx{display:none!important}
+.embf{margin:10px 2px 0;font-size:13px;color:var(--mut);text-align:right}
+.embf a{color:var(--blue);font-weight:600}
