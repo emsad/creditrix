@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "31",
+  "version": "33",
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -203,6 +203,18 @@
       "desc": "Ore lavorate in settimana, somma ore e ore in decimali",
       "ex": "9:00-18:00, pausa 1 h × 5 → <em>40:00</em>",
       "kw": "ore lavorate calcolo ore somma ore minuti decimali conversione foglio presenze straordinario turni paga oraria timbrature"
+    },
+    {
+      "key": "pensione",
+      "cta": "Calcola la pensione",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-pensione/",
+      "name": "Calcolo pensione 2026",
+      "short": "Calcolo pensione",
+      "desc": "Quando vai in pensione e quanto prendi, con i requisiti 2027-2028",
+      "ex": "Nato nel 1975, 25 anni di contributi → <em>data e assegno</em>",
+      "kw": "pensione quando vado in pensione calcolo importo assegno vecchiaia anticipata contributiva requisiti 2027 2028 coefficienti trasformazione inps età contributi quota"
     },
     {
       "key": "naspi",
