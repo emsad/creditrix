@@ -73,6 +73,15 @@
   var pr = document.getElementById('pr');
   if (pr) pr.addEventListener('click', function () { window.print(); });
 
+  /* Tendina "Altri strumenti" (clic per touch e tastiera, hover da CSS) */
+  var nd = document.querySelector('.ndrop');
+  if (nd) {
+    var ndb = nd.querySelector('.ndrop-b');
+    ndb.addEventListener('click', function () { var o = !nd.classList.contains('open'); nd.classList.toggle('open', o); ndb.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('click', function (e) { if (!nd.contains(e.target)) { nd.classList.remove('open'); ndb.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { nd.classList.remove('open'); ndb.setAttribute('aria-expanded', 'false'); } });
+  }
+
   /* Menu mobile */
   var mb = document.querySelector('.menu-btn');
   var mn = document.getElementById('mnav');

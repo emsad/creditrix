@@ -32,43 +32,51 @@ const pages = walk(join(SRC, 'pages')).filter(f => f.endsWith('.html')).map(file
 // ---------- parti comuni ----------
 const LOGO = `<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>`;
 const FIND = (cls, ph) => `<div class="${cls}" data-find><input type="search" placeholder="${ph}" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div>`;
+const MAIN_NAV = ['fisco', 'lavoro', 'risparmio', 'auto', 'date'];
 function header(p) {
-  const nav = site.categories.map(c =>
+  const C = k => site.categories.find(c => c.key === k);
+  const nav = MAIN_NAV.map(k => C(k)).map(c =>
     `<a href="${c.url}"${p.section === c.key ? ' aria-current="page"' : ''}>${c.name}</a>`).join('');
+  const more = site.categories.filter(c => !MAIN_NAV.includes(c.key));
+  const moreOn = more.some(c => c.key === p.section);
+  const drop = `<div class="ndrop"><button type="button" class="ndrop-b" aria-expanded="false"${moreOn ? ' aria-current="page"' : ''}>Altri strumenti<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ndrop-p">${more.map(c => {
+    const g = catOf(c.key);
+    return `<a href="${c.url}"><span class="nd-ic">${g ? g.ic : ''}</span><span><b>${c.long}</b><small>${catItems(c.key).length} strumenti</small></span></a>`;
+  }).join('')}<a class="nd-all" href="/calcolatori/">Tutti gli strumenti<i aria-hidden="true">→</i></a></div></div>`;
   return `<a class="skip" href="#main">Vai al contenuto</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="creditrix.it, home">${LOGO}creditrix</a>
-<nav class="nav" id="nav" aria-label="Principale">${nav}<a href="/calcolatori/">Tutti</a></nav>
-${p.url === '/' ? '' : FIND('find', 'Cerca un calcolatore')}
+<nav class="nav" id="nav" aria-label="Principale">${nav}${drop}</nav>
+${p.url === '/' ? '' : FIND('find', 'Cerca uno strumento')}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 </div></header>
 ${mobileNav(p)}`;
 }
-/* Menu mobile: pannello a tutto schermo fuori dall'header (il backdrop-filter dell'header blocca i position:fixed interni) */
+/* Menu mobile: ricerca, il più usato e 9 aree a fisarmonica (chiuse), così resta corto */
 function mobileNav(p) {
   const hot = site.calculators.find(c => c.key === 'forfettario');
-  const row = c => `<a class="mrow" href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}><span class="mic">${IC[c.key] || ''}</span><span class="mtx"><b>${c.short}</b><small>${c.desc}</small></span><i aria-hidden="true">→</i></a>`;
   const groups = site.categories.map(cat => {
-    const items = site.calculators.filter(c => c.live && c.cat === cat.key && c.key !== 'forfettario');
+    const items = catItems(cat.key), g = catOf(cat.key);
     if (!items.length) return '';
-    return `<section class="mgrp"><a class="mcat" href="${cat.url}">${cat.name}<span>Vedi tutti</span></a>${items.map(row).join('')}</section>`;
+    const open = items.some(c => c.url === p.url) || p.section === cat.key;
+    return `<details class="macc"${open ? ' open' : ''}><summary><span class="mic">${g ? g.ic : ''}</span><span class="mtx"><b>${cat.long}</b><small>${items.length} strumenti</small></span><i aria-hidden="true"></i></summary><ul>${items.map(c => `<li><a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}>${c.short}</a></li>`).join('')}<li class="macc-all"><a href="${cat.url}">Tutta la sezione →</a></li></ul></details>`;
   }).join('');
   return `<div class="mnav" id="mnav" hidden><div class="mnav-in">
 ${FIND('find mfind', 'Cosa vuoi calcolare?')}
 <a class="mhot" href="${hot.url}"><span class="badge">Il più usato</span><b>${hot.name}</b><small>${hot.desc}</small><span class="go">${hot.cta}<i aria-hidden="true">→</i></span></a>
-${groups}
-<a class="mall" href="/calcolatori/">Tutti i calcolatori<i aria-hidden="true">→</i></a>
+<div class="maccs">${groups}</div>
+<a class="mall" href="/calcolatori/">Tutti gli strumenti<i aria-hidden="true">→</i></a>
 <p class="mfoot"><a href="/metodologia/">Metodologia e fonti</a><a href="/contatti/">Contatti</a></p>
 </div></div>`;
 }
 
 function footer() {
-  const cats = `<div><h2>Aree</h2><ul>${HOME.map(g => `<li><a href="${g.u}">${g.t}</a></li>`).join('')}</ul></div>`;
+  const cats = `<div class="ftr-cats"><h2>Strumenti</h2><ul>${site.categories.map(c => `<li><a href="${c.url}">${c.long}</a></li>`).join('')}</ul></div>`;
   return `<footer class="ftr"><div class="wrap">
 <div class="top">
-<div class="brand"><a class="logo" href="/">${LOGO}creditrix</a><p>Calcolatori gratuiti per fisco, lavoro e risparmio, con formule verificate su fonti ufficiali.</p></div>
+<div class="brand"><a class="logo" href="/">${LOGO}creditrix</a><p>Oltre 60 calcolatori e strumenti gratuiti per fisco, lavoro, soldi e tutti i giorni, con formule verificate su fonti ufficiali.</p></div>
 ${cats}
-<div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti i calcolatori</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
+<div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti gli strumenti</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
 <div><h2>Legale</h2><ul><li><a href="/note-legali/">Note legali</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li></ul></div>
 </div>
 <div class="id"><p>© ${site.year} ${site.owner} · P.IVA ${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
@@ -205,7 +213,7 @@ function feat(keys, hot) {
     return `<a class="fcard${hot && c.key === hot ? ' hot' : ''}" href="${c.url}">${hot && c.key === hot ? '<span class="badge">Il più usato</span>' : ''}<span class="fic">${IC[k] || ''}</span><span class="cat">${catName(c.cat)}</span><b>${c.name}</b><span class="d">${c.desc}</span>${c.ex ? `<span class="ex">${c.ex}</span>` : ''}<span class="go">${c.cta || 'Calcola ora'}<i aria-hidden="true">→</i></span></a>`;
   }).join('')}</div>`;
 }
-function catList(key) { return feat(site.calculators.filter(c => c.cat === key).map(c => c.key)); }
+function catList(key) { return toolGrid(catItems(key)); }
 function side(p, body) {
   const toc = [...body.matchAll(/<h2 id="([\w-]+)">(.*?)<\/h2>/g)].map(m => `<li><a href="#${m[1]}">${strip(m[2])}</a></li>`).join('');
   const rel = (p.related || []).map(k => site.calculators.find(x => x.key === k)).map(c =>
@@ -228,7 +236,7 @@ const HOME = [
   { id: 'lavoro', t: 'Lavoro e pensione', d: 'Dalla busta paga al TFR, fino a NASpI e pensione. Per capire quanto entra davvero.', u: '/lavoro/',
     ic: S('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 13h18"/>'),
     k: ['stipendio', 'tfr', 'tredicesima', 'pensione', 'naspi', 'ore'] },
-  { id: 'soldi', t: 'Soldi, banca e valute', d: 'Interessi, rivalutazioni ISTAT, cambi aggiornati con i tassi BCE e controllo dell’IBAN.', u: '/risparmio/',
+  { id: 'risparmio', t: 'Soldi, banca e valute', d: 'Interessi, rivalutazioni ISTAT, cambi aggiornati con i tassi BCE e controllo dell’IBAN.', u: '/risparmio/',
     ic: S('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-5.5 1.5v2a3 3 0 0 0 5.5 1.5M8 11h5M8 13h5"/>'),
     k: ['eurusd', 'valute', 'interessi', 'legali', 'istat', 'lire', 'iban'] },
   { id: 'auto', t: 'Auto', d: 'Bollo, superbollo e passaggio di proprietà, con l’esenzione bollo 2027.', u: '/auto/',
@@ -237,7 +245,7 @@ const HOME = [
   { id: 'date', t: 'Date e calendari', d: 'Giorni tra due date, giorni lavorativi, festività, ponti e conti alla rovescia.', u: '/date/',
     ic: S('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
     k: ['giorni', 'lavorativi', 'calendario', 'cal2026', 'festivi', 'eta', 'mancano', 'natale', 'capodanno'] },
-  { id: 'calcoli', t: 'Percentuali e matematica', d: 'Percentuali, proporzioni, medie e unità di misura, senza formule da ricordare.', u: '/matematica/',
+  { id: 'matematica', t: 'Percentuali e matematica', d: 'Percentuali, proporzioni, medie e unità di misura, senza formule da ricordare.', u: '/matematica/',
     ic: S('<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>'),
     k: ['percentuale', 'proporzioni', 'media', 'radice', 'romani', 'pollici'] },
   { id: 'pdf', t: 'PDF e immagini', d: 'Unisci, dividi e comprimi PDF, converti e riduci immagini. I file non lasciano il tuo computer.', u: '/pdf-immagini/',
@@ -250,19 +258,37 @@ const HOME = [
     ic: S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'),
     k: ['ruota', 'tombola', 'santa', 'sorteggio', 'moneta', 'dado', 'numero', 'sino'] }
 ];
-function homejump() {
-  return `<nav class="hjump" aria-label="Categorie">${HOME.map(g =>
-    `<a href="#${g.id}"><span class="hj-ic">${g.ic}</span><b>${g.t}</b><small>${g.k.length} strumenti</small></a>`).join('')}</nav>`;
+/* Strumenti di una categoria, nell'ordine scelto per la home (il primo è il più usato) */
+const catOf = key => HOME.find(g => g.id === key);
+function catItems(key) {
+  const g = catOf(key), live = site.calculators.filter(c => c.live && c.cat === key);
+  const ord = g ? g.k : [];
+  return live.sort((x, y) => (ord.indexOf(x.key) + 1 || 99) - (ord.indexOf(y.key) + 1 || 99));
+}
+/* Griglia di card a dimensione uguale; per chiudere le righe alcune card diventano larghe (2 colonne) */
+function toolGrid(items) {
+  const n = items.length, w4 = (4 - n % 4) % 4, w3 = (3 - n % 3) % 3, w2 = n % 2;
+  return `<ul class="band-g">${items.map((c, j) => {
+    const cls = ['tcard', j === 0 ? 'top' : '', j < w4 ? 'w4' : '', j < w3 ? 'w3' : '', j < w2 ? 'w2' : ''].filter(Boolean).join(' ');
+    return `<li class="${cls.replace('tcard', 'tli')}"><a class="${cls}" href="${c.url}">${j === 0 ? '<span class="badge">Il più usato</span>' : ''}<span class="tic">${IC[c.key] || ''}</span><span class="ttx"><b>${c.short}</b><small>${c.desc}</small></span>${c.ex && (j < w4 || j < w3 || j < w2) ? `<span class="tex">${c.ex}</span>` : ''}<span class="tgo" aria-hidden="true">→</span></a></li>`;
+  }).join('')}</ul>`;
+}
+/* Carosello aree: due copie della stessa fila, scorre all'infinito */
+function homecarousel() {
+  const card = (g, hide) => {
+    const items = catItems(g.id), C = site.categories.find(c => c.key === g.id);
+    const mini = items.slice(0, 3).map((c, j) => `<span class="cz-t cz-t${j + 1}">${IC[c.key] || ''}</span>`).join('');
+    return `<li${hide ? ' aria-hidden="true"' : ''}><a class="cz" href="${C.url}"${hide ? ' tabindex="-1"' : ''}><span class="cz-img"><span class="cz-big">${g.ic}</span>${mini}</span><span class="cz-b"><b>${C.long}</b><span class="cz-n">${items.length} strumenti gratuiti</span><span class="cz-go">Esplora<i aria-hidden="true">→</i></span></span></a></li>`;
+  };
+  const row = hide => HOME.map(g => card(g, hide)).join('');
+  return `<div class="cz-wrap"><ul class="cz-track">${row(false)}${row(true)}</ul></div>`;
 }
 function homesections() {
-  const fill = (n, c) => (c - n % c) % c;
   return HOME.map((g, i) => {
-    const items = g.k.map(k => site.calculators.find(c => c.key === k && c.live)).filter(Boolean);
-    const n = items.length, f4 = fill(n, 4), f3 = fill(n, 3), f2 = fill(n, 2);
-    const card = (c, j) => `<li><a class="tcard${j === 0 ? ' top' : ''}" href="${c.url}">${j === 0 ? '<span class="badge">Il più usato</span>' : ''}<span class="tic">${IC[c.key] || ''}</span><b>${c.short}</b><small>${c.desc}</small><span class="tgo" aria-hidden="true">→</span></a></li>`;
+    const C = site.categories.find(c => c.key === g.id);
     return `<section class="band${i % 2 === 0 ? ' band-b' : ''}" id="${g.id}" aria-labelledby="h-${g.id}"><div class="band-in">
-<div class="band-h"><span class="band-ic">${g.ic}</span><div class="band-t"><h2 id="h-${g.id}">${g.t}</h2><p>${g.d}</p></div><a class="band-all" href="${g.u}">Tutta la sezione<i aria-hidden="true">→</i></a></div>
-<ul class="band-g">${items.map(card).join('')}<li class="tfill${f4 ? '' : ' no4'}${f3 ? '' : ' no3'}${f2 ? '' : ' no2'}" style="--s4:${f4 || 1};--s3:${f3 || 1};--s2:${f2 || 1}"><a href="${g.u}"><span class="tf-ic">${g.ic}</span><span>${n} strumenti in</span><b>${g.t}</b><i aria-hidden="true">→</i></a></li></ul>
+<div class="band-h"><span class="band-ic">${g.ic}</span><div class="band-t"><h2 id="h-${g.id}">${C.long}</h2><p>${g.d}</p></div><a class="band-all" href="${C.url}">Tutta la sezione<i aria-hidden="true">→</i></a></div>
+${toolGrid(catItems(g.id))}
 </div></section>`;
   }).join('\n');
 }
@@ -290,12 +316,13 @@ function promo(key, p) {
 }
 function render(body, p) {
   body = body
-    .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homejump\}\}/g, homejump)
+    .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homecarousel\}\}/g, homecarousel)
     .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
     .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
     .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
     .replace(/\{\{feat:([\w,-]+)\}\}/g, (_, k) => { const a = k.split(','); return feat(a, a[0]); })
     .replace(/\{\{category:([\w-]+)\}\}/g, (_, k) => catList(k))
+    .replace(/\{\{allcats\}\}/g, () => site.categories.map(c => `<h2 id="${c.key}"><a href="${c.url}">${c.long}</a></h2>\n${catList(c.key)}`).join('\n'))
     .replace(/\{\{promo:([\w-]+)\}\}/g, (_, k) => promo(k, p))
     .replace(/\{\{trust\}\}/g, TRUST)
     .replace(/\{\{copy\}\}/g, COPY)

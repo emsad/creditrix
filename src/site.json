@@ -17,22 +17,56 @@
     {
       "key": "fisco",
       "name": "Fisco",
+      "long": "Fisco e partita IVA",
       "url": "/fisco/"
     },
     {
       "key": "lavoro",
       "name": "Lavoro",
+      "long": "Lavoro e pensione",
       "url": "/lavoro/"
     },
     {
       "key": "risparmio",
-      "name": "Risparmio",
+      "name": "Soldi",
+      "long": "Soldi, banca e valute",
       "url": "/risparmio/"
     },
     {
-      "key": "utility",
-      "name": "Utility",
-      "url": "/utility/"
+      "key": "auto",
+      "name": "Auto",
+      "long": "Auto",
+      "url": "/auto/"
+    },
+    {
+      "key": "date",
+      "name": "Date",
+      "long": "Date e calendari",
+      "url": "/date/"
+    },
+    {
+      "key": "matematica",
+      "name": "Matematica",
+      "long": "Percentuali e matematica",
+      "url": "/matematica/"
+    },
+    {
+      "key": "pdf",
+      "name": "PDF e immagini",
+      "long": "PDF e immagini",
+      "url": "/pdf-immagini/"
+    },
+    {
+      "key": "testo",
+      "name": "Testo",
+      "long": "Testo e password",
+      "url": "/testo/"
+    },
+    {
+      "key": "sorteggi",
+      "name": "Sorteggi",
+      "long": "Sorteggi e giochi",
+      "url": "/sorteggi/"
     }
   ],
   "calculators": [
@@ -87,7 +121,7 @@
     {
       "key": "iban",
       "cta": "Verifica l’IBAN",
-      "cat": "fisco",
+      "cat": "risparmio",
       "live": true,
       "url": "/verifica-iban/",
       "name": "Verifica IBAN",
@@ -243,7 +277,7 @@
     {
       "key": "passaggio",
       "cta": "Calcola il passaggio",
-      "cat": "fisco",
+      "cat": "auto",
       "live": true,
       "url": "/costo-passaggio-di-proprieta/",
       "name": "Costo passaggio di proprietà 2026",
@@ -255,7 +289,7 @@
     {
       "key": "bollo",
       "cta": "Calcola il bollo",
-      "cat": "fisco",
+      "cat": "auto",
       "live": true,
       "url": "/calcolo-bollo-auto/",
       "name": "Calcolo bollo auto ed esenzione 2027",
@@ -267,7 +301,7 @@
     {
       "key": "superbollo",
       "cta": "Calcola il superbollo",
-      "cat": "fisco",
+      "cat": "auto",
       "live": true,
       "url": "/calcolo-superbollo/",
       "name": "Calcolo superbollo 2026",
@@ -327,7 +361,7 @@
     {
       "key": "percentuale",
       "cta": "Calcola la percentuale",
-      "cat": "utility",
+      "cat": "matematica",
       "live": true,
       "url": "/calcolo-percentuale/",
       "name": "Calcolo percentuale",
@@ -339,7 +373,7 @@
     {
       "key": "giorni",
       "cta": "Conta i giorni",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/calcolo-giorni-tra-date/",
       "name": "Calcolo giorni tra due date",
@@ -351,7 +385,7 @@
     {
       "key": "lavorativi",
       "cta": "Conta i giorni lavorativi",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/calcolo-giorni-lavorativi/",
       "name": "Calcolo giorni lavorativi",
@@ -363,7 +397,7 @@
     {
       "key": "calendario",
       "cta": "Apri il calendario",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/calendario-2027/",
       "name": "Calendario 2027 con festività e ponti",
@@ -375,7 +409,7 @@
     {
       "key": "eta",
       "cta": "Calcola l’età",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/calcolo-eta/",
       "name": "Calcolo età",
@@ -387,7 +421,7 @@
     {
       "key": "mancano",
       "cta": "Inizia il conto",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/quanti-giorni-mancano/",
       "name": "Quanti giorni mancano",
@@ -399,7 +433,7 @@
     {
       "key": "natale",
       "cta": "Vedi quanto manca",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/quanto-manca-a-natale/",
       "name": "Quanto manca a Natale",
@@ -411,7 +445,7 @@
     {
       "key": "capodanno",
       "cta": "Vedi quanto manca",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/quanto-manca-a-capodanno/",
       "name": "Quanto manca a Capodanno",
@@ -423,7 +457,7 @@
     {
       "key": "festivi",
       "cta": "Vedi le festività",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/giorni-festivi/",
       "name": "Giorni festivi 2026 e 2027",
@@ -435,7 +469,7 @@
     {
       "key": "romani",
       "cta": "Converti",
-      "cat": "utility",
+      "cat": "matematica",
       "live": true,
       "url": "/numeri-romani/",
       "name": "Convertitore numeri romani",
@@ -447,7 +481,7 @@
     {
       "key": "pollici",
       "cta": "Converti",
-      "cat": "utility",
+      "cat": "matematica",
       "live": true,
       "url": "/pollici-in-cm/",
       "name": "Pollici in cm",
@@ -459,7 +493,7 @@
     {
       "key": "cvkw",
       "cta": "Converti",
-      "cat": "utility",
+      "cat": "auto",
       "live": true,
       "url": "/cv-kw/",
       "name": "Da CV a kW",
@@ -471,7 +505,7 @@
     {
       "key": "eurusd",
       "cta": "Converti",
-      "cat": "utility",
+      "cat": "risparmio",
       "live": true,
       "url": "/cambio-euro-dollaro/",
       "name": "Cambio euro dollaro",
@@ -483,7 +517,7 @@
     {
       "key": "valute",
       "cta": "Converti",
-      "cat": "utility",
+      "cat": "risparmio",
       "live": true,
       "url": "/convertitore-valute/",
       "name": "Convertitore valute",
@@ -495,7 +529,7 @@
     {
       "key": "ruota",
       "cta": "Gira la ruota",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/ruota-della-fortuna/",
       "name": "Ruota della fortuna",
@@ -507,7 +541,7 @@
     {
       "key": "moneta",
       "cta": "Lancia",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/testa-o-croce/",
       "name": "Testa o croce",
@@ -519,7 +553,7 @@
     {
       "key": "dado",
       "cta": "Lancia",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/dado-online/",
       "name": "Dado online",
@@ -531,7 +565,7 @@
     {
       "key": "numero",
       "cta": "Estrai",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/numero-casuale/",
       "name": "Generatore di numeri casuali",
@@ -543,7 +577,7 @@
     {
       "key": "sino",
       "cta": "Chiedi",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/si-o-no/",
       "name": "Sì o no",
@@ -555,7 +589,7 @@
     {
       "key": "sorteggio",
       "cta": "Sorteggia",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/sorteggio-nomi/",
       "name": "Sorteggio nomi",
@@ -567,7 +601,7 @@
     {
       "key": "santa",
       "cta": "Sorteggia",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/secret-santa/",
       "name": "Secret Santa",
@@ -579,7 +613,7 @@
     {
       "key": "contatore",
       "cta": "Conta",
-      "cat": "utility",
+      "cat": "testo",
       "live": true,
       "url": "/contatore-caratteri/",
       "name": "Contatore caratteri e parole",
@@ -591,7 +625,7 @@
     {
       "key": "speciali",
       "cta": "Copia",
-      "cat": "utility",
+      "cat": "testo",
       "live": true,
       "url": "/caratteri-speciali/",
       "name": "Caratteri speciali",
@@ -603,7 +637,7 @@
     {
       "key": "lorem",
       "cta": "Genera",
-      "cat": "utility",
+      "cat": "testo",
       "live": true,
       "url": "/lorem-ipsum/",
       "name": "Generatore lorem ipsum",
@@ -615,7 +649,7 @@
     {
       "key": "morse",
       "cta": "Traduci",
-      "cat": "utility",
+      "cat": "testo",
       "live": true,
       "url": "/codice-morse/",
       "name": "Traduttore codice morse",
@@ -627,7 +661,7 @@
     {
       "key": "password",
       "cta": "Genera",
-      "cat": "utility",
+      "cat": "testo",
       "live": true,
       "url": "/generatore-password/",
       "name": "Generatore di password",
@@ -639,7 +673,7 @@
     {
       "key": "webp2jpg",
       "cta": "Converti",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/webp-in-jpg/",
       "name": "WebP in JPG",
@@ -651,7 +685,7 @@
     {
       "key": "png2jpg",
       "cta": "Converti",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/png-in-jpg/",
       "name": "PNG in JPG",
@@ -663,7 +697,7 @@
     {
       "key": "imgresize",
       "cta": "Ridimensiona",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/ridimensionare-immagini/",
       "name": "Ridimensionare immagini",
@@ -675,7 +709,7 @@
     {
       "key": "imgcompress",
       "cta": "Comprimi",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/comprimere-immagini/",
       "name": "Comprimere immagini",
@@ -687,7 +721,7 @@
     {
       "key": "media",
       "cta": "Calcola la media",
-      "cat": "utility",
+      "cat": "matematica",
       "live": true,
       "url": "/calcolo-media-ponderata/",
       "name": "Calcolo media ponderata",
@@ -699,7 +733,7 @@
     {
       "key": "proporzioni",
       "cta": "Risolvi",
-      "cat": "utility",
+      "cat": "matematica",
       "live": true,
       "url": "/calcolo-proporzioni/",
       "name": "Calcolo proporzioni",
@@ -711,7 +745,7 @@
     {
       "key": "radice",
       "cta": "Calcola",
-      "cat": "utility",
+      "cat": "matematica",
       "live": true,
       "url": "/radice-quadrata/",
       "name": "Radice quadrata",
@@ -723,7 +757,7 @@
     {
       "key": "cal2026",
       "cta": "Apri il calendario",
-      "cat": "utility",
+      "cat": "date",
       "live": true,
       "url": "/calendario-2026/",
       "name": "Calendario 2026 con festività e ponti",
@@ -735,7 +769,7 @@
     {
       "key": "tombola",
       "cta": "Gioca a tombola",
-      "cat": "utility",
+      "cat": "sorteggi",
       "live": true,
       "url": "/tombola-online/",
       "name": "Tombola online",
@@ -747,7 +781,7 @@
     {
       "key": "pdfmerge",
       "cta": "Unisci i PDF",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/unire-pdf/",
       "name": "Unire PDF",
@@ -759,7 +793,7 @@
     {
       "key": "pdfsplit",
       "cta": "Dividi il PDF",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/dividere-pdf/",
       "name": "Dividere PDF",
@@ -771,7 +805,7 @@
     {
       "key": "pdfcompress",
       "cta": "Comprimi il PDF",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/comprimere-pdf/",
       "name": "Comprimere PDF",
@@ -783,7 +817,7 @@
     {
       "key": "jpgpdf",
       "cta": "Crea il PDF",
-      "cat": "utility",
+      "cat": "pdf",
       "live": true,
       "url": "/jpg-in-pdf/",
       "name": "JPG in PDF",
