@@ -1065,31 +1065,49 @@ a.promo-alt{font-size:15px;font-weight:600}
 
 @media (max-width:600px){.band-h{gap:14px 16px}}
 
-/* ---------- v4.1 hero senza foto: card blu con icone accent sparse e animate ---------- */
-.hero-v{position:relative;padding:72px 56px;display:grid;place-items:center}
-.hero-v .demo{position:relative;left:auto;bottom:auto;width:min(100%,400px);transform:rotate(-2deg);z-index:1}
-.hero-v .demo .big{font-size:clamp(40px,4vw,56px)}
-.hero-fx{position:absolute;inset:0;pointer-events:none}
-.hf{position:absolute;display:block;color:#f2a900;filter:drop-shadow(0 6px 10px rgba(242,169,0,.25))}
-.hf svg{width:100%;height:100%;overflow:visible}
-.hf1{width:48px;height:48px;left:2%;top:10%;color:#f2a900;animation:hfloat 6s ease-in-out infinite}
-.hf2{width:40px;height:40px;left:46%;top:0;color:#ffc21a;animation:hpulse 3.2s ease-in-out infinite}
-.hf3{width:38px;height:38px;right:4%;top:6%;color:#e09400;animation:hfloat 7s ease-in-out -2s infinite}
-.hf4{width:32px;height:32px;right:12%;top:30%;color:#ffd84d;animation:hblink 2.6s ease-in-out infinite}
-.hf5{width:44px;height:44px;right:0;top:56%;color:#f2a900;animation:hfloat 6.5s ease-in-out -3s infinite}
-.hf6{width:40px;height:40px;right:14%;bottom:2%;color:#ffc21a;animation:hpulse 4s ease-in-out -1s infinite}
-.hf7{width:36px;height:36px;left:40%;bottom:0;color:#e09400;animation:hfloat 5.5s ease-in-out -1.5s infinite}
-.hf8{width:42px;height:42px;left:4%;bottom:12%;color:#ffd84d;animation:hblink 3.4s ease-in-out -1.2s infinite}
-.hf9{width:30px;height:30px;left:0;top:44%;color:#ffc21a;animation:hspin 14s linear infinite}
-.hf10{width:9px;height:9px;left:24%;top:4%;border-radius:50%;background:#ffd84d;animation:hblink 2.2s ease-in-out -.6s infinite}
-.hf11{width:34px;height:34px;left:18%;top:26%;color:#f2a900;opacity:.75;animation:hpulse 5s ease-in-out -2.5s infinite}
-.hf12{width:36px;height:36px;right:30%;bottom:14%;color:#ffc21a;opacity:.8;animation:hfloat 7.5s ease-in-out -4s infinite}
-@keyframes hfloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-10px,0) rotate(6deg)}}
-@keyframes hpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.7}}
-@keyframes hblink{0%,100%{opacity:1}50%{opacity:.2}}
-@keyframes hspin{to{transform:rotate(360deg)}}
-@media (max-width:900px){.hero-v{padding:48px 32px;max-width:520px;margin:0 auto}}
-@media (prefers-reduced-motion:reduce){.hf{animation:none!important}}
+/* ---------- v4.2 hero: card blu in orbita, icone accent che girano, mini risultati fluttuanti ---------- */
+.hero-v{position:relative;padding:0;min-height:560px;display:grid;place-items:center;isolation:isolate}
+.hero-v .demo{position:relative;left:auto;bottom:auto;width:min(100%,380px);transform:rotate(3deg);z-index:2;padding:28px}
+.hero-v .demo:hover{transform:rotate(0) translateY(-4px)}
+.hero-v .demo .big{font-size:clamp(36px,3.3vw,50px);white-space:nowrap}
+.hero-fx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hglow{position:absolute;left:50%;top:50%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,210,63,.35),rgba(255,210,63,.12) 45%,rgba(36,56,255,.06) 70%,transparent);animation:hglow 8s ease-in-out infinite}
+@keyframes hglow{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);border:1.5px dashed rgba(242,169,0,.35)}
+.ring.r1{width:62%;aspect-ratio:1}
+.ring.r2{width:94%;aspect-ratio:1;border-style:solid;border-color:rgba(36,56,255,.08)}
+.ring.r3{width:124%;aspect-ratio:1;border-color:rgba(242,169,0,.18)}
+.orb{position:absolute;left:50%;top:50%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0);animation:orbit 60s linear infinite}
+.orb.o1{width:62%}
+.orb.o2{width:94%;animation-duration:90s;animation-direction:reverse}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.oi{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(-50cqw)}
+.orb{container-type:inline-size}
+.oi-in{position:absolute;left:-18px;top:-18px;width:36px;height:36px;display:grid;place-items:center;color:#f2a900;animation:counter 60s linear infinite}
+.o2 .oi-in{animation-duration:90s;animation-direction:reverse;color:#e09400}
+.oi-in svg{width:30px;height:30px;filter:drop-shadow(0 6px 10px rgba(242,169,0,.35))}
+@keyframes counter{from{transform:rotate(calc(-1 * var(--a)))}to{transform:rotate(calc(-1 * var(--a) - 360deg))}}
+.oi:nth-child(2n) .oi-in{color:#ffc21a}
+.oi:nth-child(3n) .oi-in svg{animation:hpulse 3.4s ease-in-out infinite}
+.oi:nth-child(4n) .oi-in svg{animation:hblink 2.8s ease-in-out infinite}
+.spk{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd84d;box-shadow:0 0 0 6px rgba(255,216,77,.18);animation:hblink 2.4s ease-in-out infinite}
+.s1{left:12%;top:18%}.s2{right:8%;top:42%;animation-delay:-.8s}.s3{left:30%;bottom:6%;animation-delay:-1.6s;width:6px;height:6px}.s4{right:26%;top:4%;animation-delay:-1.2s;width:5px;height:5px}
+@keyframes hpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+@keyframes hblink{0%,100%{opacity:1}50%{opacity:.25}}
+.mini{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:20px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 6px rgba(11,16,32,.05),0 24px 50px -20px rgba(20,30,90,.35);white-space:nowrap;animation:mfloat 7s ease-in-out infinite}
+.mini small{display:block;font-size:12.5px;color:var(--mut);line-height:1.2}
+.mini b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.25}
+.mi{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--acc);color:var(--acc-ink)}
+.mi svg{width:21px;height:21px}
+.m1{left:-4%;top:12%;transform:rotate(-4deg)}
+.m2{right:-6%;top:46%;z-index:3;animation-delay:-2.3s;animation-duration:8s}
+.m3{left:2%;bottom:9%;z-index:1;animation-delay:-4.6s;animation-duration:7.5s}
+.m2 .mi,.m3 .mi{background:var(--grad);color:#fff}
+@keyframes mfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media (max-width:1100px){.m2{right:-2%}.m1{left:0}}
+@media (max-width:900px){.hero-v{min-height:480px;max-width:520px;width:100%;margin:8px auto 0}}
+@media (max-width:520px){.hero-v{min-height:420px}.mini{padding:9px 14px 9px 9px;gap:9px;border-radius:16px}.mi{width:32px;height:32px;border-radius:10px}.mini b{font-size:14px}.mini small{font-size:11px}.m2{right:0;top:58%}.m1{top:6%}.m3{bottom:3%}.hero-v .demo{width:min(86%,340px)}}
+@media (prefers-reduced-motion:reduce){.orb,.oi-in,.oi-in svg,.spk,.mini,.hglow{animation:none!important}}
 
 /* ---------- v4.1 fasce home: 4 card in una riga + CTA della sezione in evidenza ---------- */
 .band-h{grid-template-columns:auto minmax(0,1fr)}
@@ -1118,3 +1136,18 @@ a.promo-alt{font-size:15px;font-weight:600}
 .band-b .tcard.top:not(.wide) .tex{border-top-color:var(--line)}
 .hero-v .demo .big{font-size:clamp(36px,3.3vw,50px);white-space:nowrap}
 .hf{transform-origin:center}
+/* v4.2 proporzioni colonna destra */
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px}
+.hero-v{min-height:640px}
+.hero-v .demo{width:min(70%,330px);padding:24px}
+.hero-v .demo .big{font-size:clamp(32px,2.8vw,42px)}
+.ring.r1,.orb.o1{width:82%}
+.ring.r2,.orb.o2{width:108%}
+.ring.r3{width:132%}
+.m1{left:-2%;top:8%}
+.m2{right:-4%;top:52%}
+.m3{left:0;bottom:6%}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero-v{min-height:520px}}
+@media (max-width:520px){.hero-v{min-height:440px}.hero-v .demo{width:min(76%,300px)}.ring.r3{display:none}.orb.o2,.ring.r2{width:100%}}
+.m2{right:-6%;top:22%}
+@media (max-width:520px){.m2{right:-2%;top:auto;bottom:20%}}
