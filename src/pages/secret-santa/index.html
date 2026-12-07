@@ -1,0 +1,70 @@
+<!--meta {
+  "title": "Secret Santa online: sorteggio gratis per il Babbo Natale segreto",
+  "description": "Organizza il Secret Santa gratis: scrivi i partecipanti e sorteggio io chi fa il regalo a chi. Nessuno pesca se stesso e ognuno vede solo il proprio abbinamento.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Secret Santa",
+      "/secret-santa/"
+    ]
+  ],
+  "app": "Secret Santa",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/caso.js"
+  ],
+  "related": [
+    "sorteggio",
+    "tombola",
+    "natale"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Secret Santa online</h1>
+<p class="lead">Scrivi i nomi dei partecipanti e il budget. Faccio il sorteggio del Babbo Natale segreto: nessuno pesca se stesso e ognuno può vedere solo a chi fa il regalo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="caso" data-mode="santa" aria-label="Secret Santa">
+  <div class="calc-in">
+    <div class="tab-h"><label class="lbl" for="names">Partecipanti, uno per riga</label><span class="hint" id="cnt"></span></div>
+    <textarea id="names" spellcheck="false">Anna
+Luca
+Giulia
+Marco
+Sara
+Paolo</textarea>
+    <div><label class="lbl" for="budget">Budget del regalo (facoltativo)</label><div class="fld sm"><input id="budget" inputmode="decimal" value="20"><span>€</span></div></div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Abbinamenti</span>
+    <div class="big" id="r-big">–</div>
+    <div class="list" id="list"></div>
+    <button class="t-go" type="button" id="go">Sorteggia</button>
+    <ul class="hist" id="hist" aria-label="Risultati precedenti"></ul>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Scrivi i partecipanti e premi Sorteggia. Creo una catena in cui ognuno fa un regalo a un’altra persona e nessuno pesca se stesso. Passa il telefono a ognuno: preme “Mostra a chi regala”, guarda e lo nasconde.</p></div>
+<h2 id="come">Come organizzare il Secret Santa</h2>
+<ol><li>Scrivi i nomi di tutti i partecipanti, almeno 3. Se due persone hanno lo stesso nome aggiungi l’iniziale del cognome.</li><li>Decidi un budget uguale per tutti e scrivilo.</li><li>Premi <b>Sorteggia</b>, poi passa il dispositivo a ogni partecipante: ognuno tocca il suo nome e vede solo il proprio abbinamento.</li><li>Fissate la data dello scambio dei regali.</li></ol>
+<h2 id="casuale">Come faccio il sorteggio</h2>
+<p>Mescolo i nomi con un generatore casuale sicuro e li metto in cerchio: ognuno regala a chi viene dopo. Così nessuno pesca se stesso e non si formano coppie chiuse che si fanno il regalo a vicenda, a meno che siate solo in due. Tutto resta nel tuo browser.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto spendere per il Secret Santa?</summary><div><p>Di solito tra 10 e 30 €. L’importante è che il budget sia uguale per tutti.</p></div></details>
+<details><summary>Si può rifare il sorteggio?</summary><div><p>Sì, premi di nuovo Sorteggia. Gli abbinamenti cambiano completamente.</p></div></details>
+<details><summary>Come si chiama in italiano?</summary><div><p>Babbo Natale segreto, o anche Amico segreto. È lo stesso gioco.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

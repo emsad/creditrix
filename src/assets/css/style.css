@@ -812,3 +812,29 @@ a.promo-alt{font-size:15px;font-weight:600}
 .sr button{width:42px;height:42px;border:0;border-radius:10px;background:#f2f4fb;font:700 18px var(--font);color:var(--ink2);cursor:pointer;flex:none}
 .sr .sg{background:var(--blue-t);color:var(--blue)}
 .row2.keep{grid-template-columns:1fr 1fr}
+/* Sorteggi (caso.js) */
+.caso .calc-out{display:flex;flex-direction:column}
+.caso .t-go{margin-top:auto}
+.caso textarea{width:100%;min-height:220px;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;font:500 16px/1.5 var(--font);color:var(--ink);resize:vertical;background:#fff}
+.caso textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.caso .big.pop,.caso .dice.pop{animation:tpop .5s cubic-bezier(.2,1.4,.4,1)}
+.wheel-wrap{position:relative;max-width:420px;margin:0 auto 18px;width:100%}
+.wheel-wrap canvas{width:100%;aspect-ratio:1;display:block;cursor:pointer;border-radius:50%;box-shadow:0 20px 40px -24px rgba(11,16,32,.45)}
+.wheel-wrap:after{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--ink);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.coin{width:150px;height:150px;margin:6px auto 18px;position:relative;transform-style:preserve-3d}
+.coin i{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;display:grid;place-items:center;font:800 26px var(--font);color:#5a3d00;background:radial-gradient(circle at 35% 30%,#ffe58a,#f2a900 60%,#b67b00);box-shadow:inset 0 0 0 6px rgba(255,255,255,.35),0 14px 30px -14px rgba(0,0,0,.5)}
+.coin i+i{transform:rotateY(180deg)}
+.coin.flip-t{animation:flipT .9s ease-out forwards}.coin.flip-c{animation:flipC .9s ease-out forwards}
+@keyframes flipT{from{transform:rotateY(0)}to{transform:rotateY(1800deg)}}
+@keyframes flipC{from{transform:rotateY(0)}to{transform:rotateY(1980deg)}}
+.dice{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 14px;min-height:90px}
+.die{font-size:84px;line-height:1;color:#fff;min-width:70px;text-align:center;font-weight:700}
+.hist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hist li{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-size:14px}
+.caso .list{margin:6px 0 10px;font-size:16px;line-height:1.5;word-break:break-word}
+.caso .list ol{margin:0;padding-left:22px}
+.team{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-bottom:8px}.team b{display:block}
+.sp{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.sp span{grid-column:1/3}
+.caso .stat{opacity:.85;font-size:15px;margin:4px 0 0}
+@media (prefers-reduced-motion:reduce){.coin.flip-t,.coin.flip-c{animation:none}.caso .big.pop,.caso .dice.pop{animation:none}}

@@ -1,0 +1,68 @@
+<!--meta {
+  "title": "Generatore di numeri casuali: estrai numeri a caso",
+  "description": "Genera numeri casuali tra un minimo e un massimo, uno o più numeri, con o senza ripetizioni. Utile per estrazioni, lotterie e giochi.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Numero casuale",
+      "/numero-casuale/"
+    ]
+  ],
+  "app": "Generatore numeri casuali",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/caso.js"
+  ],
+  "related": [
+    "dado",
+    "sorteggio",
+    "tombola"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Generatore di numeri casuali</h1>
+<p class="lead">Scegli l’intervallo e quanti numeri vuoi. Li estraggo a caso, con o senza ripetizioni, e se vuoi te li metto in ordine.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="caso" data-mode="numero" aria-label="Generatore numeri casuali">
+  <div class="calc-in">
+    <div class="row2">
+      <div><label class="lbl" for="min">Da</label><div class="fld sm"><input id="min" type="number" value="1" inputmode="numeric"></div></div>
+      <div><label class="lbl" for="max">A</label><div class="fld sm"><input id="max" type="number" value="90" inputmode="numeric"></div></div>
+    </div>
+    <div><label class="lbl" for="qty">Quanti numeri</label><div class="fld sm"><input id="qty" type="number" min="1" max="1000" value="1" inputmode="numeric"></div></div>
+    <label class="chk"><input type="checkbox" id="uniq" checked> Senza ripetizioni</label>
+    <label class="chk"><input type="checkbox" id="sort"> In ordine crescente</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Estratto</span>
+    <div class="big" id="r-big">–</div>
+    <div class="list" id="list"></div>
+    <button class="t-go" type="button" id="go">Estrai</button>
+    <ul class="hist" id="hist" aria-label="Risultati precedenti"></ul>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Scrivi il numero minimo e il massimo, quanti numeri vuoi e premi Estrai. Ogni numero dell’intervallo ha la stessa probabilità. Senza ripetizioni funziona come un’urna da cui i numeri estratti non tornano.</p></div>
+<h2 id="casuale">Come genero i numeri</h2>
+<p>Uso il generatore crittografico del browser, <code>crypto.getRandomValues</code>, lo stesso usato per creare password e chiavi. Ogni risultato ha esattamente la stessa probabilità e nessuno, nemmeno io, può prevederlo o influenzarlo. Tutto avviene sul tuo dispositivo.</p>
+<h2 id="usi">A cosa serve</h2>
+<ul><li>Estrarre il vincitore di un concorso tra partecipanti numerati.</li><li>Scegliere numeri per giochi, quiz e sorteggi.</li><li>Creare campioni casuali per sondaggi o controlli.</li></ul>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Posso estrarre numeri negativi?</summary><div><p>Sì, basta scrivere un minimo negativo.</p></div></details>
+<details><summary>Quanti numeri posso estrarre insieme?</summary><div><p>Fino a 1.000 per volta.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

@@ -1,0 +1,68 @@
+<!--meta {
+  "title": "Dado online: lancia uno o più dadi virtuali",
+  "description": "Lancia dadi online: da 1 a 10 dadi a 4, 6, 8, 10, 12 o 20 facce, con la somma. Perfetto per giochi da tavolo e di ruolo.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Dado online",
+      "/dado-online/"
+    ]
+  ],
+  "app": "Dado online",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/caso.js"
+  ],
+  "related": [
+    "moneta",
+    "numero",
+    "ruota"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Dado online</h1>
+<p class="lead">Scegli quanti dadi lanciare e quante facce hanno. Premi Lancia e ti mostro ogni dado e il totale.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="caso" data-mode="dado" aria-label="Dado online">
+  <div class="calc-in">
+    <div class="row2">
+      <div><label class="lbl" for="nd">Numero di dadi</label><div class="fld sm"><input id="nd" type="number" min="1" max="10" value="2" inputmode="numeric"></div></div>
+      <div><label class="lbl" for="faces">Facce</label><div class="fld sm"><select id="faces"><option value="4">4 (d4)</option><option value="6" selected>6 (d6)</option><option value="8">8 (d8)</option><option value="10">10 (d10)</option><option value="12">12 (d12)</option><option value="20">20 (d20)</option><option value="100">100 (d100)</option></select></div></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="dice" id="dice"></div>
+    <div class="big" id="r-big">–</div>
+    <p class="stat" id="stat"></p>
+    <button class="t-go" type="button" id="go">Lancia</button>
+    <ul class="hist" id="hist" aria-label="Risultati precedenti"></ul>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Puoi lanciare fino a 10 dadi insieme, da 4 a 100 facce. Con i dadi classici a 6 facce vedi le facce disegnate e la somma. Ogni faccia ha la stessa probabilità di uscire.</p></div>
+<h2 id="casuale">È un dado equo?</h2>
+<p>Uso il generatore crittografico del browser, <code>crypto.getRandomValues</code>, lo stesso usato per creare password e chiavi. Ogni risultato ha esattamente la stessa probabilità e nessuno, nemmeno io, può prevederlo o influenzarlo. Tutto avviene sul tuo dispositivo.</p>
+<h2 id="probabilita">Probabilità con due dadi</h2>
+<div class="tw"><table><thead><tr><th>Somma</th><th>Combinazioni</th><th>Probabilità</th></tr></thead><tbody>
+<tr><td>2 o 12</td><td>1 su 36</td><td>2,8%</td></tr><tr><td>3 o 11</td><td>2 su 36</td><td>5,6%</td></tr><tr><td>4 o 10</td><td>3 su 36</td><td>8,3%</td></tr><tr><td>5 o 9</td><td>4 su 36</td><td>11,1%</td></tr><tr><td>6 o 8</td><td>5 su 36</td><td>13,9%</td></tr><tr><td>7</td><td>6 su 36</td><td>16,7%</td></tr>
+</tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Qual è il numero più probabile con due dadi?</summary><div><p>Il 7, che esce in 6 combinazioni su 36, cioè una volta ogni 6 lanci in media.</p></div></details>
+<details><summary>Posso usarlo per Dungeons &amp; Dragons?</summary><div><p>Sì, ci sono d4, d6, d8, d10, d12, d20 e d100.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

@@ -1,0 +1,64 @@
+<!--meta {
+  "title": "Testa o croce online: lancia la moneta",
+  "description": "Testa o croce online: lancia una moneta virtuale con un clic. Risultato casuale e imparziale, con il conteggio dei lanci.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Testa o croce",
+      "/testa-o-croce/"
+    ]
+  ],
+  "app": "Testa o croce",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/caso.js"
+  ],
+  "related": [
+    "dado",
+    "sino",
+    "ruota"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Testa o croce online</h1>
+<p class="lead">Premi Lancia e la moneta gira in aria. Testa o croce hanno sempre la stessa probabilità, il 50%, e conto i risultati per te.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="caso" data-mode="moneta" aria-label="Testa o croce">
+  <div class="calc-in">
+    <div class="coin" id="coin"><i>TESTA</i><i>CROCE</i></div>
+    <p class="hint" style="text-align:center">Premi Lancia nel riquadro blu.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="stat" id="stat"></p>
+    <button class="t-go" type="button" id="go">Lancia</button>
+    <ul class="hist" id="hist" aria-label="Risultati precedenti"></ul>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Premi Lancia: la moneta virtuale gira e cade su testa o croce con probabilità identiche, il 50% ciascuna. Sotto il risultato vedi quante volte è uscita testa e quante croce.</p></div>
+<h2 id="casuale">È imparziale?</h2>
+<p>Uso il generatore crittografico del browser, <code>crypto.getRandomValues</code>, lo stesso usato per creare password e chiavi. Ogni risultato ha esattamente la stessa probabilità e nessuno, nemmeno io, può prevederlo o influenzarlo. Tutto avviene sul tuo dispositivo.</p>
+<p>Una moneta vera, invece, non è perfettamente equa. Gli studi mostrano che tende a cadere un po’ più spesso sulla faccia da cui parte, circa il 51% delle volte.</p>
+<h2 id="probabilita">Probabilità di testa o croce</h2>
+<p>Ogni lancio è indipendente dai precedenti. Anche dopo cinque croci di fila, al lancio successivo testa ha ancora il 50%. Credere il contrario si chiama fallacia del giocatore.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Qual è la probabilità di fare 3 teste di fila?</summary><div><p>1 su 8, cioè il 12,5%. Ogni lancio dimezza la probabilità: 1/2 × 1/2 × 1/2.</p></div></details>
+<details><summary>Da dove viene il nome testa o croce?</summary><div><p>Dalle antiche monete che avevano da un lato la testa del sovrano e dall’altro una croce o un simbolo.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

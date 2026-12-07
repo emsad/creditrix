@@ -1,0 +1,75 @@
+<!--meta {
+  "title": "Ruota della fortuna online: gira e scegli un nome a caso",
+  "description": "Ruota della fortuna online gratis: scrivi nomi, premi o idee, gira la ruota e scegli un vincitore a caso. Puoi togliere chi esce e salvare la lista.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Ruota della fortuna",
+      "/ruota-della-fortuna/"
+    ]
+  ],
+  "app": "Ruota della fortuna",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/caso.js"
+  ],
+  "related": [
+    "moneta",
+    "sorteggio",
+    "numero"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Ruota della fortuna online</h1>
+<p class="lead">Scrivi i nomi o le opzioni, uno per riga, e gira la ruota. Si ferma su un risultato scelto a caso. Ottima per sorteggi in classe, giochi, premi o per decidere cosa mangiare stasera.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="caso" data-mode="ruota" aria-label="Ruota della fortuna">
+  <div class="calc-in">
+    <div class="wheel-wrap"><canvas id="wheel" width="420" height="420" aria-label="Ruota, premi per girarla"></canvas></div>
+    <div class="tab-h"><label class="lbl" for="names">Voci della ruota</label><span class="hint" id="cnt"></span></div>
+    <textarea id="names" spellcheck="false">Anna
+Luca
+Giulia
+Marco
+Sara
+Paolo
+Elena
+Davide</textarea>
+    <label class="chk"><input type="checkbox" id="rm"> Togli dalla ruota la voce uscita</label>
+    <button type="button" class="btn" id="shuf" style="justify-self:start">Mescola l’ordine</button>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">È uscito</span>
+    <div class="big" id="r-big">Premi Gira</div>
+    <button class="t-go" type="button" id="go">Gira</button>
+    <ul class="hist" id="hist" aria-label="Risultati precedenti"></ul>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Scrivi le voci una per riga, premi Gira o tocca la ruota. Il risultato è scelto con un generatore casuale sicuro, poi la ruota si ferma sulla voce estratta. La lista resta salvata nel tuo browser.</p></div>
+<h2 id="come">Come funziona</h2>
+<ol><li>Scrivi nomi, premi o opzioni nel riquadro, uno per riga. Puoi anche separarli con una virgola.</li><li>Premi <b>Gira</b>. La ruota gira per qualche secondo e si ferma sotto la freccia.</li><li>Se vuoi estrarre più vincitori senza ripetizioni, attiva “Togli dalla ruota la voce uscita”.</li></ol>
+<h2 id="casuale">È davvero casuale?</h2>
+<p>Uso il generatore crittografico del browser, <code>crypto.getRandomValues</code>, lo stesso usato per creare password e chiavi. Ogni risultato ha esattamente la stessa probabilità e nessuno, nemmeno io, può prevederlo o influenzarlo. Tutto avviene sul tuo dispositivo.</p>
+<h2 id="idee">Idee per usarla</h2>
+<ul><li>Interrogazioni e turni in classe.</li><li>Estrazione di premi tra i partecipanti di un evento o di un giveaway.</li><li>Decidere chi lava i piatti, dove andare a cena o quale film guardare.</li><li>Giochi di gruppo, obbligo o verità, quiz.</li></ul>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quante voci posso mettere?</summary><div><p>Non c’è un limite, ma oltre le 50 voci i testi diventano piccoli. Per liste lunghe usa il <a href="/sorteggio-nomi/">sorteggio nomi</a>.</p></div></details>
+<details><summary>Le voci vengono salvate?</summary><div><p>Sì, solo nel tuo browser, così le ritrovi se riapri la pagina. Non arrivano a nessun server.</p></div></details>
+<details><summary>Posso usarla sulla TV o sul proiettore?</summary><div><p>Sì. Apri la pagina sul computer collegato e premi sulla ruota per girarla.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

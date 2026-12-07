@@ -1,0 +1,62 @@
+<!--meta {
+  "title": "Sì o no: risposta casuale alla tua domanda",
+  "description": "Fai una domanda e ottieni una risposta casuale sì o no. Per quando non riesci a decidere, con probabilità esattamente al 50%.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Sì o no",
+      "/si-o-no/"
+    ]
+  ],
+  "app": "Sì o no",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/caso.js"
+  ],
+  "related": [
+    "moneta",
+    "ruota",
+    "dado"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Sì o no</h1>
+<p class="lead">Hai un dubbio? Scrivi la domanda, se vuoi, e premi Rispondi. Ti do un sì o un no a caso, con la stessa probabilità.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="caso" data-mode="sino" aria-label="Sì o no">
+  <div class="calc-in">
+    <div><label class="lbl" for="q">La tua domanda (facoltativa)</label><div class="fld"><input id="q" placeholder="Esco stasera?" autocomplete="off"></div></div>
+    <p class="hint">La domanda non viene inviata da nessuna parte: resta su questa pagina.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risposta</span>
+    <div class="big" id="r-big">?</div>
+    <p class="stat" id="stat"></p>
+    <button class="t-go" type="button" id="go">Rispondi</button>
+    <ul class="hist" id="hist" aria-label="Risultati precedenti"></ul>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Premi Rispondi e ottieni sì o no con probabilità del 50% ciascuno. È come lanciare una moneta, ma con la risposta già pronta.</p></div>
+<h2 id="casuale">È casuale?</h2>
+<p>Uso il generatore crittografico del browser, <code>crypto.getRandomValues</code>, lo stesso usato per creare password e chiavi. Ogni risultato ha esattamente la stessa probabilità e nessuno, nemmeno io, può prevederlo o influenzarlo. Tutto avviene sul tuo dispositivo.</p>
+<h2 id="trucco">Un trucco per decidere</h2>
+<p>Quando esce la risposta, fai caso a come ti senti. Se sei deluso, forse volevi l’altra. A volte una risposta a caso serve proprio a capire cosa preferisci davvero.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Posso fare più domande?</summary><div><p>Sì, quante vuoi. In basso vedi le ultime risposte e il conteggio di sì e no.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

@@ -1,0 +1,76 @@
+<!--meta {
+  "title": "Sorteggio nomi online: estrai vincitori e crea squadre",
+  "description": "Sorteggio online gratis: incolla una lista di nomi ed estrai uno o più vincitori, dividi in squadre casuali o mescola l’ordine.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Sorteggio nomi",
+      "/sorteggio-nomi/"
+    ]
+  ],
+  "app": "Sorteggio nomi",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/caso.js"
+  ],
+  "related": [
+    "ruota",
+    "santa",
+    "numero"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Sorteggio nomi online</h1>
+<p class="lead">Incolla la lista dei partecipanti, uno per riga. Posso estrarre uno o più vincitori, dividerli in squadre o metterli in ordine casuale.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="caso" data-mode="sorteggio" aria-label="Sorteggio nomi">
+  <div class="calc-in">
+    <div class="tab-h"><label class="lbl" for="names">Partecipanti, uno per riga</label><span class="hint" id="cnt"></span></div>
+    <textarea id="names" spellcheck="false">Anna
+Luca
+Giulia
+Marco
+Sara
+Paolo
+Elena
+Davide
+Chiara
+Matteo</textarea>
+    <div><span class="lbl">Cosa vuoi fare</span>
+    <div class="seg" id="kind" role="group" aria-label="Tipo di sorteggio"><button type="button" data-v="estrai" aria-pressed="true">Estrai</button><button type="button" data-v="squadre" aria-pressed="false">Squadre</button><button type="button" data-v="ordine" aria-pressed="false">Ordine</button></div></div>
+    <div id="p-n"><label class="lbl" for="nn">Quanti vincitori</label><div class="fld sm"><input id="nn" type="number" min="1" value="1" inputmode="numeric"></div></div>
+    <div id="p-t" hidden><label class="lbl" for="nt">Quante squadre</label><div class="fld sm"><input id="nt" type="number" min="2" value="2" inputmode="numeric"></div></div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <div class="list" id="list"></div>
+    <button class="t-go" type="button" id="go">Sorteggia</button>
+    <ul class="hist" id="hist" aria-label="Risultati precedenti"></ul>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Incolla i nomi, scegli se estrarre vincitori, creare squadre bilanciate per numero o mescolare l’ordine, e premi Sorteggia. Ogni nome ha la stessa probabilità e nessuno viene estratto due volte.</p></div>
+<h2 id="casuale">Come faccio il sorteggio</h2>
+<p>Uso il generatore crittografico del browser, <code>crypto.getRandomValues</code>, lo stesso usato per creare password e chiavi. Ogni risultato ha esattamente la stessa probabilità e nessuno, nemmeno io, può prevederlo o influenzarlo. Tutto avviene sul tuo dispositivo.</p>
+<p>Mescolo la lista con l’algoritmo di Fisher-Yates, che rende ogni ordine possibile ugualmente probabile, poi prendo i primi nomi o li distribuisco a turno nelle squadre.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Posso usarlo per un giveaway su Instagram?</summary><div><p>Sì. Copia i nomi di chi ha partecipato, incollali qui ed estrai. Per trasparenza puoi registrare lo schermo mentre premi Sorteggia.</p></div></details>
+<details><summary>Le squadre hanno lo stesso numero di persone?</summary><div><p>Sì, al massimo con una persona di differenza se il totale non è divisibile.</p></div></details>
+<details><summary>I nomi restano salvati?</summary><div><p>Solo nel tuo browser, per ritrovarli se riapri la pagina.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>
