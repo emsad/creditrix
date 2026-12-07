@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo ritenuta d’acconto | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-ritenuta-d-acconto/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=46">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-rit" aria-label="Calcolatore ritenuta d’acconto">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="tipo" role="group" aria-label="Tipo di compenso">
+      <button type="button" data-v="occ" aria-pressed="true">Occasionale</button>
+      <button type="button" data-v="pro" aria-pressed="false">Professionista</button>
+      <button type="button" data-v="age" aria-pressed="false">Agente</button>
+      <button type="button" data-v="aut" aria-pressed="false">Diritti d’autore</button>
+    </div>
+    <div class="seg sm" id="from" role="group" aria-label="Da cosa parti">
+      <button type="button" data-v="l" aria-pressed="true">Dal lordo</button>
+      <button type="button" data-v="n" aria-pressed="false">Dal netto</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Compenso lordo</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="100|10000|50" inputmode="decimal" autocomplete="off" value="1.000"><span>€</span></div>
+    </div>
+    <div id="w-occ">
+      <label class="lbl" for="prev">Compensi occasionali già ricevuti quest’anno</label>
+      <div class="fld sm" id="prev-f"><input id="prev" inputmode="decimal" autocomplete="off" value="0"><span>€</span></div>
+      <p class="hint">Da tutti i committenti. Sopra 5.000 € in un anno scattano i contributi INPS.</p>
+      <label class="chk"><input type="checkbox" id="pens"> Sono pensionato o iscritto a un’altra cassa previdenziale</label>
+    </div>
+    <div id="w-pro" hidden>
+      <label class="chk"><input type="checkbox" id="riv" checked> Rivalsa INPS 4%, se sei iscritto alla Gestione separata</label>
+      <label class="chk"><input type="checkbox" id="iva" checked> Applico l’IVA al 22%</label>
+    </div>
+    <div id="w-age" hidden>
+      <label class="chk"><input type="checkbox" id="dip"> Mi avvalgo in modo continuativo di dipendenti o collaboratori</label>
+      <p class="hint">La ritenuta del 23% si calcola sul 50% delle provvigioni, oppure sul 20% se hai dipendenti o collaboratori.</p>
+    </div>
+    <div id="w-aut" hidden>
+      <label class="chk"><input type="checkbox" id="u35"> Ho meno di 35 anni</label>
+      <p class="hint">La ritenuta del 20% si calcola sul 75% del compenso, sul 60% sotto i 35 anni.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="cli" checked> Il cliente è un’azienda, un professionista o un ente, cioè un sostituto d’imposta</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Netto che ricevi</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-ritenuta-d-acconto/" rel="noopener">Calcolo ritenuta d’acconto</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=46" defer></script>
+<script src="/assets/js/ritenuta.js?v=46" defer></script>
+</body>
+</html>
