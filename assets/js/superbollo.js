@@ -25,7 +25,7 @@
   }
   C.group($('#unit'), function (v) {
     var p = C.parse($('#pot').value);
-    if (p > 0) $('#pot').value = C.num(v === 'cv' ? p / CV : p * CV, 0).replace(/\./g, '');
+    if (p > 0 && v !== unit) $('#pot').value = C.num(v === 'cv' ? p / CV : p * CV, 0).replace(/\./g, '');
     unit = v; $('#u').textContent = v === 'cv' ? 'CV' : 'kW'; calc();
   });
   $('#pay').value = now; $('#pay').max = now + 1;
