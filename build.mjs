@@ -288,7 +288,7 @@ function toolGrid(items) {
   return `<ul class="band-g">${order.map(card).join('')}</ul>`;
 }
 /* Mappa delle aree (desktop): bollo al centro, 9 card collegate da raggi curvi. Su mobile lista. */
-const HUB_POS = { fisco: [175, 125], lavoro: [480, 68], risparmio: [800, 92], auto: [1050, 250], date: [1015, 520], matematica: [770, 688], pdf: [440, 680], testo: [150, 560], sorteggi: [128, 335] };
+const HUB_POS = { fisco: [600, 62], lavoro: [945, 140], risparmio: [1065, 330], auto: [1040, 530], date: [870, 700], matematica: [330, 700], pdf: [150, 525], testo: [130, 325], sorteggi: [255, 140] };
 function homehub() {
   const W = 1200, H = 760, cx = 600, cy = 380;
   const list = HOME.map((g, i) => {
@@ -314,10 +314,13 @@ function homejump() {
 }
 function homesections() {
   return HOME.map((g, i) => {
-    const C = site.categories.find(c => c.key === g.id);
+    const C = site.categories.find(c => c.key === g.id), items = catItems(g.id);
+    const row = items.slice(0, 4).map((c, j) => `<li class="tli"><a class="tcard${j === 0 ? ' top' : ''}" href="${c.url}">${j === 0 ? '<span class="badge">Il più usato</span>' : ''}<span class="tmain"><span class="tic">${IC[c.key] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex"><span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta || 'Calcola ora'}<i aria-hidden="true">→</i></span></a></li>`).join('');
+    const more = items.length - 4;
     return `<section class="band${i % 2 === 0 ? ' band-b' : ''}" id="${g.id}" aria-labelledby="h-${g.id}"><div class="band-in">
-<div class="band-h"><span class="band-ic">${g.ic}</span><div class="band-t"><h2 id="h-${g.id}">${C.long}</h2><p>${g.d}</p></div><a class="band-all" href="${C.url}">Tutta la sezione<i aria-hidden="true">→</i></a></div>
-${toolGrid(catItems(g.id))}
+<div class="band-h"><span class="band-ic">${g.ic}</span><div class="band-t"><h2 id="h-${g.id}">${C.long}</h2><p>${g.d}</p></div></div>
+<ul class="band-g band-row">${row}</ul>
+<a class="band-cta" href="${C.url}"><span class="bc-n">${g.ic}</span><span class="bc-t"><b>Vedi tutti i ${items.length} strumenti della sezione</b><small>${more > 0 ? `Altri ${more} ${more === 1 ? 'strumento' : 'strumenti'} gratuiti oltre a questi, tutti nella stessa pagina` : 'Tutti gli strumenti della sezione in una pagina'}</small></span><span class="bc-go" aria-hidden="true">→</span></a>
 </div></section>`;
   }).join('\n');
 }
