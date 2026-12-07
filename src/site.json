@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "40",
+  "version": "41",
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -251,6 +251,18 @@
       "desc": "IPT per kW e Provincia, emolumenti ACI e bolli",
       "ex": "100 kW, maggiorazione 30% → <em>557,75 €</em>",
       "kw": "passaggio di proprietà auto moto costo ipt imposta provinciale trascrizione kw cv provincia aci pra bolli auto usata quanto costa"
+    },
+    {
+      "key": "bollo",
+      "cta": "Calcola il bollo",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-bollo-auto/",
+      "name": "Calcolo bollo auto ed esenzione 2027",
+      "short": "Bollo auto",
+      "desc": "Bollo dai kW e verifica esenzione 2027 fino a 80 kW",
+      "ex": "66 kW Euro 6 → <em>170,28 €</em>",
+      "kw": "bollo auto calcolo esenzione 2027 80 kw tassa automobilistica kw euro 6 regione abolizione"
     },
     {
       "key": "superbollo",

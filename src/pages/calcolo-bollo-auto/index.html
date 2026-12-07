@@ -1,0 +1,92 @@
+<!--meta {
+  "title": "Calcolo bollo auto 2026 ed esenzione 2027 fino a 80 kW",
+  "description": "Calcola il bollo auto dai kW e dalla classe Euro e scopri se nel 2027 sei esente: auto a benzina o gasolio fino a 80 kW, una per persona. Regole del DL 162/2026.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Calcolo bollo auto", "/calcolo-bollo-auto/"]],
+  "app": "Calcolo bollo auto",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/bollo.js"],
+  "related": ["superbollo", "passaggio", "cvkw"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo bollo auto ed esenzione 2027</h1>
+<p class="lead">Scrivi la potenza dell’auto, la classe Euro e l’alimentazione. Ti calcolo il bollo con la tariffa base e ti dico se nel 2027 rientri nell’esenzione per le auto fino a 80 kW.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-bollo" aria-label="Calcolo bollo auto">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl">Potenza</span>
+      <div class="seg" id="unit" role="group" aria-label="Unità di misura"><button type="button" data-v="kw" aria-pressed="true">kW</button><button type="button" data-v="cv" aria-pressed="false">CV</button></div>
+    </div>
+    <div>
+      <label class="lbl" for="pot">Potenza del motore</label>
+      <div class="fld"><input id="pot" inputmode="decimal" value="66"><span id="u">kW</span></div>
+      <p class="hint">Nel libretto alla voce P.2. Se ha decimali conta solo la parte intera.</p>
+    </div>
+    <div class="row2">
+      <div><label class="lbl" for="euro">Classe ambientale</label><div class="fld sm"><select id="euro"><option value="0">Euro 0</option><option value="1">Euro 1</option><option value="2">Euro 2</option><option value="3">Euro 3</option><option value="4">Euro 4</option><option value="5">Euro 5</option><option value="6" selected>Euro 6</option></select></div></div>
+      <div><label class="lbl" for="ali">Alimentazione</label><div class="fld sm"><select id="ali"><option value="benzina">Benzina</option><option value="gasolio">Gasolio</option><option value="ibrida">Ibrida benzina o gasolio</option><option value="gpl">GPL o metano</option><option value="elettrica">Elettrica</option></select></div></div>
+    </div>
+    <div>
+      <label class="lbl" for="scad">Scadenza ordinaria del bollo</label>
+      <div class="fld sm"><select id="scad"><option value="2027">Nel 2027</option><option value="2026">Entro dicembre 2026</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="pf" checked> L’auto è intestata a una persona fisica, non a un’azienda</label>
+    <label class="chk"><input type="checkbox" id="other"> Ho un’altra auto a benzina o gasolio fino a 80 kW meno potente di questa</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Bollo auto</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nel 2027 non paga il bollo chi ha un’auto a benzina o gasolio, anche ibrida, fino a 80 kW, cioè circa 108 CV. Vale per una sola auto per persona fisica, regolarmente assicurata, per i bolli che scadono tra il 1° gennaio e il 31 dicembre 2027. Non serve fare domanda.</p></div>
+<h2 id="esenzione">Esenzione bollo 2027: chi non paga</h2>
+<ul>
+<li><b>Chi.</b> Le persone fisiche che pagano il bollo come proprietari, usufruttuari o utilizzatori in leasing o noleggio a lungo termine. Le aziende no.</li>
+<li><b>Quali auto.</b> Autovetture a benzina o gasolio, anche in combinazione con un’altra alimentazione, con potenza fino a 80 kW e regolarmente assicurate.</li>
+<li><b>Quante.</b> Una sola auto per persona. Se ne hai più di una con i requisiti, l’esenzione va a quella meno potente. A parità di kW, a quella con il bollo più basso.</li>
+<li><b>Quali pagamenti.</b> Quelli con scadenza ordinaria nel 2027. Un bollo che scade a dicembre 2026 va pagato, anche se lo paghi in ritardo nel 2027.</li>
+<li><b>Moto e motorini.</b> Sono esenti i motocicli e i ciclomotori a benzina, uno per persona, solo se non hai già un’auto esente fino a 80 kW.</li>
+</ul>
+<h2 id="come">Come si calcola il bollo auto</h2>
+<p class="formula">Bollo = kW fino a 100 × tariffa + kW oltre 100 × tariffa maggiorata</p>
+<p>Il bollo dipende dai kW e dalla classe Euro. Queste sono le tariffe base nazionali. Ogni Regione può applicare tariffe un po’ diverse, riduzioni per le auto Euro 5 e 6 o esenzioni per auto ibride, elettriche, a GPL e metano.</p>
+<div class="tw"><table>
+<thead><tr><th>Classe</th><th>Fino a 100 kW</th><th>Oltre 100 kW</th></tr></thead>
+<tbody>
+<tr><td>Euro 0</td><td>3,00 €/kW</td><td>4,50 €/kW</td></tr>
+<tr><td>Euro 1</td><td>2,90 €/kW</td><td>4,35 €/kW</td></tr>
+<tr><td>Euro 2</td><td>2,80 €/kW</td><td>4,20 €/kW</td></tr>
+<tr><td>Euro 3</td><td>2,70 €/kW</td><td>4,05 €/kW</td></tr>
+<tr><td>Euro 4, 5 e 6</td><td>2,58 €/kW</td><td>3,87 €/kW</td></tr>
+</tbody></table></div>
+<p>Esempio: un’auto Euro 6 da 66 kW paga 66 × 2,58 = 170,28 € l’anno con la tariffa base. Nel 2027, se è a benzina o gasolio ed è la tua unica auto fino a 80 kW, non paga.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Devo fare domanda per l’esenzione 2027?</summary><div><p>No, è automatica. Le Regioni e l’ACI applicano l’esenzione in base ai dati del veicolo e dell’assicurazione.</p></div></details>
+<details><summary>Quanti CV sono 80 kW?</summary><div><p>Circa 108,8 CV. Per convertire usa il <a href="/cv-kw/">convertitore da CV a kW</a>.</p></div></details>
+<details><summary>Le auto ibride rientrano nell’esenzione 2027?</summary><div><p>Sì, se sono a benzina o gasolio in combinazione con un’altra alimentazione e non superano 80 kW.</p></div></details>
+<details><summary>Le auto elettriche pagano il bollo?</summary><div><p>Sono esenti per i primi 5 anni dall’immatricolazione e poi pagano un quarto della tariffa, ma diverse Regioni hanno regole più favorevoli. Controlla quelle della tua Regione.</p></div></details>
+<details><summary>Come trovo l’importo esatto per la mia Regione?</summary><div><p>Con il calcolatore ufficiale dell’ACI o con il servizio della tua Regione, inserendo la targa.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://aci.gov.it/approfondimento/guida-al-bollo-auto/" rel="noopener"><span><b>ACI, guida al bollo auto</b><span>esenzione 2027, DL 162/2026 convertito dalla L. 209/2026</span></span></a></li>
+<li><a href="https://www.regione.piemonte.it/web/temi/tributi/tassa-automobilistica-bollo-auto/esenzione-dal-bollo-auto-2027-requisiti-destinatari" rel="noopener"><span><b>Regione Piemonte</b><span>esenzione dal bollo auto 2027, requisiti e destinatari</span></span></a></li>
+<li><a href="https://aci.gov.it/approfondimento/guida-al-bollo-auto/informazioni-utili-per-tutti-gli-automobilisti/bollo-auto-criteri-di-calcolo/" rel="noopener"><span><b>ACI, criteri di calcolo</b><span>potenza in kW, classi Euro e maggiorazione oltre 100 kW</span></span></a></li>
+<li><a href="https://online.aci.it/acinet/calcolobollo/" rel="noopener"><span><b>ACI, calcolo bollo</b><span>importo esatto dalla targa</span></span></a></li>
+</ul>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
