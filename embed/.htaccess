@@ -1,0 +1,6 @@
+# Widget incorporabili: qui l'iframe da altri siti è permesso
+<IfModule mod_headers.c>
+  Header always unset X-Frame-Options
+  Header unset X-Frame-Options
+  Header always set Content-Security-Policy "frame-ancestors *"
+</IfModule>
