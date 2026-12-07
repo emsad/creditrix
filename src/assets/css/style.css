@@ -747,3 +747,18 @@ a.promo-cta:hover{background:var(--blue-d);color:#fff;transform:translateY(-1px)
 a.promo-cta i{font-style:normal}
 a.promo-alt{font-size:15px;font-weight:600}
 @media (max-width:560px){.promo{grid-template-columns:1fr;padding:22px 20px;gap:14px}.promo-m{width:44px;height:44px;font-size:15px}}
+
+/* ---------- verifica IBAN e partita IVA ---------- */
+.ibta{width:100%;border:1px solid var(--line2);border-radius:8px;padding:14px 16px;font:500 18px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:var(--ink);resize:vertical;text-transform:uppercase;margin-top:8px}
+.ibta:focus{outline:0;box-shadow:0 0 0 4px var(--blue-t);border-color:var(--blue)}
+.calc-out .big.bad{color:var(--hi)}
+.ibn{font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:rgba(255,255,255,.9);margin:0 0 10px;word-break:break-all}
+.ibl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ibl li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px;padding:8px 12px;border-radius:8px;background:#f2f4fb;max-width:none}
+.ibl li.ok code{color:#0a7d3c}.ibl li.ko code{color:var(--err)}
+.ibl code{background:none;padding:0;font-weight:700}
+.bld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media (max-width:560px){.bld{grid-template-columns:1fr 1fr}.bld>:last-child{grid-column:1/-1}}
+#build .say{color:var(--ink2);font-size:15px}
+.offi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.offi .lbl{width:100%;margin:0}

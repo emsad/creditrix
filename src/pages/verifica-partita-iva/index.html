@@ -1,0 +1,93 @@
+<!--meta {
+  "title": "Verifica partita IVA online: controllo gratuito della correttezza",
+  "description": "Controlla se una partita IVA italiana è scritta correttamente con la cifra di controllo, anche più numeri insieme, e trova i servizi ufficiali per sapere se è attiva.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Verifica partita IVA", "/verifica-partita-iva/"]],
+  "app": "Verifica partita IVA",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/pivacheck.js"],
+  "related": ["iban", "piva", "fattura"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Verifica partita IVA</h1>
+<p class="lead">Scrivi una partita IVA e ti dico subito se è corretta, cioè se ha 11 cifre e la cifra di controllo giusta. Così scopri gli errori di battitura prima di emettere una fattura. Per sapere se la partita IVA è attiva e a chi è intestata trovi sotto i servizi ufficiali gratuiti.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-pivacheck" aria-label="Verifica partita IVA">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="pv">Partita IVA da verificare</label>
+      <textarea id="pv" class="ibta" rows="3" spellcheck="false" inputmode="numeric" autocomplete="off" placeholder="00743110157">00743110157</textarea>
+      <p class="hint">Anche con IT davanti o con gli spazi. Per controllarne più di una mettine una per riga.</p>
+    </div>
+    <div id="multi"></div>
+    <div class="offi">
+      <p class="lbl">È attiva? Controlla sui servizi ufficiali</p>
+      <a class="btn" href="https://telemanagrafici.agenziaentrate.gov.it/VerificaPIVA/Scegli.do?parameter=verificaPiva" rel="noopener" target="_blank">Agenzia delle Entrate</a>
+      <a class="btn" href="https://ec.europa.eu/taxation_customs/vies/#/vat-validation" rel="noopener" target="_blank">VIES, partite IVA europee</a>
+    </div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="ibn" id="r-v"></p>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>La partita IVA italiana ha 11 cifre. Le prime 7 sono il numero di matricola, le 3 successive il codice dell’ufficio che l’ha attribuita e l’ultima è una cifra di controllo calcolata sulle altre 10. Se la cifra di controllo torna, il numero è scritto bene. Se la partita IVA è anche attiva lo dicono solo l’Agenzia delle Entrate e il VIES.</p></div>
+<h2 id="struttura">Com’è fatta la partita IVA</h2>
+<div class="tw"><table>
+<thead><tr><th>Cifre</th><th>Esempio</th><th>Cosa indicano</th></tr></thead>
+<tbody>
+<tr><td>Da 1 a 7</td><td>0074311</td><td>Numero di matricola del contribuente</td></tr>
+<tr><td>Da 8 a 10</td><td>015</td><td>Codice dell’ufficio che l’ha attribuita</td></tr>
+<tr><td>11</td><td>7</td><td>Cifra di controllo</td></tr>
+</tbody></table></div>
+<p>Nelle fatture verso l’estero e nel VIES la partita IVA italiana si scrive con il prefisso IT, per esempio IT00743110157.</p>
+
+<h2 id="come">Come si calcola la cifra di controllo</h2>
+<ol>
+<li>Sommo le cifre in posizione dispari (prima, terza, quinta, settima e nona).</li>
+<li>Raddoppio ogni cifra in posizione pari (seconda, quarta, sesta, ottava e decima). Se il doppio supera 9 tolgo 9. Poi sommo i risultati.</li>
+<li>Sommo i due totali e prendo l’ultima cifra. La cifra di controllo è quella che manca per arrivare a 10. Se l’ultima cifra è 0, il controllo è 0.</li>
+</ol>
+<p class="formula">Controllo = (10 − (dispari + pari raddoppiate) mod 10) mod 10</p>
+<h3>Esempio</h3>
+<p>Con 0074311015. Le cifre dispari sono 0, 7, 3, 1, 1 e sommano 12. Le pari sono 0, 4, 1, 0, 5, raddoppiate diventano 0, 8, 2, 0, 10 e il 10 diventa 1, per un totale di 11. 12 + 11 = 23, l’ultima cifra è 3 e a 10 mancano 7. La partita IVA completa è 00743110157.</p>
+
+<h2 id="attiva">Come sapere se una partita IVA è attiva</h2>
+<p>Una partita IVA scritta bene può essere cessata o non essere mai stata attribuita. Questo controllo non lo può sapere, perché non accede all’anagrafe tributaria. Per saperlo usa uno di questi servizi gratuiti.</p>
+<ul>
+<li><b>Agenzia delle Entrate</b>, servizio “Verifica partita IVA”. Dice se la partita IVA è attiva, sospesa o cessata e mostra la denominazione.</li>
+<li><b>VIES della Commissione europea.</b> Dice se la partita IVA è abilitata alle operazioni intracomunitarie. Serve prima di fatturare senza IVA a un cliente di un altro paese dell’Unione.</li>
+</ul>
+
+<h2 id="codice-fiscale">Partita IVA e codice fiscale</h2>
+<p>Per le società il codice fiscale è di solito uguale alla partita IVA, 11 cifre. Per le persone fisiche, come i professionisti e le ditte individuali, il codice fiscale è quello personale di 16 caratteri e la partita IVA è un numero diverso di 11 cifre.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come faccio a verificare una partita IVA gratis?</summary><div><p>Per la correttezza scrivila nel campo in alto. Per sapere se è attiva usa il servizio Verifica partita IVA dell’Agenzia delle Entrate o il VIES, entrambi gratuiti.</p></div></details>
+<details><summary>Quante cifre ha una partita IVA italiana?</summary><div><p>11 cifre, senza lettere. Con il prefisso del paese diventa IT seguito dalle 11 cifre.</p></div></details>
+<details><summary>Posso sapere a chi appartiene una partita IVA?</summary><div><p>Sì, il servizio dell’Agenzia delle Entrate e il VIES mostrano la denominazione o il nome del titolare, quando è disponibile.</p></div></details>
+<details><summary>Cosa succede se sbaglio la partita IVA in fattura?</summary><div><p>Lo SdI scarta la fattura elettronica se la partita IVA del cliente non è valida. Va corretta e inviata di nuovo.</p></div></details>
+<details><summary>Perché il VIES dice che una partita IVA non è valida?</summary><div><p>Il VIES verifica solo le partite IVA abilitate alle operazioni con l’estero. Una partita IVA italiana attiva ma non iscritta all’archivio VIES risulta non valida lì, anche se è regolare in Italia.</p></div></details>
+<details><summary>I dati che inserisco vengono salvati?</summary><div><p>No. Il controllo avviene nel tuo browser e il numero non viene inviato a nessun server.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://telemanagrafici.agenziaentrate.gov.it/VerificaPIVA/Scegli.do?parameter=verificaPiva" rel="noopener"><span><b>Agenzia delle Entrate</b><span>servizio Verifica partita IVA</span></span></a></li>
+<li><a href="https://ec.europa.eu/taxation_customs/vies/" rel="noopener"><span><b>Commissione europea, VIES</b><span>verifica delle partite IVA intracomunitarie</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;633" rel="noopener"><span><b>DPR 26 ottobre 1972, n. 633</b><span>art. 35, attribuzione del numero di partita IVA</span></span></a></li>
+</ul>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>

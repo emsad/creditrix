@@ -1,0 +1,96 @@
+<!--meta {
+  "title": "Verifica IBAN online: controllo gratuito e calcolo da ABI e CAB",
+  "description": "Verifica se un IBAN è scritto correttamente: lunghezza, codice di controllo e CIN. Vedi ABI, CAB e numero di conto e ricostruisci l’IBAN italiano.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Verifica IBAN", "/verifica-iban/"]],
+  "app": "Verifica IBAN",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/iban.js"],
+  "related": ["pivacheck", "fattura", "mora"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Verifica IBAN</h1>
+<p class="lead">Incolla un IBAN e ti dico subito se è scritto correttamente. Controllo la lunghezza, il codice di controllo internazionale e, per gli IBAN italiani, il CIN. Ti mostro anche ABI, CAB e numero di conto. Puoi verificarne tanti insieme, uno per riga.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-iban" aria-label="Verifica IBAN">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="ib">IBAN da verificare</label>
+      <textarea id="ib" class="ibta" rows="3" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="IT60 X054 2811 1010 0000 0123 456">IT60 X054 2811 1010 0000 0123 456</textarea>
+      <p class="hint">Spazi, punti e la scritta IBAN davanti non contano. Per controllarne più di uno mettine uno per riga.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+    <div id="multi"></div>
+    <details class="more" id="build">
+      <summary>Ricostruisci un IBAN italiano da ABI, CAB e conto</summary>
+      <div class="bld">
+        <div><label class="lbl" for="abi">ABI</label><div class="fld sm"><input id="abi" inputmode="numeric" maxlength="5" placeholder="05428"></div></div>
+        <div><label class="lbl" for="cab">CAB</label><div class="fld sm"><input id="cab" inputmode="numeric" maxlength="5" placeholder="11101"></div></div>
+        <div><label class="lbl" for="cc">Numero di conto</label><div class="fld sm"><input id="cc" maxlength="12" placeholder="000000123456"></div></div>
+      </div>
+      <p class="say" id="b-out">Calcolo io il CIN e le due cifre di controllo.</p>
+    </details>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="ibn" id="r-iban"></p>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Un IBAN italiano ha 27 caratteri: IT, 2 cifre di controllo, il CIN (una lettera), l’ABI della banca (5 cifre), il CAB della filiale (5 cifre) e il numero di conto (12 caratteri). Se le cifre di controllo e il CIN tornano, l’IBAN è scritto bene. La verifica non dice se il conto esiste né chi ne è il titolare.</p></div>
+<h2 id="struttura">Com’è fatto un IBAN italiano</h2>
+<div class="tw"><table>
+<thead><tr><th>Parte</th><th>Esempio</th><th>Caratteri</th><th>Cosa indica</th></tr></thead>
+<tbody>
+<tr><td>Paese</td><td>IT</td><td>2</td><td>Il paese del conto</td></tr>
+<tr><td>Codice di controllo</td><td>60</td><td>2</td><td>Due cifre calcolate su tutto il resto</td></tr>
+<tr><td>CIN</td><td>X</td><td>1</td><td>Una lettera di controllo su ABI, CAB e conto</td></tr>
+<tr><td>ABI</td><td>05428</td><td>5</td><td>La banca</td></tr>
+<tr><td>CAB</td><td>11101</td><td>5</td><td>La filiale</td></tr>
+<tr><td>Conto</td><td>000000123456</td><td>12</td><td>Il numero di conto, con zeri davanti</td></tr>
+</tbody></table></div>
+<p>All’estero la lunghezza cambia. In Germania l’IBAN ha 22 caratteri, in Francia 27, in Spagna 24, nel Regno Unito 22 e a Malta 31. Lo standard è la norma ISO 13616.</p>
+
+<h2 id="come">Come verifico l’IBAN</h2>
+<p>Faccio tre controlli, gli stessi che fa la banca prima di accettare un bonifico.</p>
+<ol>
+<li><b>Lunghezza.</b> Ogni paese ha una lunghezza fissa.</li>
+<li><b>Codice di controllo internazionale.</b> Sposto i primi 4 caratteri in fondo, trasformo le lettere in numeri (A = 10, B = 11 fino a Z = 35) e divido il numero ottenuto per 97. Se il resto è 1, l’IBAN è valido.</li>
+<li><b>CIN italiano.</b> Sui 22 caratteri di ABI, CAB e conto calcolo una lettera di controllo. Deve essere uguale al quinto carattere dell’IBAN.</li>
+</ol>
+<p class="formula">IBAN valido se (BBAN + codice paese + cifre di controllo) mod 97 = 1</p>
+<h3>Esempio</h3>
+<p>Nell’IBAN IT60 X054 2811 1010 0000 0123 456 la lunghezza è 27, il resto della divisione per 97 è 1 e il CIN calcolato su 05428 11101 000000123456 è X. È scritto correttamente. Se cambio anche una sola cifra, per esempio 123457 al posto di 123456, sia il codice di controllo sia il CIN non tornano più.</p>
+
+<h2 id="cosa-non">Cosa non può dirti la verifica</h2>
+<p>Un IBAN scritto correttamente può essere comunque di un’altra persona o di un conto chiuso. La verifica non accede ai dati delle banche, quindi non conosce il titolare. Dal 9 ottobre 2025 le banche dell’area euro devono fare la verifica del beneficiario: prima di un bonifico controllano se il nome che scrivi corrisponde al titolare dell’IBAN e ti avvisano se non corrisponde. Se ricevi un IBAN per email o messaggio, soprattutto se è cambiato rispetto al solito, chiedi conferma per telefono a chi te l’ha mandato.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come faccio a sapere se un IBAN è corretto?</summary><div><p>Incollalo nel campo in alto. Se lunghezza, codice di controllo e CIN tornano, è scritto correttamente.</p></div></details>
+<details><summary>Quanti caratteri ha un IBAN italiano?</summary><div><p>27: IT, 2 cifre di controllo, il CIN, 5 cifre di ABI, 5 di CAB e 12 caratteri di conto.</p></div></details>
+<details><summary>La verifica mi dice di chi è il conto?</summary><div><p>No. Nessuno strumento pubblico può dirlo. Il nome del titolare lo controlla la tua banca con la verifica del beneficiario quando fai il bonifico.</p></div></details>
+<details><summary>Cosa sono ABI e CAB?</summary><div><p>L’ABI è il codice di 5 cifre che identifica la banca, il CAB quello che identifica la filiale. Nell’IBAN italiano stanno dal sesto al quindicesimo carattere.</p></div></details>
+<details><summary>Cos’è il CIN?</summary><div><p>Una lettera di controllo calcolata su ABI, CAB e numero di conto. Serve a scoprire gli errori di battitura nella parte nazionale dell’IBAN.</p></div></details>
+<details><summary>Cosa succede se sbaglio l’IBAN in un bonifico?</summary><div><p>Se l’IBAN non è valido la banca rifiuta il bonifico. Se è valido ma di un’altra persona, il denaro può arrivare a lei e per riaverlo devi chiedere alla tua banca di contattare quella del beneficiario.</p></div></details>
+<details><summary>I dati che inserisco vengono salvati?</summary><div><p>No. La verifica avviene nel tuo browser e l’IBAN non viene inviato a nessun server.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.bancaditalia.it/compiti/sispaga-mercati/sepa/index.html" rel="noopener"><span><b>Banca d’Italia</b><span>area unica dei pagamenti in euro (SEPA)</span></span></a></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R0886" rel="noopener"><span><b>Regolamento (UE) 2024/886</b><span>bonifici istantanei e verifica del beneficiario</span></span></a></li>
+<li><a href="https://www.swift.com/standards/data-standards/iban-international-bank-account-number" rel="noopener"><span><b>Registro IBAN SWIFT</b><span>struttura ISO 13616 e lunghezze per paese</span></span></a></li>
+</ul>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
