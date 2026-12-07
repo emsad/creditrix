@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "27",
+  "version": "28",
   "adsense": {
     "client": "",
     "ads": false,
@@ -203,6 +203,18 @@
       "desc": "Ore lavorate in settimana, somma ore e ore in decimali",
       "ex": "9:00-18:00, pausa 1 h × 5 → <em>40:00</em>",
       "kw": "ore lavorate calcolo ore somma ore minuti decimali conversione foglio presenze straordinario turni paga oraria timbrature"
+    },
+    {
+      "key": "naspi",
+      "cta": "Calcola la NASpI",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-naspi/",
+      "name": "Calcolo NASpI 2026",
+      "short": "Calcolo NASpI",
+      "desc": "Disoccupazione INPS: importo, durata e riduzione mese per mese",
+      "ex": "RAL 24.000 € → <em>1.228,36 € al mese</em>",
+      "kw": "naspi disoccupazione inps indennità licenziamento importo durata decalage 2026 quanto prendo"
     },
     {
       "key": "legali",

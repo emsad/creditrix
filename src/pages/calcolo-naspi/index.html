@@ -1,0 +1,102 @@
+<!--meta {
+  "title": "Calcolo NASpI 2026: importo, durata e riduzione mese per mese",
+  "description": "Calcola la NASpI 2026: importo mensile lordo con il massimo di 1.584,70 €, durata in settimane e riduzione del 3% dal sesto mese, con la tabella mese per mese.",
+  "section": "lavoro",
+  "crumbs": [["Lavoro", "/lavoro/"], ["Calcolo NASpI", "/calcolo-naspi/"]],
+  "app": "Calcolo NASpI",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/naspi.js"],
+  "related": ["tfr", "stipendio", "ore"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo NASpI 2026</h1>
+<p class="lead">Scrivi quanto guadagnavi e per quante settimane hai versato contributi negli ultimi 4 anni. Ti dico quanto prendi di NASpI al mese, per quanto tempo e come si riduce mese dopo mese, con i valori INPS del 2026.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-naspi" aria-label="Calcolo NASpI">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl">Retribuzione</span>
+      <div class="seg" id="src" role="group" aria-label="Come indichi la retribuzione"><button type="button" data-v="ral" aria-pressed="true">Stipendio lordo annuo</button><button type="button" data-v="imp" aria-pressed="false">Imponibile di 4 anni</button></div>
+    </div>
+    <div id="p-ral">
+      <label class="lbl" for="ral">Retribuzione lorda annua (RAL)</label>
+      <div class="fld"><input id="ral" inputmode="decimal" value="24.000"><span>€</span></div>
+      <p class="hint">Con tredicesima ed eventuale quattordicesima. Se è cambiata negli ultimi anni usa una media.</p>
+    </div>
+    <div id="p-imp" hidden>
+      <label class="lbl" for="imp">Imponibile previdenziale degli ultimi 4 anni</label>
+      <div class="fld"><input id="imp" inputmode="decimal" value="96.000"><span>€</span></div>
+      <p class="hint">È il calcolo esatto dell’INPS. Trovi l’imponibile nelle Certificazioni Uniche o nell’estratto conto contributivo.</p>
+    </div>
+    <div>
+      <label class="lbl" for="sett">Settimane di contributi negli ultimi 4 anni</label>
+      <div class="fld sm"><input id="sett" type="number" min="1" max="208" value="208" inputmode="numeric"><span>sett.</span></div>
+      <p class="hint">Un anno pieno sono 52 settimane, 4 anni 208. Togli i periodi già usati per una NASpI precedente.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="over55"> Alla domanda ho 55 anni o più</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">NASpI al mese</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <details class="more"><summary>Tabella mese per mese</summary><div class="tw" id="tab"></div></details>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nel 2026 la NASpI è il 75% della retribuzione media mensile fino a 1.456,72 €, più il 25% della parte che supera questa soglia, con un massimo di 1.584,70 € lordi al mese. Dura la metà delle settimane di contributi degli ultimi 4 anni, al massimo 24 mesi, e dal sesto mese cala del 3% ogni mese.</p></div>
+<h2 id="come">Come si calcola la NASpI</h2>
+<ol>
+<li><b>Retribuzione media mensile.</b> L’INPS somma l’imponibile previdenziale degli ultimi 4 anni, lo divide per le settimane di contributi e moltiplica per 4,33.</li>
+<li><b>Importo.</b> Se la media è fino a 1.456,72 € la NASpI è il 75%. Se è più alta, è il 75% di 1.456,72 € più il 25% della differenza.</li>
+<li><b>Massimo.</b> Il risultato non può superare 1.584,70 € al mese nel 2026.</li>
+<li><b>Riduzione.</b> Dal primo giorno del sesto mese l’importo cala del 3% ogni mese. Se alla domanda hai almeno 55 anni la riduzione parte dall’ottavo mese.</li>
+</ol>
+<p class="formula">NASpI = 75% × 1.456,72 + 25% × (media − 1.456,72)<br>con un massimo di 1.584,70 € al mese</p>
+<h3>Esempio</h3>
+<p>Con una RAL di 24.000 € la media mensile è 2.000 €. Il 75% di 1.456,72 € fa 1.092,54 €, il 25% dei 543,28 € in più fa 135,82 €. La NASpI del primo mese è 1.228,36 € lordi. Con 208 settimane di contributi dura 104 settimane, circa 24 mesi, e dal sesto mese scende del 3% al mese.</p>
+
+<h2 id="durata">Quanto dura la NASpI</h2>
+<p>La durata è la metà delle settimane di contributi degli ultimi 4 anni, senza contare quelle già usate per una NASpI precedente. Il massimo è 104 settimane, circa 24 mesi.</p>
+<div class="tw"><table>
+<thead><tr><th>Settimane di contributi</th><th>Durata NASpI</th></tr></thead>
+<tbody>
+<tr><td>26</td><td>13 settimane, circa 3 mesi</td></tr>
+<tr><td>52</td><td>26 settimane, circa 6 mesi</td></tr>
+<tr><td>104</td><td>52 settimane, circa 12 mesi</td></tr>
+<tr><td>156</td><td>78 settimane, circa 18 mesi</td></tr>
+<tr><td>208</td><td>104 settimane, circa 24 mesi</td></tr>
+</tbody></table></div>
+
+<h2 id="requisiti">A chi spetta</h2>
+<ul>
+<li>Ai lavoratori dipendenti che perdono il lavoro senza volerlo, per licenziamento, fine del contratto a termine o dimissioni per giusta causa.</li>
+<li>Servono almeno 13 settimane di contributi nei 4 anni prima della disoccupazione.</li>
+<li>Dal 2025, se nei 12 mesi prima ti sei dimesso da un lavoro a tempo indeterminato, servono almeno 13 settimane di contributi dopo quelle dimissioni.</li>
+</ul>
+<p>La domanda si fa all’INPS entro 68 giorni dalla fine del rapporto. Se la presenti entro 8 giorni la NASpI parte dall’ottavo giorno, altrimenti dal giorno dopo la domanda.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto è la NASpI massima nel 2026?</summary><div><p>1.584,70 € lordi al mese, come stabilito dalla circolare INPS n. 4 del 28 gennaio 2026.</p></div></details>
+<details><summary>La NASpI è lorda o netta?</summary><div><p>Gli importi sono lordi. La NASpI è tassata con l’IRPEF come un reddito da lavoro dipendente e spettano le relative detrazioni.</p></div></details>
+<details><summary>Quando inizia a diminuire la NASpI?</summary><div><p>Dal sesto mese cala del 3% ogni mese. Se alla domanda hai almeno 55 anni, dall’ottavo mese.</p></div></details>
+<details><summary>Se mi dimetto prendo la NASpI?</summary><div><p>No, salvo le dimissioni per giusta causa, per esempio stipendi non pagati, e le dimissioni durante il periodo tutelato di maternità.</p></div></details>
+<details><summary>Si può avere la NASpI tutta insieme?</summary><div><p>Sì, se apri un’attività autonoma o un’impresa puoi chiedere l’anticipo. Dal 2026 l’INPS lo paga in due rate, il 70% subito e il 30% alla fine del periodo.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-03-04;22" rel="noopener"><span><b>D.Lgs. 4 marzo 2015, n. 22</b><span>artt. 3, 4 e 5, requisiti, importo e durata della NASpI</span></span></a></li>
+<li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.01.integrazione-salariale-assegni-disoccupazione-e-fondi-importi-2026.html" rel="noopener"><span><b>Circolare INPS 28 gennaio 2026, n. 4</b><span>retribuzione di riferimento 1.456,72 € e massimo 1.584,70 € per il 2026</span></span></a></li>
+</ul>
+<p class="small muted">Valori controllati il {{updated}}. Li aggiorno ogni anno quando esce la circolare INPS di gennaio.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
