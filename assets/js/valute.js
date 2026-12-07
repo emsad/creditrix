@@ -33,7 +33,7 @@
   $('#f').addEventListener('input', calc); $('#f').addEventListener('change', calc);
   $('#f').addEventListener('submit', function (e) { e.preventDefault(); });
   C.copyBtn($('#cp'), function () { return last; });
-  fetch('/api/cambi.php').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+  fetch('/api/cambi.php?h=' + new Date().toISOString().slice(0, 13).replace(/\D/g, '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     R = j.rates; R.EUR = 1; date = j.date;
     var P = C.params();
     opts($('#from'), R[P.da] ? P.da : box.getAttribute('data-from')); opts($('#to'), R[P.a] ? P.a : box.getAttribute('data-to'));

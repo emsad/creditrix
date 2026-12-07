@@ -40,5 +40,5 @@ if (!$out) {
   }
 }
 if (!$out && is_file($cache)) { readfile($cache); exit; }
-if (!$out) { http_response_code(502); echo json_encode(['error' => 'bce', 'why' => $why]); exit; }
+if (!$out) { header('Cache-Control: no-store'); http_response_code(502); echo json_encode(['error' => 'bce', 'why' => $why]); exit; }
 echo $out;
