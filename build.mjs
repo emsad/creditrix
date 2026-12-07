@@ -149,6 +149,7 @@ const IC = {
   piva: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v32M16 40h16"/><path class="a-write" d="M10 14h28"/><path d="M10 14 5 26h10zM38 14l-5 12h10z"/></svg>`,
   legali: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v36M14 42h20"/><path d="M8 16h32"/><path d="M8 16 4 28h8zM40 16l-4 12h8z"/><circle class="a-pop" cx="24" cy="10" r="2"/></svg>`,
   lavorativi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 6v8M32 6v8"/><path class="a-write" d="m16 30 5 5 11-11"/></svg>`,
+  ritenuta: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="28" rx="5"/><path d="M16 20h16"/><path class="a-pop" d="M20 30h8"/><path d="M24 4v6"/></svg>`,
   ravvedimento: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="16"/><path class="a-write" d="M24 18v8l6 4"/><path d="M18 4h12M24 4v6"/></svg>`,
   irpef: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32"/><path d="M12 40V28M22 40V20M32 40V10"/><path class="a-write" d="M10 24 20 16l10 4 8-10"/></svg>`,
   calendario: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 6v8M32 6v8"/><circle class="a-pop" cx="30" cy="31" r="3"/></svg>`,
@@ -232,7 +233,7 @@ const S = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const HOME = [
   { id: 'fisco', t: 'Fisco e partita IVA', d: 'IVA, fatture, forfettario, IRPEF, IMU e ravvedimento. Le regole del 2026 verificate su norme e circolari.', u: '/fisco/',
     ic: S('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>'),
-    k: ['iva', 'scorporo', 'forfettario', 'piva', 'fattura', 'irpef', 'ravvedimento', 'imu', 'mora', 'pivacheck'] },
+    k: ['iva', 'scorporo', 'forfettario', 'piva', 'fattura', 'ritenuta', 'irpef', 'ravvedimento', 'imu', 'mora', 'pivacheck'] },
   { id: 'lavoro', t: 'Lavoro e pensione', d: 'Dalla busta paga al TFR, fino a NASpI e pensione. Per capire quanto entra davvero.', u: '/lavoro/',
     ic: S('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 13h18"/>'),
     k: ['stipendio', 'tfr', 'tredicesima', 'pensione', 'naspi', 'ore'] },
@@ -348,7 +349,7 @@ PROMO.tool = [{ ...PROMO_TXT, id: 'checkup',
   toast: 'Hai un’attività? Il check-up del tuo sito è gratuito' }];
 /* Su quali pagine compare il box (chiavi di site.json). Esclusi giochi, sorteggi, conti alla rovescia, auto e matematica scolastica. */
 const PROMO_ON = {
-  piva: ['iva', 'scorporo', 'fattura', 'mora', 'forfettario', 'piva', 'ravvedimento', 'pivacheck', 'irpef', 'legali'],
+  piva: ['iva', 'scorporo', 'fattura', 'ritenuta', 'mora', 'forfettario', 'piva', 'ravvedimento', 'pivacheck', 'irpef', 'legali'],
   lavoro: ['stipendio', 'tfr', 'tredicesima', 'naspi', 'pensione'],
   tool: ['iban', 'ore', 'lavorativi', 'percentuale', 'contatore', 'lorem', 'pdfmerge', 'pdfsplit', 'pdfcompress', 'jpgpdf', 'imgcompress', 'imgresize', 'webp2jpg', 'png2jpg']
 };

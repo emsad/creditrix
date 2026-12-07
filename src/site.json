@@ -4,8 +4,10 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "45",
-  "amazon": { "tag": "" },
+  "version": "46",
+  "amazon": {
+    "tag": ""
+  },
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -106,6 +108,18 @@
       "desc": "Spese generali 15%, CPA, rivalsa INPS, IVA e ritenuta d’acconto",
       "ex": "1.000 € di compenso → netto <em>1.060,80 €</em>",
       "kw": "avvocato avvocati spese generali 15% cpa cassa forense ritenuta d'acconto parcella notula libero professionista cassa previdenziale contributo integrativo rivalsa inps 4% gestione separata forfettario bollo"
+    },
+    {
+      "key": "ritenuta",
+      "cta": "Calcola il netto",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-ritenuta-d-acconto/",
+      "name": "Calcolo ritenuta d’acconto",
+      "short": "Ritenuta d’acconto",
+      "desc": "Prestazione occasionale e compensi con ritenuta, dal lordo al netto e ritorno",
+      "ex": "1.000 € di prestazione occasionale → <em>800,00 € netti</em>",
+      "kw": "ritenuta d'acconto 20% prestazione occasionale ricevuta netto lordo scorporo provvigioni agenti diritti d'autore gestione separata inps 5000 euro codice tributo 1040 1038 certificazione unica"
     },
     {
       "key": "mora",

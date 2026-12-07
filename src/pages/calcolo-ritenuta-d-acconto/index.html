@@ -1,0 +1,126 @@
+<!--meta {
+  "title": "Calcolo ritenuta d’acconto 2026: netto, lordo e prestazione occasionale",
+  "description": "Calcola la ritenuta d’acconto del 20% su prestazione occasionale, fattura del professionista, provvigioni e diritti d’autore. Dal lordo al netto e dal netto al lordo, con INPS sopra 5.000 €.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo ritenuta d’acconto", "/calcolo-ritenuta-d-acconto/"]],
+  "app": "Calcolo ritenuta d’acconto",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/ritenuta.js"],
+  "related": ["fattura", "forfettario", "piva"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo ritenuta d’acconto 2026</h1>
+<p class="lead">Devi fare una ricevuta per una prestazione occasionale o una fattura con ritenuta? Scrivi il compenso lordo, o il netto che vuoi ricevere. Ti mostro la ritenuta, gli eventuali contributi INPS e quanto ti arriva davvero sul conto.</p>
+<p class="upd">Aggiornato il {{updated}} con le aliquote INPS 2026</p>
+</div>
+
+<section class="calc" id="calc-rit" aria-label="Calcolatore ritenuta d’acconto">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="tipo" role="group" aria-label="Tipo di compenso">
+      <button type="button" data-v="occ" aria-pressed="true">Occasionale</button>
+      <button type="button" data-v="pro" aria-pressed="false">Professionista</button>
+      <button type="button" data-v="age" aria-pressed="false">Agente</button>
+      <button type="button" data-v="aut" aria-pressed="false">Diritti d’autore</button>
+    </div>
+    <div class="seg sm" id="from" role="group" aria-label="Da cosa parti">
+      <button type="button" data-v="l" aria-pressed="true">Dal lordo</button>
+      <button type="button" data-v="n" aria-pressed="false">Dal netto</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Compenso lordo</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="100|10000|50" inputmode="decimal" autocomplete="off" value="1.000"><span>€</span></div>
+    </div>
+
+    <div id="w-occ">
+      <label class="lbl" for="prev">Compensi occasionali già ricevuti quest’anno</label>
+      <div class="fld sm" id="prev-f"><input id="prev" inputmode="decimal" autocomplete="off" value="0"><span>€</span></div>
+      <p class="hint">Da tutti i committenti. Sopra 5.000 € in un anno scattano i contributi INPS.</p>
+      <label class="chk"><input type="checkbox" id="pens"> Sono pensionato o iscritto a un’altra cassa previdenziale</label>
+    </div>
+    <div id="w-pro" hidden>
+      <label class="chk"><input type="checkbox" id="riv" checked> Rivalsa INPS 4%, se sei iscritto alla Gestione separata</label>
+      <label class="chk"><input type="checkbox" id="iva" checked> Applico l’IVA al 22%</label>
+    </div>
+    <div id="w-age" hidden>
+      <label class="chk"><input type="checkbox" id="dip"> Mi avvalgo in modo continuativo di dipendenti o collaboratori</label>
+      <p class="hint">La ritenuta del 23% si calcola sul 50% delle provvigioni, oppure sul 20% se hai dipendenti o collaboratori.</p>
+    </div>
+    <div id="w-aut" hidden>
+      <label class="chk"><input type="checkbox" id="u35"> Ho meno di 35 anni</label>
+      <p class="hint">La ritenuta del 20% si calcola sul 75% del compenso, sul 60% sotto i 35 anni.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="cli" checked> Il cliente è un’azienda, un professionista o un ente, cioè un sostituto d’imposta</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Netto che ricevi</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>La ritenuta d’acconto è il 20% del compenso lordo. Su una prestazione occasionale da 1.000 € il cliente trattiene 200 € e ti paga 800 €. Per ricevere 1.000 € netti devi chiedere 1.250 € lordi. La ritenuta non è una tassa in più: la scali dall’IRPEF nella dichiarazione dei redditi.</p></div>
+
+<h2 id="cos-e">Cos’è la ritenuta d’acconto</h2>
+<p>Quando un’azienda, un professionista o un ente paga un lavoratore autonomo, trattiene una parte del compenso e la versa allo Stato al posto suo. È un anticipo sulle tasse che il lavoratore dovrà pagare. Nella dichiarazione dei redditi la ritenuta si sottrae dall’IRPEF dovuta: se hai pagato di più ti torna come rimborso.</p>
+<p>La ritenuta si applica solo se chi paga è un sostituto d’imposta. Un privato che non ha partita IVA non la trattiene e paga il compenso lordo.</p>
+
+<h2 id="aliquote">Quanto è la ritenuta d’acconto nel 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Compenso</th><th class="r">Aliquota</th><th class="r">Su quale base</th></tr></thead>
+<tbody>
+<tr><td>Prestazione occasionale</td><td class="r">20%</td><td class="r">100% del compenso</td></tr>
+<tr><td>Professionista con partita IVA, regime ordinario</td><td class="r">20%</td><td class="r">compenso più rivalsa INPS</td></tr>
+<tr><td>Agente o rappresentante di commercio</td><td class="r">23%</td><td class="r">50% delle provvigioni, 20% con dipendenti</td></tr>
+<tr><td>Diritti d’autore</td><td class="r">20%</td><td class="r">75% del compenso, 60% sotto i 35 anni</td></tr>
+<tr><td>Partita IVA nel regime forfettario</td><td class="r">nessuna</td><td class="r">–</td></tr>
+</tbody></table></div>
+<p class="formula">Ritenuta = base × aliquota ÷ 100<br>Lordo partendo dal netto, prestazione occasionale: netto ÷ 0,8</p>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Caso</th><th class="r">Ritenuta</th><th class="r">Netto</th></tr></thead>
+<tbody>
+<tr><td>Prestazione occasionale da 1.000 €</td><td class="r">200,00 €</td><td class="r">800,00 €</td></tr>
+<tr><td>Fattura da 1.000 € di compenso con rivalsa INPS e IVA</td><td class="r">208,00 €</td><td class="r">1.060,80 €</td></tr>
+<tr><td>Provvigioni da 2.000 €, agente senza dipendenti</td><td class="r">230,00 €</td><td class="r">1.770,00 €</td></tr>
+<tr><td>Diritti d’autore per 1.000 €, sopra i 35 anni</td><td class="r">150,00 €</td><td class="r">850,00 €</td></tr>
+</tbody></table></div>
+
+<h2 id="occasionale">Prestazione occasionale: ritenuta, INPS e bollo</h2>
+<p>La prestazione occasionale è un lavoro autonomo fatto senza partita IVA, senza abitualità e senza un vincolo di subordinazione. Sulla ricevuta non c’è IVA. Se l’importo supera 77,47 € serve una marca da bollo da 2 €, che di solito si addebita al cliente.</p>
+<p>Fino a 5.000 € di compensi occasionali nell’anno, sommando tutti i committenti, non si pagano contributi. Sulla parte che supera i 5.000 € scatta l’iscrizione alla Gestione separata INPS. Nel 2026 l’aliquota è il 33,72%, oppure il 24% se sei pensionato o già iscritto a un’altra cassa. Un terzo è a tuo carico e il cliente te lo trattiene dal compenso, due terzi li paga il cliente.</p>
+<p>Il limite di 5.000 € riguarda solo i contributi. Non esiste un tetto di reddito per le prestazioni occasionali: conta che il lavoro resti saltuario. Se diventa abituale serve la partita IVA.</p>
+
+<h2 id="versamento">Chi la versa e quando</h2>
+<p>La versa il cliente, con il modello F24 entro il 16 del mese dopo il pagamento. Il codice tributo è 1040 per professionisti, prestazioni occasionali e diritti d’autore, 1038 per le provvigioni degli agenti. Entro il 16 marzo dell’anno dopo il cliente ti consegna la Certificazione Unica, che ti serve per la dichiarazione dei redditi.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcola la ritenuta d’acconto del 20%?</summary><div><p>Moltiplichi il compenso lordo per 0,2. Su 1.000 € la ritenuta è 200 € e il netto 800 €.</p></div></details>
+<details><summary>Come calcolo il lordo partendo dal netto?</summary><div><p>Per una prestazione occasionale sotto i 5.000 € annui dividi il netto per 0,8. Per ricevere 500 € netti chiedi 625 € lordi.</p></div></details>
+<details><summary>La ritenuta d’acconto è una tassa in più?</summary><div><p>No. È un anticipo dell’IRPEF. Nella dichiarazione dei redditi la sottrai dalle imposte dovute e, se hai versato troppo, ti viene rimborsata.</p></div></details>
+<details><summary>Quando non si applica la ritenuta d’acconto?</summary><div><p>Quando il cliente è un privato senza partita IVA, quando sei nel regime forfettario e quando sei nel regime dei minimi.</p></div></details>
+<details><summary>Si paga l’INPS su una prestazione occasionale?</summary><div><p>Solo sulla parte dei compensi occasionali dell’anno che supera 5.000 €. Sotto quella cifra non ci sono contributi.</p></div></details>
+<details><summary>La rivalsa INPS 4% è soggetta a ritenuta?</summary><div><p>Sì. La rivalsa fa parte del compenso, quindi la ritenuta del 20% si calcola anche su di lei. Il contributo integrativo delle casse professionali, invece, no.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art25" rel="noopener"><span><b>DPR 600/1973, art. 25 e 25-bis</b><span>ritenute sui redditi di lavoro autonomo e sulle provvigioni, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:decreto.legge:2003-09-30;269~art44" rel="noopener"><span><b>DL 269/2003, art. 44, comma 2</b><span>contributi INPS sulle prestazioni occasionali sopra 5.000 €</span></span></a></li>
+<li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html" rel="noopener"><span><b>Circolare INPS n. 8 del 3 febbraio 2026</b><span>aliquote della Gestione separata per il 2026</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/" rel="noopener"><span><b>Agenzia delle Entrate</b><span>codici tributo 1040 e 1038 e Certificazione Unica</span></span></a></li>
+</ul>
+<p class="small muted">Aliquote controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
