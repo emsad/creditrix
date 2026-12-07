@@ -811,3 +811,4 @@ a.promo-alt{font-size:15px;font-weight:600}
 .sr .fld{flex:1}
 .sr button{width:42px;height:42px;border:0;border-radius:10px;background:#f2f4fb;font:700 18px var(--font);color:var(--ink2);cursor:pointer;flex:none}
 .sr .sg{background:var(--blue-t);color:var(--blue)}
+.row2.keep{grid-template-columns:1fr 1fr}
