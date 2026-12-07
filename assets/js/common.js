@@ -218,6 +218,7 @@
     box.innerHTML = '<div class="next-h"><b>E adesso?</b>' + (lead ? '<p>' + esc(lead) + '</p>' : '') + '</div><div class="next-l">' +
       items.map(function (i) { return '<a class="next-i" href="' + i.u + '"><b>' + esc(i.t) + '</b><span>' + esc(i.d) + '</span><i aria-hidden="true">→</i></a>'; }).join('') + '</div>';
   }
+  document.addEventListener('click', function (e) { var a = e.target.closest('.promo a'); if (a) track('promo', { box: a.closest('.promo').getAttribute('data-promo'), link: a.className, da: location.pathname }); }, true);
   document.addEventListener('click', function (e) { var a = e.target.closest('.next-i'); if (a) track('e-adesso', { verso: a.getAttribute('href').split('?')[0], da: location.pathname }); }, true);
 
   window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll, next: next, q: q };
