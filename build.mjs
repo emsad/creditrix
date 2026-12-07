@@ -153,7 +153,51 @@ const IC = {
   capodanno: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8"/><path class="a-write" d="M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/></svg>`,
   festivi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="3"/><path d="M8 18h32M16 6v8M32 6v8"/><path class="a-write" d="M24 23l2 4 4 .6-3 3 .8 4.4-3.8-2-3.8 2 .8-4.4-3-3 4-.6z"/></svg>`,
   scorporo: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 24h28"/><circle class="a-pop" cx="24" cy="14" r="3" fill="currentColor"/><circle class="a-pop a-d2" cx="24" cy="34" r="3" fill="currentColor"/></svg>`
-};
+};/* Icone animate per tutti gli strumenti (48x48, tratto 3, classi animazione a-*) */
+const I = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+Object.assign(IC, {
+  iban: I('<rect x="5" y="12" width="38" height="25" rx="5"/><path d="M5 20h38"/><path d="M11 29h10"/><path class="a-pop" d="m29 29 3 3 6-6"/>'),
+  pivacheck: I('<path d="M8 8h22l10 10v22H8z"/><path d="M30 8v10h10"/><path d="M15 22h10M15 28h6"/><path class="a-pop" d="m24 34 4 4 8-8"/>'),
+  ore: I('<circle cx="24" cy="25" r="16"/><path d="M20 5h8M24 5v4"/><path class="a-spin" d="M24 25V14"/><path d="M24 25h7"/>'),
+  pensione: I('<path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><path class="a-rise" d="M20 39v-9a4 4 0 0 1 8 0v9"/>'),
+  naspi: I('<path d="M6 30c5 0 7-6 12-6s7 6 12 6 7-6 12-6"/><path class="a-slide" d="M6 38c5 0 7-6 12-6s7 6 12 6 7-6 12-6"/><circle class="a-pop" cx="24" cy="12" r="5"/>'),
+  imu: I('<path d="M6 22 24 7l18 15"/><path d="M11 18v22h26V18"/><rect class="a-write" x="20" y="27" width="8" height="13" rx="1"/><path d="M33 7v7"/>'),
+  passaggio: I('<path d="M9 32V24l4-9h22l4 9v8"/><path d="M6 32h36v5H6z"/><path class="a-slide" d="M17 8h14m-4-4 4 4-4 4"/>'),
+  bollo: I('<path d="M9 30V22l4-9h22l4 9v8"/><path d="M6 30h36v6H6z"/><circle class="a-pop" cx="14" cy="24" r="2" fill="currentColor"/><circle class="a-pop a-d2" cx="34" cy="24" r="2" fill="currentColor"/><path d="M14 36v4M34 36v4"/>'),
+  superbollo: I('<path d="M4 31c2-6 7-10 14-11l6-6h10l6 8c3 1 4 4 4 9z"/><circle cx="14" cy="33" r="4"/><circle cx="35" cy="33" r="4"/><path class="a-slide" d="M2 16h8M4 22h6"/>'),
+  cvkw: I('<path d="M8 34a16 16 0 1 1 32 0"/><path class="a-spin" d="M24 34 32 22"/><circle cx="24" cy="34" r="3" fill="currentColor"/><path d="M12 24l3 2M36 24l-3 2M24 14v4"/>'),
+  eurusd: I('<circle cx="18" cy="18" r="12"/><path d="M22 13a6 6 0 1 0 0 10M11 16h8M11 20h8"/><circle class="a-rise" cx="31" cy="31" r="12"/><path class="a-rise" d="M34 26c-1-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.6 0 3.6 7 2 7 5.6 0 1.6-1.5 2.8-3.5 2.8-1.5 0-2.8-.5-3.8-1.5M31 22v2.5M31 35.5V38"/>'),
+  valute: I('<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/><path class="a-spin" d="M24 2a22 22 0 0 1 18 9"/>'),
+  romani: I('<path d="M8 12h32M8 36h32"/><path d="M14 16v16M22 16v16"/><path class="a-write" d="m28 16 5 16 5-16"/>'),
+  pollici: I('<rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 16v6M16 16v4M22 16v6M28 16v4M34 16v6M40 16v4"/><path class="a-slide" d="M10 38h14"/>'),
+  ruota: I('<circle cx="24" cy="26" r="16"/><g class="a-spin"><path d="M24 10v32M8 26h32M12.7 14.7l22.6 22.6M35.3 14.7 12.7 37.3"/></g><path d="M20 4h8l-4 6z" fill="currentColor"/>'),
+  moneta: I('<g class="a-flip"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11"/><path d="M24 18v12M20 22l4-4 4 4"/></g>'),
+  dado: I('<g class="a-roll"><rect x="8" y="8" width="32" height="32" rx="7"/><circle cx="17" cy="17" r="2.5" fill="currentColor"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/><circle cx="31" cy="31" r="2.5" fill="currentColor"/></g>'),
+  numero: I('<rect x="6" y="10" width="36" height="28" rx="5"/><path d="M17 18v12M14 20l3-2"/><path class="a-write" d="M25 19a4 4 0 0 1 7 2c0 3-7 5-7 9h8"/>'),
+  sino: I('<path d="M8 10h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H18l-8 6v-6H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path class="a-pop" d="m13 19 4 4 7-8"/><path d="M38 20h2a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-1v5l-6-5h-9"/>'),
+  sorteggio: I('<path d="M10 20h28l-3 20H13z"/><path d="M8 20h32"/><rect class="a-rise" x="17" y="6" width="14" height="10" rx="2"/><path class="a-rise" d="M21 11h6"/>'),
+  santa: I('<rect x="7" y="20" width="34" height="20" rx="3"/><path d="M5 14h38v6H5zM24 14v26"/><path class="a-pop" d="M24 14c-4-8-12-6-9 0M24 14c4-8 12-6 9 0"/>'),
+  contatore: I('<path d="M8 12h32M8 20h32M8 28h20"/><rect class="a-pop" x="30" y="30" width="12" height="12" rx="3"/><path d="M34 36h4"/>'),
+  speciali: I('<circle cx="24" cy="24" r="7"/><path d="M31 24v3a5 5 0 0 0 10 0v-3a17 17 0 1 0-7 13.6"/><circle class="a-pop" cx="24" cy="24" r="2" fill="currentColor"/>'),
+  lorem: I('<path d="M8 10h32M8 18h26M8 26h32"/><path class="a-slide" d="M8 34h20"/><path class="a-write" d="M8 42h12"/>'),
+  morse: I('<circle class="a-pop" cx="9" cy="24" r="3" fill="currentColor"/><path d="M17 24h10"/><circle class="a-pop a-d2" cx="35" cy="24" r="3" fill="currentColor"/><path d="M41 24h3M6 14h36M6 34h36" stroke-opacity=".35"/>'),
+  password: I('<rect x="9" y="21" width="30" height="21" rx="4"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle class="a-pop" cx="18" cy="31" r="1.6" fill="currentColor"/><circle class="a-pop a-d2" cx="24" cy="31" r="1.6" fill="currentColor"/><circle class="a-pop" style="animation-delay:.6s" cx="30" cy="31" r="1.6" fill="currentColor"/>'),
+  webp2jpg: I('<rect x="5" y="9" width="24" height="24" rx="4"/><path d="m9 27 6-7 5 5 3-3 4 5"/><path class="a-slide" d="M32 30h11m-4-4 4 4-4 4"/><path d="M33 9h10v10"/>'),
+  png2jpg: I('<rect x="5" y="9" width="24" height="24" rx="4"/><circle cx="13" cy="17" r="2.5"/><path d="m9 29 8-7 8 7"/><path class="a-slide" d="M32 30h11m-4-4 4 4-4 4"/>'),
+  imgresize: I('<rect x="6" y="14" width="22" height="22" rx="3"/><path d="m10 32 6-6 4 4 4-4 4 4"/><path class="a-draw" d="M34 6h8v8M42 6 30 18"/>'),
+  imgcompress: I('<rect x="8" y="8" width="32" height="32" rx="5"/><path class="a-squeeze" d="M18 4v10h-10M30 4v10h10M18 44V34H8M30 44V34h10"/>'),
+  media: I('<path d="M6 34 24 14l18 20"/><path d="M12 34h24"/><path class="a-rise" d="M24 26v8"/><circle class="a-pop" cx="24" cy="10" r="3"/>'),
+  proporzioni: I('<rect x="6" y="20" width="14" height="14" rx="2"/><rect class="a-grow" x="26" y="8" width="16" height="26" rx="2"/><path d="M6 40h36"/>'),
+  radice: I('<path d="M4 26h6l6 14 8-30h20"/><path class="a-write" d="M28 18h10M28 26h10"/>'),
+  cal2026: null,
+  tombola: I('<rect x="5" y="10" width="38" height="28" rx="4"/><path d="M5 19h38M5 29h38M17 10v28M30 10v28"/><circle class="a-pop" cx="11" cy="15" r="2" fill="currentColor"/><circle class="a-pop a-d2" cx="23" cy="24" r="2" fill="currentColor"/><circle class="a-pop" style="animation-delay:.6s" cx="36" cy="34" r="2" fill="currentColor"/>'),
+  pdfmerge: I('<path d="M6 8h14v18H6zM28 8h14v18H28z"/><path class="a-merge-l" d="M13 26v6h11"/><path class="a-merge-r" d="M35 26v6H24"/><path d="M24 32v10m-4-4 4 4 4-4"/>'),
+  pdfsplit: I('<path d="M17 6h14v16H17z"/><path d="M24 22v6"/><path class="a-slide" d="M24 28 12 36v6"/><path class="a-slide a-d2" d="M24 28l12 8v6"/>'),
+  pdfcompress: I('<path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path class="a-squeeze" d="M25 18v8m-4-4 4 4 4-4M25 38v-8m-4 4 4-4 4 4"/>'),
+  jpgpdf: I('<rect x="4" y="12" width="18" height="18" rx="3"/><path d="m7 27 5-5 7 6"/><path class="a-slide" d="M24 21h6m-3-3 3 3-3 3"/><path d="M33 10h8l4 4v22H33z"/>'),
+});
+IC.cal2026 = IC.calendario;
+
 function feat(keys, hot) {
   return `<div class="feat">${keys.map(k => {
     const c = site.calculators.find(x => x.key === k);
@@ -186,7 +230,7 @@ const HOME = [
     k: ['stipendio', 'tfr', 'tredicesima', 'pensione', 'naspi', 'ore'] },
   { id: 'soldi', t: 'Soldi, banca e valute', d: 'Interessi, rivalutazioni ISTAT, cambi aggiornati con i tassi BCE e controllo dell’IBAN.', u: '/risparmio/',
     ic: S('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-5.5 1.5v2a3 3 0 0 0 5.5 1.5M8 11h5M8 13h5"/>'),
-    k: ['interessi', 'legali', 'istat', 'valute', 'eurusd', 'lire', 'iban'] },
+    k: ['eurusd', 'valute', 'interessi', 'legali', 'istat', 'lire', 'iban'] },
   { id: 'auto', t: 'Auto', d: 'Bollo, superbollo e passaggio di proprietà, con l’esenzione bollo 2027.', u: '/auto/',
     ic: S('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>'),
     k: ['bollo', 'superbollo', 'passaggio', 'cvkw'] },
@@ -201,25 +245,27 @@ const HOME = [
     k: ['pdfmerge', 'pdfsplit', 'pdfcompress', 'jpgpdf', 'imgcompress', 'imgresize', 'webp2jpg', 'png2jpg'] },
   { id: 'testo', t: 'Testo e password', d: 'Conta caratteri e parole, copia simboli speciali, genera password sicure.', u: '/testo/',
     ic: S('<path d="M5 6h14M12 6v13M9 19h6"/>'),
-    k: ['contatore', 'speciali', 'password', 'lorem', 'morse'] },
+    k: ['speciali', 'contatore', 'password', 'lorem', 'morse'] },
   { id: 'sorteggi', t: 'Sorteggi e giochi', d: 'Tombola, ruota della fortuna, dadi e Secret Santa. Estrazioni casuali vere, fatte nel browser.', u: '/sorteggi/',
     ic: S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'),
-    k: ['tombola', 'ruota', 'santa', 'sorteggio', 'moneta', 'dado', 'numero', 'sino'] }
+    k: ['ruota', 'tombola', 'santa', 'sorteggio', 'moneta', 'dado', 'numero', 'sino'] }
 ];
 function homejump() {
   return `<nav class="hjump" aria-label="Categorie">${HOME.map(g =>
     `<a href="#${g.id}"><span class="hj-ic">${g.ic}</span><b>${g.t}</b><small>${g.k.length} strumenti</small></a>`).join('')}</nav>`;
 }
 function homesections() {
+  const fill = (n, c) => (c - n % c) % c;
   return HOME.map((g, i) => {
     const items = g.k.map(k => site.calculators.find(c => c.key === k && c.live)).filter(Boolean);
-    return `<section class="band${i % 2 === 0 ? ' band-b' : ''}" id="${g.id}" aria-labelledby="h-${g.id}"><div class="wrap band-in">
-<div class="band-h"><span class="band-n">${String(i + 1).padStart(2, '0')}</span><span class="band-ic">${g.ic}</span><h2 id="h-${g.id}">${g.t}</h2><p>${g.d}</p><a class="band-all" href="${g.u}">Vedi la sezione<i aria-hidden="true">→</i></a></div>
-<ul class="band-g">${items.map(c => `<li><a href="${c.url}"><b>${c.short}</b><small>${c.desc}</small><i aria-hidden="true">→</i></a></li>`).join('')}</ul>
+    const n = items.length, f4 = fill(n, 4), f3 = fill(n, 3), f2 = fill(n, 2);
+    const card = (c, j) => `<li><a class="tcard${j === 0 ? ' top' : ''}" href="${c.url}">${j === 0 ? '<span class="badge">Il più usato</span>' : ''}<span class="tic">${IC[c.key] || ''}</span><b>${c.short}</b><small>${c.desc}</small><span class="tgo" aria-hidden="true">→</span></a></li>`;
+    return `<section class="band${i % 2 === 0 ? ' band-b' : ''}" id="${g.id}" aria-labelledby="h-${g.id}"><div class="band-in">
+<div class="band-h"><span class="band-ic">${g.ic}</span><div class="band-t"><h2 id="h-${g.id}">${g.t}</h2><p>${g.d}</p></div><a class="band-all" href="${g.u}">Tutta la sezione<i aria-hidden="true">→</i></a></div>
+<ul class="band-g">${items.map(card).join('')}<li class="tfill${f4 ? '' : ' no4'}${f3 ? '' : ' no3'}${f2 ? '' : ' no2'}" style="--s4:${f4 || 1};--s3:${f3 || 1};--s2:${f2 || 1}"><a href="${g.u}"><span class="tf-ic">${g.ic}</span><span>${n} strumenti in</span><b>${g.t}</b><i aria-hidden="true">→</i></a></li></ul>
 </div></section>`;
   }).join('\n');
 }
-
 function homecats() {
   return `<div class="cat-cols">${site.categories.map(c => {
     const live = site.calculators.some(k => k.cat === c.key && k.live);
