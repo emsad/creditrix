@@ -227,7 +227,62 @@
     box.innerHTML = '<div class="next-h"><b>E adesso?</b>' + (lead ? '<p>' + esc(lead) + '</p>' : '') + '</div><div class="next-l">' +
       items.map(function (i) { return '<a class="next-i" href="' + i.u + '"><b>' + esc(i.t) + '</b><span>' + esc(i.d) + '</span><i aria-hidden="true">→</i></a>'; }).join('') + '</div>';
   }
-  document.addEventListener('click', function (e) { var a = e.target.closest('.promo a'); if (a) track('promo', { box: a.closest('.promo').getAttribute('data-promo'), link: a.className, da: location.pathname }); }, true);
+  /* Promo verso fabiofregoni.com: una variante a caso per visita, mostrata nel box, nella riga sotto il risultato e nell'avviso dopo "Copia" */
+  (function () {
+    var box = document.querySelector('.promo'), el = box && box.querySelector('.promo-data');
+    if (!box || !el) return;
+    var vs = []; try { vs = JSON.parse(el.textContent); } catch (e) {}
+    if (!vs.length) return;
+    var v = vs[Math.floor(Math.random() * vs.length)], key = box.getAttribute('data-promo');
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    if (v.id !== box.getAttribute('data-variant')) {
+      box.setAttribute('data-variant', v.id);
+      box.querySelector('.promo-k').textContent = v.k; box.querySelector('.promo-t').textContent = v.t; box.querySelector('.promo-d').textContent = v.d;
+      var c = box.querySelector('.promo-cta'); c.href = v.u; c.firstChild.textContent = v.cta;
+      var a = box.querySelector('.promo-alt'); a.href = v.au; a.textContent = v.alt;
+    }
+    var info = function (where) { return { box: key, variante: v.id, dove: where, da: location.pathname }; };
+    var seen = false;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !seen) { seen = true; track('promo-visto', info('box')); io.disconnect(); } }, { threshold: .6 });
+      io.observe(box);
+    }
+    /* Riga sotto il risultato, dopo il primo calcolo */
+    var sec = document.querySelector('section.calc'), lineDone = false;
+    function showLine() {
+      if (lineDone || !sec) return; lineDone = true;
+      var l = document.createElement('a');
+      l.className = 'promo-line noprint'; l.href = v.lu; l.target = '_blank'; l.rel = 'noopener';
+      l.innerHTML = '<span class="promo-m" aria-hidden="true">FF</span><span>' + esc(v.line) + '</span><i aria-hidden="true">→</i>';
+      sec.appendChild(l);
+      requestAnimationFrame(function () { l.classList.add('in'); });
+    }
+    if (sec) {
+      var t; var arm = function () { clearTimeout(t); t = setTimeout(showLine, 900); };
+      sec.addEventListener('input', arm, true); sec.addEventListener('change', arm, true);
+      sec.addEventListener('click', function (e) { if (e.target.closest('button')) arm(); }, true);
+      if (location.search.length > 1) setTimeout(showLine, 1500);
+    }
+    /* Avviso dopo "Copia risultato" o "Copia link", una volta per pagina */
+    var toastDone = false;
+    document.addEventListener('click', function (e) {
+      if (toastDone || !e.target.closest('#cp, #sh')) return; toastDone = true;
+      setTimeout(function () {
+        var d = document.createElement('div');
+        d.className = 'promo-toast noprint'; d.setAttribute('role', 'status');
+        d.innerHTML = '<b>Copiato ✓</b><a href="' + esc(v.tu) + '" target="_blank" rel="noopener">' + esc(v.toast) + '\u00a0→</a><button type="button" aria-label="Chiudi">×</button>';
+        document.body.appendChild(d);
+        requestAnimationFrame(function () { d.classList.add('in'); });
+        var close = function () { d.classList.remove('in'); setTimeout(function () { d.remove(); }, 300); };
+        d.querySelector('button').addEventListener('click', close);
+        setTimeout(close, 7000);
+      }, 400);
+    }, true);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('.promo a, .promo-line, .promo-toast a'); if (!a) return;
+      track('promo', info(a.closest('.promo-toast') ? 'copia' : a.classList.contains('promo-line') ? 'risultato' : a.classList.contains('promo-alt') ? 'box-servizi' : 'box'));
+    }, true);
+  })();
   document.addEventListener('click', function (e) { var a = e.target.closest('.next-i'); if (a) track('e-adesso', { verso: a.getAttribute('href').split('?')[0], da: location.pathname }); }, true);
 
   window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll, next: next, q: q };

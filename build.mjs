@@ -317,20 +317,54 @@ function homecats() {
       k.live ? `<li><a href="${k.url}">${k.name}</a></li>` : `<li><span>${k.name}</span></li>`).join('')}</ul></div>`;
   }).join('')}</div>`;
 }
-/* Box promozionale verso i miei servizi (nessun cookie: solo link con UTM, clic tracciato con Umami) */
+/* Box promozionale verso i miei servizi (nessun cookie: solo link con UTM, clic tracciati con Umami).
+   Ogni gruppo ha una o più varianti: il JS ne sceglie una a caso a ogni visita e la usa per box, riga nel risultato e avviso dopo "Copia". */
 const PROMO = {
-  piva: {
-    k: 'Da chi ha fatto questo sito',
-    t: 'Hai una partita IVA? Il tuo sito dovrebbe portarti clienti.',
-    d: 'Sono Fabio Fregoni, web designer da 18 anni. Creo siti e landing page per professionisti e piccole aziende che vogliono più richieste, non solo una vetrina. Il check-up della tua comunicazione è gratuito.',
-    cta: 'Richiedi il check-up gratuito', u: 'https://fabiofregoni.com/analisi-gratuita/',
-    alt: 'Scopri i servizi', au: 'https://fabiofregoni.com/servizi/'
-  }
+  piva: [
+    {
+      id: 'checkup',
+      k: 'Da chi ha fatto questo sito',
+      t: 'Hai una partita IVA? Il tuo sito dovrebbe portarti clienti.',
+      d: 'Sono Fabio Fregoni, web designer da 18 anni. Creo siti e landing page per professionisti e piccole aziende che vogliono più richieste, non solo una vetrina. Il check-up della tua comunicazione è gratuito.',
+      cta: 'Richiedi il check-up gratuito', u: 'https://fabiofregoni.com/analisi-gratuita/',
+      alt: 'Scopri i servizi', au: 'https://fabiofregoni.com/servizi/',
+      line: 'Lavori in proprio? Scopri gratis come il tuo sito può portarti più clienti',
+      toast: 'Hai una partita IVA? Il check-up del tuo sito è gratuito'
+    }
+  ]
 };
+const PROMO_TXT = {
+  k: 'Da chi ha fatto questo sito', cta: 'Richiedi il check-up gratuito', u: 'https://fabiofregoni.com/analisi-gratuita/', alt: 'Scopri i servizi', au: 'https://fabiofregoni.com/servizi/'
+};
+PROMO.lavoro = [{ ...PROMO_TXT, id: 'checkup',
+  t: 'Stai pensando di metterti in proprio?',
+  d: 'Sono Fabio Fregoni, web designer da 18 anni. Aiuto chi parte con una partita IVA a farsi trovare e scegliere online, con un sito che porta richieste vere. Il check-up della tua comunicazione è gratuito.',
+  line: 'Pensi di metterti in proprio? Scopri gratis come farti trovare dai clienti',
+  toast: 'Ti metti in proprio? Il check-up della tua comunicazione è gratuito' }];
+PROMO.tool = [{ ...PROMO_TXT, id: 'checkup',
+  t: 'Hai un’attività? Il tuo sito dovrebbe lavorare per te.',
+  d: 'Sono Fabio Fregoni, web designer da 18 anni, e ho creato io questi strumenti. Creo siti e landing page per professionisti e piccole aziende che vogliono più richieste, non solo una vetrina. Il check-up della tua comunicazione è gratuito.',
+  line: 'Hai un’attività? Scopri gratis come il tuo sito può portarti più clienti',
+  toast: 'Hai un’attività? Il check-up del tuo sito è gratuito' }];
+/* Su quali pagine compare il box (chiavi di site.json). Esclusi giochi, sorteggi, conti alla rovescia, auto e matematica scolastica. */
+const PROMO_ON = {
+  piva: ['iva', 'scorporo', 'fattura', 'mora', 'forfettario', 'piva', 'ravvedimento', 'pivacheck', 'irpef', 'legali'],
+  lavoro: ['stipendio', 'tfr', 'tredicesima', 'naspi', 'pensione'],
+  tool: ['iban', 'ore', 'lavorativi', 'percentuale', 'contatore', 'lorem', 'pdfmerge', 'pdfsplit', 'pdfcompress', 'jpgpdf', 'imgcompress', 'imgresize', 'webp2jpg', 'png2jpg']
+};
+function promoGroup(p) {
+  const c = site.calculators.find(x => x.url === p.url); if (!c) return null;
+  return Object.keys(PROMO_ON).find(g => PROMO_ON[g].includes(c.key)) || null;
+}
 function promo(key, p) {
-  const x = PROMO[key]; if (!x) throw new Error('Promo sconosciuta ' + key);
-  const utm = u => `${u}?utm_source=creditrix&utm_medium=box&utm_campaign=${key}&utm_content=${encodeURIComponent(p.url.replace(/\//g, '') || 'home')}`;
-  return `<aside class="promo noprint" data-promo="${key}" aria-label="Servizi di ${site.owner}"><div class="promo-m" aria-hidden="true">FF</div><div class="promo-b"><span class="promo-k">${x.k}</span><p class="promo-t">${x.t}</p><p class="promo-d">${x.d}</p><div class="promo-a"><a class="promo-cta" href="${utm(x.u)}" rel="noopener" target="_blank">${x.cta}<i aria-hidden="true">→</i></a><a class="promo-alt" href="${utm(x.au)}" rel="noopener" target="_blank">${x.alt}</a></div></div></aside>`;
+  const vs = PROMO[key]; if (!vs) throw new Error('Promo sconosciuta ' + key);
+  const page = encodeURIComponent(p.url.replace(/\//g, '') || 'home');
+  const utm = (u, id, med) => `${u}?utm_source=creditrix&utm_medium=${med}&utm_campaign=${key}-${id}&utm_content=${page}`;
+  const data = vs.map(x => ({ id: x.id, k: x.k, t: x.t, d: x.d, cta: x.cta, alt: x.alt, line: x.line, toast: x.toast,
+    u: utm(x.u, x.id, 'box'), au: utm(x.au, x.id, 'box'), lu: utm(x.u, x.id, 'risultato'), tu: utm(x.u, x.id, 'copia') }));
+  const x = data[0];
+  p._promo = `<aside class="promo noprint" data-promo="${key}" data-variant="${x.id}" aria-label="Servizi di ${site.owner}"><div class="promo-m" aria-hidden="true">FF</div><div class="promo-b"><span class="promo-k">${x.k}</span><p class="promo-t">${x.t}</p><p class="promo-d">${x.d}</p><div class="promo-a"><a class="promo-cta" href="${x.u}" rel="noopener" target="_blank">${x.cta}<i aria-hidden="true">→</i></a><a class="promo-alt" href="${x.au}" rel="noopener" target="_blank">${x.alt}</a></div></div><script type="application/json" class="promo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script></aside>`;
+  return '';
 }
 function render(body, p) {
   body = body
@@ -360,7 +394,9 @@ function adSlot(name) {
 }
 function withAds(html, p) {
   if (!p.app) return html;
-  return html.replace('<div class="page">', () => adSlot('calc') + '<div class="page">').replace('<h2 id="faq">', () => adSlot('faq') + '<h2 id="faq">');
+  const g = !p._promo && promoGroup(p); if (g) promo(g, p);
+  if (p._promo && !html.includes('<div class="page">')) console.warn('Promo non inserita, manca .page: ' + p.url);
+  return html.replace('<div class="page">', () => (p._promo || '') + adSlot('calc') + '<div class="page">').replace('<h2 id="faq">', () => adSlot('faq') + '<h2 id="faq">');
 }
 function page(p) {
   const canon = site.url + p.url;
@@ -399,6 +435,7 @@ ${schema(p)}
 ${header(p)}
 <main id="main"><div class="wrap">
 ${withAds(render(p.body, p).replace('{{crumbs}}', crumbs(p)), p)}
+${p.app ? `<p class="psign">Calcolo fatto su creditrix.it · Siti e landing page per professionisti: fabiofregoni.com</p>` : ''}
 </div></main>
 ${footer()}
 <script type="application/json" id="calcs">${JSON.stringify(calcs)}</script>
