@@ -83,7 +83,7 @@ code{font-size:.9em;background:var(--surf);padding:1px 6px;border-radius:6px}
   .mnav{display:block;position:fixed;inset:68px 0 0;z-index:19;background:#fff;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(-12px);transition:opacity .26s ease,transform .26s ease}
   .mnav.open{opacity:1;transform:none}
   .mnav[hidden]{display:none}
-  html.menu-open,html.menu-open body{overflow:hidden}
+  html.menu-open{overflow:hidden}
   .mnav-in{padding:18px max(4vw,16px) calc(32px + env(safe-area-inset-bottom));display:grid;gap:14px;max-width:640px;margin:0 auto}
   .mnav-in>*{opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease}
   .mnav.open .mnav-in>*{opacity:1;transform:none}
