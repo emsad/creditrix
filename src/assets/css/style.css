@@ -787,3 +787,7 @@ a.promo-alt{font-size:15px;font-weight:600}
 .dlb.sec{background:rgba(255,255,255,.16);color:#fff!important;padding:10px 18px;font-size:14px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:560px){.row2{grid-template-columns:1fr}}
+.vies{display:grid;gap:8px;justify-items:start}
+.vr{display:grid;gap:4px;padding:14px 16px;border-radius:12px;font-size:15px;margin:4px 0 0;max-width:none;width:100%}
+.vr.ok{background:#e8f7ee;color:#0a5a2c}.vr.ko{background:#fdecea;color:#8a1c12}
+.vr span{font-weight:600}.vr small{opacity:.85}

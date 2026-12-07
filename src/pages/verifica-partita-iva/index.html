@@ -10,7 +10,7 @@
 } -->
 <div class="phead">{{crumbs}}
 <h1>Verifica partita IVA</h1>
-<p class="lead">Scrivi una partita IVA e ti dico subito se è corretta, cioè se ha 11 cifre e la cifra di controllo giusta. Così scopri gli errori di battitura prima di emettere una fattura. Per sapere se la partita IVA è attiva e a chi è intestata trovi sotto i servizi ufficiali gratuiti.</p>
+<p class="lead">Scrivi una partita IVA e ti dico subito se è corretta, cioè se ha 11 cifre e la cifra di controllo giusta. Con un clic controllo anche nel VIES, l’archivio ufficiale europeo, se è registrata e a chi è intestata.</p>
 <p class="upd">Aggiornato il {{updated}}</p>
 </div>
 
@@ -22,8 +22,13 @@
       <p class="hint">Anche con IT davanti o con gli spazi. Per controllarne più di una mettine una per riga.</p>
     </div>
     <div id="multi"></div>
+    <div class="vies">
+      <button class="btn pri" type="button" id="vies-go">Controlla se è registrata nel VIES</button>
+      <p class="hint">Invio solo il numero al servizio VIES della Commissione europea, che mi risponde con stato, nome e indirizzo. Non salvo nulla.</p>
+      <div id="vies-out" aria-live="polite"></div>
+    </div>
     <div class="offi">
-      <p class="lbl">È attiva? Controlla sui servizi ufficiali</p>
+      <p class="lbl">Altri servizi ufficiali</p>
       <a class="btn" href="https://telemanagrafici.agenziaentrate.gov.it/VerificaPIVA/Scegli.do?parameter=verificaPiva" rel="noopener" target="_blank">Agenzia delle Entrate</a>
       <a class="btn" href="https://ec.europa.eu/taxation_customs/vies/#/vat-validation" rel="noopener" target="_blank">VIES, partite IVA europee</a>
     </div>
@@ -62,7 +67,7 @@
 <p>Con 0074311015. Le cifre dispari sono 0, 7, 3, 1, 1 e sommano 12. Le pari sono 0, 4, 1, 0, 5, raddoppiate diventano 0, 8, 2, 0, 10 e il 10 diventa 1, per un totale di 11. 12 + 11 = 23, l’ultima cifra è 3 e a 10 mancano 7. La partita IVA completa è 00743110157.</p>
 
 <h2 id="attiva">Come sapere se una partita IVA è attiva</h2>
-<p>Una partita IVA scritta bene può essere cessata o non essere mai stata attribuita. Questo controllo non lo può sapere, perché non accede all’anagrafe tributaria. Per saperlo usa uno di questi servizi gratuiti.</p>
+<p>Una partita IVA scritta bene può essere cessata o non essere mai stata attribuita. Il controllo della cifra non lo può sapere. Per questo il pulsante “Controlla se è registrata nel VIES” interroga l’archivio ufficiale europeo e ti mostra la risposta, con nome e indirizzo quando sono disponibili. Puoi usare anche questi servizi gratuiti.</p>
 <ul>
 <li><b>Agenzia delle Entrate</b>, servizio “Verifica partita IVA”. Dice se la partita IVA è attiva, sospesa o cessata e mostra la denominazione.</li>
 <li><b>VIES della Commissione europea.</b> Dice se la partita IVA è abilitata alle operazioni intracomunitarie. Serve prima di fatturare senza IVA a un cliente di un altro paese dell’Unione.</li>
@@ -78,7 +83,7 @@
 <details><summary>Posso sapere a chi appartiene una partita IVA?</summary><div><p>Sì, il servizio dell’Agenzia delle Entrate e il VIES mostrano la denominazione o il nome del titolare, quando è disponibile.</p></div></details>
 <details><summary>Cosa succede se sbaglio la partita IVA in fattura?</summary><div><p>Lo SdI scarta la fattura elettronica se la partita IVA del cliente non è valida. Va corretta e inviata di nuovo.</p></div></details>
 <details><summary>Perché il VIES dice che una partita IVA non è valida?</summary><div><p>Il VIES verifica solo le partite IVA abilitate alle operazioni con l’estero. Una partita IVA italiana attiva ma non iscritta all’archivio VIES risulta non valida lì, anche se è regolare in Italia.</p></div></details>
-<details><summary>I dati che inserisco vengono salvati?</summary><div><p>No. Il controllo avviene nel tuo browser e il numero non viene inviato a nessun server.</p></div></details>
+<details><summary>I dati che inserisco vengono salvati?</summary><div><p>No. Il controllo della cifra avviene nel tuo browser. Solo se premi il pulsante VIES il numero passa dal mio server al servizio della Commissione europea, senza essere salvato.</p></div></details>
 </div>
 <h2 id="fonti">Fonti normative</h2>
 <ul class="src">
