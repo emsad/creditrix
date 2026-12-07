@@ -212,7 +212,7 @@ function render(body, p) {
     .replace(/\{\{bigfind\}\}/g, FIND('find bigfind', 'Cerca: IVA, TFR, interessi…'))
     .replace(/\{\{disclaimer\}\}/g, `<p class="disc">I risultati sono indicativi e non costituiscono consulenza fiscale o legale. Per il tuo caso specifico rivolgiti a un commercialista o a un consulente del lavoro.</p>`)
     .replace(/\{\{owner\}\}/g, site.owner).replace(/\{\{vat\}\}/g, site.vat).replace(/\{\{email\}\}/g, site.email)
-    .replace(/\{\{year\}\}/g, site.year);
+    .replace(/\{\{year\}\}/g, site.year).replace(/\{\{v\}\}/g, site.version);
   return body.replace(/\{\{side\}\}/g, () => side(p, body));
 }
 

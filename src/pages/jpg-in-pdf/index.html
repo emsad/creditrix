@@ -1,0 +1,84 @@
+<!--meta {
+  "title": "JPG in PDF online gratis: converti foto e immagini in PDF",
+  "description": "Converti JPG, PNG e WEBP in un PDF, una pagina per immagine, in formato A4 o adattato alla foto. Gratis, senza registrazione, le immagini non lasciano il dispositivo.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "JPG in PDF",
+      "/jpg-in-pdf/"
+    ]
+  ],
+  "app": "JPG in PDF",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/pdftools.js"
+  ],
+  "related": [
+    "pdfmerge",
+    "pdfcompress",
+    "pdfsplit"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>JPG in PDF</h1>
+<p class="lead">Scegli una o più foto, mettile in ordine e crea un PDF con una pagina per immagine. Va bene per documenti fotografati col telefono, ricevute e scontrini. Le immagini restano sul tuo dispositivo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc pdft" id="pdft" data-mode="img" data-v="{{v}}" aria-label="Strumento PDF">
+  <div class="calc-in">
+    <label class="drop" id="drop">
+      <input type="file" id="fi" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" multiple>
+      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+      <b>Scegli le immagini</b><small>Oppure trascinali qui. Restano sul tuo dispositivo.</small>
+    </label>
+    <ul class="flist" id="flist"></ul>
+    <div class="err" id="err" aria-live="polite"></div>
+    <div class="row2"><div><label class="lbl" for="ipage">Formato pagina</label><div class="fld sm"><select id="ipage"><option value="auto">A4, verticale o orizzontale in automatico</option><option value="port">A4 verticale</option><option value="land">A4 orizzontale</option><option value="fit">Come l’immagine</option></select></div></div>
+    <div><label class="lbl" for="imargin">Margine</label><div class="fld sm"><select id="imargin"><option value="0">Nessuno</option><option value="20" selected>Piccolo</option><option value="40">Grande</option></select></div></div></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="say" id="r-say">Aggiungi i file e premi il pulsante.</p>
+    <button class="t-go" type="button" id="go" disabled>Crea il PDF</button>
+    <p class="hint-go" id="hint-go"></p>
+    <div class="dl" id="dl"></div>
+    <p class="note">Nessun file viene caricato su un server. Tutto avviene nel tuo browser.</p>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Per trasformare un JPG in PDF scegli le immagini, ordinale e premi Crea il PDF. Ogni immagine diventa una pagina A4 oppure una pagina della stessa forma della foto. Funziona anche con PNG e WEBP, gratis e senza caricare nulla online.</p></div>
+<h2 id="come">Come convertire JPG in PDF</h2>
+<ol>
+<li>Scegli una o più immagini, anche direttamente dalla galleria del telefono.</li>
+<li>Sistema l’ordine con le frecce. Ogni immagine sarà una pagina.</li>
+<li>Scegli il formato. A4 è il più comodo da stampare o allegare. “Come l’immagine” non aggiunge bordi bianchi.</li>
+<li>Premi <b>Crea il PDF</b> e scaricalo.</li>
+</ol>
+<p>Le foto in JPG entrano nel PDF senza essere ricompresse. PNG, WEBP e gli altri formati li converto prima in JPEG di alta qualità.</p>
+<h2 id="privacy">Perché qui i tuoi file sono al sicuro</h2>
+<p>La maggior parte dei siti per i PDF carica i file sui propri server, li elabora lì e poi te li rimanda. Qui non succede. Il lavoro lo fa il tuo browser, con due librerie open source molto usate, pdf-lib e pdf.js di Mozilla. Il file non esce mai dal tuo computer o dal tuo telefono, quindi puoi usarlo anche per contratti, buste paga, documenti d’identità e fatture.</p>
+<p>Puoi verificarlo da solo. Dopo aver aperto la pagina stacca internet e prova: lo strumento funziona lo stesso.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come faccio un PDF con più foto?</summary><div><p>Scegli tutte le foto insieme, ordinale con le frecce e premi Crea il PDF. Ogni foto sarà una pagina.</p></div></details>
+<details><summary>Posso convertire anche PNG e WEBP?</summary><div><p>Sì. Accetto JPG, PNG, WEBP, GIF e BMP.</p></div></details>
+<details><summary>Come scansiono un documento col telefono e lo mando in PDF?</summary><div><p>Fotografa le pagine con la fotocamera, poi aprile qui, scegli A4 e premi Crea il PDF. Se il file è pesante, passalo poi da Comprimere PDF.</p></div></details>
+<details><summary>I miei file vengono caricati online?</summary><div><p>No. Tutto avviene nel tuo browser e il file non viene inviato a nessun server. Funziona anche senza connessione dopo aver aperto la pagina.</p></div></details>
+<details><summary>È gratis? Ci sono limiti?</summary><div><p>È gratis, senza registrazione e senza filigrane. L’unico limite è la memoria del tuo dispositivo: con file molto grandi un telefono può rallentare.</p></div></details>
+</div>
+<h2 id="strumenti">Strumenti usati</h2>
+<ul class="src">
+<li><a href="https://pdf-lib.js.org/" rel="noopener"><span><b>pdf-lib</b><span>libreria open source per creare e modificare PDF, licenza MIT</span></span></a></li>
+<li><a href="https://mozilla.github.io/pdf.js/" rel="noopener"><span><b>pdf.js di Mozilla</b><span>lettura e disegno dei PDF, licenza Apache 2.0</span></span></a></li>
+</ul>
+</article>
+{{side}}
+</div>

@@ -1,0 +1,83 @@
+<!--meta {
+  "title": "Unire PDF online gratis, senza caricare i file",
+  "description": "Unisci più PDF in un unico file direttamente nel browser: scegli l’ordine, premi Unisci e scarica. Gratis, senza registrazione, i file non lasciano il tuo dispositivo.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Unire PDF",
+      "/unire-pdf/"
+    ]
+  ],
+  "app": "Unire PDF",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/pdftools.js"
+  ],
+  "related": [
+    "pdfsplit",
+    "pdfcompress",
+    "jpgpdf"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Unire PDF</h1>
+<p class="lead">Scegli due o più PDF, mettili nell’ordine che vuoi e premi Unisci. In pochi secondi scarichi un unico file con tutte le pagine. I PDF non vengono caricati su nessun server, restano sul tuo dispositivo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc pdft" id="pdft" data-mode="merge" data-v="{{v}}" aria-label="Strumento PDF">
+  <div class="calc-in">
+    <label class="drop" id="drop">
+      <input type="file" id="fi" accept="application/pdf,.pdf" multiple>
+      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+      <b>Scegli i PDF da unire</b><small>Oppure trascinali qui. Restano sul tuo dispositivo.</small>
+    </label>
+    <ul class="flist" id="flist"></ul>
+    <div class="err" id="err" aria-live="polite"></div>
+    
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="say" id="r-say">Aggiungi i file e premi il pulsante.</p>
+    <button class="t-go" type="button" id="go" disabled>Unisci i PDF</button>
+    <p class="hint-go" id="hint-go"></p>
+    <div class="dl" id="dl"></div>
+    <p class="note">Nessun file viene caricato su un server. Tutto avviene nel tuo browser.</p>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Per unire dei PDF scegli i file, ordinali con le frecce e premi Unisci i PDF. Il file unito ha tutte le pagine nell’ordine dell’elenco e mantiene testo, link e qualità originali. Tutto avviene nel browser, gratis e senza registrazione.</p></div>
+<h2 id="come">Come unire PDF in un unico file</h2>
+<ol>
+<li>Premi “Scegli i PDF da unire” oppure trascina i file nel riquadro.</li>
+<li>Sistema l’ordine con le frecce ↑ e ↓. Il primo file dell’elenco sarà all’inizio del PDF finale.</li>
+<li>Premi <b>Unisci i PDF</b> e poi <b>Scarica il PDF</b>.</li>
+</ol>
+<p>Le pagine vengono copiate così come sono. Il testo resta selezionabile, i link funzionano e la qualità non cambia.</p>
+<h2 id="privacy">Perché qui i tuoi file sono al sicuro</h2>
+<p>La maggior parte dei siti per i PDF carica i file sui propri server, li elabora lì e poi te li rimanda. Qui non succede. Il lavoro lo fa il tuo browser, con due librerie open source molto usate, pdf-lib e pdf.js di Mozilla. Il file non esce mai dal tuo computer o dal tuo telefono, quindi puoi usarlo anche per contratti, buste paga, documenti d’identità e fatture.</p>
+<p>Puoi verificarlo da solo. Dopo aver aperto la pagina stacca internet e prova: lo strumento funziona lo stesso.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si uniscono due PDF in uno solo?</summary><div><p>Scegli i due file in alto, mettili nell’ordine giusto e premi Unisci i PDF. Poi scarica il file unito.</p></div></details>
+<details><summary>Si perde qualità unendo i PDF?</summary><div><p>No. Le pagine vengono copiate senza ricomprimerle, quindi testo e immagini restano identici.</p></div></details>
+<details><summary>Posso unire PDF dal telefono?</summary><div><p>Sì, la pagina funziona su iPhone e Android. Scegli i file dall’app File o dalla cartella Download.</p></div></details>
+<details><summary>Posso unire un PDF protetto da password?</summary><div><p>Prima va tolta la password, per esempio aprendolo e salvandolo di nuovo senza protezione.</p></div></details>
+<details><summary>I miei file vengono caricati online?</summary><div><p>No. Tutto avviene nel tuo browser e il file non viene inviato a nessun server. Funziona anche senza connessione dopo aver aperto la pagina.</p></div></details>
+<details><summary>È gratis? Ci sono limiti?</summary><div><p>È gratis, senza registrazione e senza filigrane. L’unico limite è la memoria del tuo dispositivo: con file molto grandi un telefono può rallentare.</p></div></details>
+</div>
+<h2 id="strumenti">Strumenti usati</h2>
+<ul class="src">
+<li><a href="https://pdf-lib.js.org/" rel="noopener"><span><b>pdf-lib</b><span>libreria open source per creare e modificare PDF, licenza MIT</span></span></a></li>
+<li><a href="https://mozilla.github.io/pdf.js/" rel="noopener"><span><b>pdf.js di Mozilla</b><span>lettura e disegno dei PDF, licenza Apache 2.0</span></span></a></li>
+</ul>
+</article>
+{{side}}
+</div>
