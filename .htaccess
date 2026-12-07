@@ -1,6 +1,7 @@
 # creditrix.it, configurazione Apache (Hostinger)
 Options -Indexes
 DirectoryIndex index.html
+AddType text/javascript .mjs
 ErrorDocument 404 /404.html
 
 RewriteEngine On
@@ -23,7 +24,7 @@ RewriteRule ^(.*)$ https://creditrix.it/$1/ [L,R=301]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  <FilesMatch "\.(css|js|woff2|svg)$">
+  <FilesMatch "\.(css|js|mjs|woff2|svg)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.html$">

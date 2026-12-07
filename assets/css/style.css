@@ -762,3 +762,28 @@ a.promo-alt{font-size:15px;font-weight:600}
 #build .say{color:var(--ink2);font-size:15px}
 .offi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .offi .lbl{width:100%;margin:0}
+
+/* ---------- strumenti PDF ---------- */
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:200px;border:2px dashed var(--line2);border-radius:20px;background:#f7f8fd;padding:28px;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-t)}
+.drop.has{min-height:120px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop-ic{width:54px;height:54px;border-radius:16px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow);margin-bottom:6px}
+.drop-ic svg{width:26px;height:26px}
+.drop b{font-size:18px}.drop small{color:var(--mut);font-size:14px}
+.flist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.flist:empty{display:none}
+.flist li{display:flex;align-items:center;gap:6px;background:#f2f4fb;border-radius:12px;padding:10px 10px 10px 14px;max-width:none;margin:0}
+.flist .fn{flex:1;display:flex;flex-direction:column;min-width:0}
+.flist .fn b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flist .fn small{color:var(--mut);font-size:13px}
+.flist button{width:34px;height:34px;border:0;border-radius:10px;background:#fff;color:var(--ink2);font:600 16px var(--font);cursor:pointer;flex:none}
+.flist button:hover{color:var(--blue)}.flist button:disabled{opacity:.35;cursor:default}
+.pdft .calc-out .t-go{margin-top:18px}
+.hint-go{font-size:14px;color:rgba(255,255,255,.8);margin:8px 0 0;min-height:1em}
+.dl{display:grid;gap:8px;margin:8px 0 14px;max-height:320px;overflow:auto}
+.dlb{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--hi);color:var(--ink)!important;text-decoration:none;border-radius:999px;padding:14px 22px;font-weight:700}
+.dlb small{font-weight:500;opacity:.75}
+.dlb.sec{background:rgba(255,255,255,.16);color:#fff!important;padding:10px 18px;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
