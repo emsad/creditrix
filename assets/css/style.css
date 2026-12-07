@@ -838,3 +838,8 @@ a.promo-alt{font-size:15px;font-weight:600}
 .sp span{grid-column:1/3}
 .caso .stat{opacity:.85;font-size:15px;margin:4px 0 0}
 @media (prefers-reduced-motion:reduce){.coin.flip-t,.coin.flip-c{animation:none}.caso .big.pop,.caso .dice.pop{animation:none}}
+/* Caratteri speciali */
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.chars button{aspect-ratio:1;border:1px solid var(--line2);background:#fff;border-radius:10px;font:500 22px var(--font);color:var(--ink);cursor:pointer}
+.chars button:hover{border-color:var(--blue);color:var(--blue)}
+.chars button.ok{background:var(--blue);color:#fff;border-color:var(--blue)}
