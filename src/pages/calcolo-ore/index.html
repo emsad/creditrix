@@ -1,0 +1,89 @@
+<!--meta {
+  "title": "Calcolo ore lavorate e somma ore online, con conversione in decimali",
+  "description": "Calcola le ore lavorate in settimana da entrata, uscita e pausa, con paga e ore oltre le 40. Somma e sottrai ore e minuti e converti le ore in decimali.",
+  "section": "lavoro",
+  "crumbs": [["Lavoro", "/lavoro/"], ["Calcolo ore", "/calcolo-ore/"]],
+  "app": "Calcolo ore",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/ore.js"],
+  "related": ["stipendio", "lavorativi", "tredicesima"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo ore</h1>
+<p class="lead">Tre calcoli in una pagina. Conta le ore lavorate in settimana da entrata, uscita e pausa, somma o sottrai ore e minuti e trasforma le ore in decimali, per esempio 7:45 in 7,75. Se scrivi la paga oraria ti dico anche quanto guadagni.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-ore" aria-label="Calcolo ore">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="mode" role="group" aria-label="Tipo di calcolo"><button type="button" data-v="work" aria-pressed="true">Ore lavorate</button><button type="button" data-v="sum" aria-pressed="false">Somma ore</button><button type="button" data-v="conv" aria-pressed="false">Ore in decimali</button></div>
+    <div data-p="work">
+      <div class="wh" aria-hidden="true"><span>Giorno</span><span>Entrata</span><span>Uscita</span><span>Pausa min</span><span>Ore</span></div>
+      <div id="wk"></div>
+      <div class="rate"><label class="lbl" for="rate">Paga oraria lorda (facoltativa)</label><div class="fld sm"><input id="rate" inputmode="decimal" placeholder="10,50"><span>€/h</span></div></div>
+    </div>
+    <div data-p="sum" hidden>
+      <span class="lbl">Durate da sommare</span>
+      <div id="sum"></div>
+      <button type="button" class="linkbtn" id="add">+ Aggiungi una riga</button>
+      <p class="hint">Scrivi 2:30 per due ore e mezza oppure 2,5. Premi + per trasformare una riga in sottrazione.</p>
+    </div>
+    <div data-p="conv" hidden>
+      <label class="lbl" for="cv">Ore da convertire</label>
+      <div class="fld"><input id="cv" value="7:45" inputmode="decimal"></div>
+      <p class="hint">Con i due punti, come 7:45, converto in decimali. Con la virgola, come 7,75, converto in ore e minuti.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-chip">Ore lavorate</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Le ore lavorate di un giorno sono uscita meno entrata meno la pausa. Dalle 9:00 alle 18:00 con un’ora di pausa fanno 8 ore. Per passare dai minuti ai decimali dividi i minuti per 60: 7 ore e 45 minuti sono 7,75 ore. L’orario normale è di 40 ore a settimana, quelle in più sono straordinario.</p></div>
+<h2 id="come">Come si calcolano le ore lavorate</h2>
+<p class="formula">Ore del giorno = uscita − entrata − pausa</p>
+<p>Sommo le ore di ogni giorno per avere il totale della settimana. Se un turno passa la mezzanotte, per esempio dalle 22:00 alle 6:00, conto le ore fino al mattino dopo.</p>
+<h3>Esempio</h3>
+<p>Dal lunedì al venerdì dalle 9:00 alle 18:00 con 60 minuti di pausa. Ogni giorno sono 9 ore meno 1, cioè 8 ore. In 5 giorni fanno 40 ore. Con una paga di 10,50 € l’ora la settimana vale 420 € lordi.</p>
+
+<h2 id="decimali">Come convertire le ore in decimali</h2>
+<p>Le buste paga e i fogli presenze usano spesso le ore decimali. Per convertire dividi i minuti per 60 e aggiungi il risultato alle ore.</p>
+<div class="tw"><table>
+<thead><tr><th>Minuti</th><th>Decimali</th><th>Minuti</th><th>Decimali</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>0,08</td><td>35</td><td>0,58</td></tr>
+<tr><td>10</td><td>0,17</td><td>40</td><td>0,67</td></tr>
+<tr><td>15</td><td>0,25</td><td>45</td><td>0,75</td></tr>
+<tr><td>20</td><td>0,33</td><td>50</td><td>0,83</td></tr>
+<tr><td>25</td><td>0,42</td><td>55</td><td>0,92</td></tr>
+<tr><td>30</td><td>0,50</td><td>60</td><td>1,00</td></tr>
+</tbody></table></div>
+<p>Per tornare indietro moltiplica la parte decimale per 60. 8,4 ore sono 8 ore e 0,4 × 60 = 24 minuti.</p>
+
+<h2 id="40-ore">Orario normale e straordinario</h2>
+<p>Per legge l’orario normale di lavoro è di 40 ore a settimana. I contratti collettivi possono fissarne meno. Le ore oltre l’orario normale sono lavoro straordinario, che non può superare 250 ore l’anno salvo diverse regole del contratto e va pagato con una maggiorazione fissata dal contratto collettivo. La durata media della settimana, straordinari compresi, non può superare 48 ore.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come calcolo le ore lavorate in un giorno?</summary><div><p>Togli l’ora di entrata dall’ora di uscita e poi togli la pausa. Dalle 8:30 alle 17:00 con 30 minuti di pausa sono 8 ore.</p></div></details>
+<details><summary>Quanto fa 7 ore e 30 minuti in decimale?</summary><div><p>7,5 ore. I 30 minuti divisi per 60 danno 0,5.</p></div></details>
+<details><summary>Come si sommano le ore e i minuti?</summary><div><p>Sommi prima i minuti e ogni 60 minuti aggiungi un’ora. Oppure scrivi le durate nella sezione Somma ore e il totale appare da solo.</p></div></details>
+<details><summary>Quante ore si lavorano in un mese?</summary><div><p>Con 40 ore a settimana sono in media circa 173 ore al mese, cioè 40 × 52 settimane diviso 12 mesi.</p></div></details>
+<details><summary>La pausa pranzo si conta nelle ore lavorate?</summary><div><p>Di regola no. Dopo 6 ore di lavoro spetta una pausa di almeno 10 minuti, la cui durata e il pagamento li stabilisce il contratto collettivo.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-08;66" rel="noopener"><span><b>D.Lgs. 8 aprile 2003, n. 66</b><span>orario normale (art. 3), durata massima (art. 4), straordinario (art. 5), pause (art. 8)</span></span></a></li>
+</ul>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>

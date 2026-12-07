@@ -4,8 +4,15 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "26",
-  "adsense": { "client": "", "ads": false, "slots": { "calc": "", "faq": "" } },
+  "version": "27",
+  "adsense": {
+    "client": "",
+    "ads": false,
+    "slots": {
+      "calc": "",
+      "faq": ""
+    }
+  },
   "categories": [
     {
       "key": "fisco",
@@ -184,6 +191,18 @@
       "desc": "Tredicesima e quattordicesima nette dallo stipendio lordo",
       "ex": "2.000 € lordi al mese → <em>1.398,47 € netti</em>",
       "kw": "tredicesima quattordicesima netta lorda dicembre busta paga mensilità aggiuntiva ratei mesi lavorati"
+    },
+    {
+      "key": "ore",
+      "cta": "Calcola le ore",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-ore/",
+      "name": "Calcolo ore lavorate",
+      "short": "Calcolo ore",
+      "desc": "Ore lavorate in settimana, somma ore e ore in decimali",
+      "ex": "9:00-18:00, pausa 1 h × 5 → <em>40:00</em>",
+      "kw": "ore lavorate calcolo ore somma ore minuti decimali conversione foglio presenze straordinario turni paga oraria timbrature"
     },
     {
       "key": "legali",
