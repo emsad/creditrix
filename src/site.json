@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "20",
+  "version": "21",
   "categories": [
     {
       "key": "fisco",
@@ -315,6 +315,18 @@
       "desc": "Festività nazionali con il giorno della settimana e i patroni",
       "ex": "San Francesco 2027 → <em>lunedì 4 ottobre</em>",
       "kw": "giorni festivi festività 2026 2027 feste nazionali patrono pasqua ponti 4 ottobre"
+    },
+    {
+      "key": "tombola",
+      "cta": "Gioca a tombola",
+      "cat": "utility",
+      "live": true,
+      "url": "/tombola-online/",
+      "name": "Tombola online",
+      "short": "Tombola online",
+      "desc": "Tabellone con estrazione a voce, smorfia e cartelle da stampare",
+      "ex": "Estrai → <em>25, Natale</em>",
+      "kw": "tombola online tabellone cartelle stampare estrazione numeri natale smorfia napoletana ambo terno cinquina tombolino bingo gioco"
     }
   ]
 }

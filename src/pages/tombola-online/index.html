@@ -1,0 +1,98 @@
+<!--meta {
+  "title": "Tombola online gratis: tabellone con voce e cartelle da stampare",
+  "description": "Tombola online gratuita: estrai i numeri sul tabellone con la voce e la smorfia napoletana, vedi ambo, terno e cinquina e stampa le cartelle in serie da 6.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Tombola online", "/tombola-online/"]],
+  "app": "Tombola online",
+  "appCat": "GameApplication",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/tombola.js"],
+  "related": ["natale", "capodanno", "festivi"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Tombola online</h1>
+<p class="lead">Il tabellone della tombola per giocare in famiglia, sul telefono, sul computer o collegato alla TV. Premi Estrai e io tiro fuori il numero, lo leggo ad alta voce con la smorfia e ti dico quando sul tabellone c’è ambo, terno o cinquina. Sotto trovi le cartelle da stampare.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc tomb" id="tombola" aria-label="Tabellone della tombola">
+  <div class="calc-in">
+    <div class="tab-h"><span class="lbl">Tabellone</span><span class="hint" id="t-prize" aria-live="polite"></span></div>
+    <div class="tab" id="tab" role="img" aria-label="Tabellone da 1 a 90, i numeri estratti sono evidenziati"></div>
+    <p class="hint">Barra spaziatrice o Invio per estrarre dalla tastiera. La partita resta salvata in questo browser anche se chiudi la pagina.</p>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Numero estratto</span>
+    <div class="t-num" id="t-big">–</div>
+    <p class="t-sm" id="t-sm"></p>
+    <button class="t-go" type="button" id="t-go">Estrai</button>
+    <div class="t-prog"><span>Estratti</span><b id="t-cnt">0 su 90</b><div class="bar"><i id="t-bar"></i></div></div>
+    <div class="t-last"><span>Usciti prima</span><div id="t-last"></div></div>
+    <div class="t-acts">
+      <button class="btn" type="button" id="t-voice" aria-pressed="true">Voce</button>
+      <button class="btn" type="button" id="t-auto" aria-pressed="false">Automatico</button>
+      <select id="t-sec" aria-label="Secondi tra un numero e l’altro"><option value="5">ogni 5 s</option><option value="8" selected>ogni 8 s</option><option value="12">ogni 12 s</option><option value="20">ogni 20 s</option></select>
+      <button class="btn" type="button" id="t-undo">Annulla ultimo</button>
+      <button class="btn" type="button" id="t-new">Nuova partita</button>
+    </div>
+  </div>
+</section>
+
+<section class="cards-box" id="cartelle" aria-label="Cartelle della tombola">
+  <div class="cards-h">
+    <div><h2>Cartelle della tombola da stampare</h2><p class="hint" id="c-info"></p></div>
+    <div class="cards-ctl">
+      <label class="lbl" for="c-n">Serie</label>
+      <div class="fld sm"><select id="c-n"><option value="1">1 serie, 6 cartelle</option><option value="2">2 serie, 12 cartelle</option><option value="3">3 serie, 18 cartelle</option><option value="4">4 serie, 24 cartelle</option><option value="5">5 serie, 30 cartelle</option></select></div>
+      <button class="btn" type="button" id="c-gen">Nuove cartelle</button>
+      <button class="btn pri" type="button" id="c-print">Stampa le cartelle</button>
+    </div>
+  </div>
+  <label class="chk"><input type="checkbox" id="c-auto" checked> Segna da solo i numeri estratti sul tabellone</label>
+  <div class="cards" id="cards"></div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nella tombola si estraggono a caso i numeri da 1 a 90. Chi ha la cartella segna i numeri usciti. Vince chi fa per primo ambo (2 numeri sulla stessa riga), poi terno (3), quaterna (4), cinquina (5) e infine tombola, cioè tutti i 15 numeri della cartella.</p></div>
+<h2 id="come">Come si gioca alla tombola online</h2>
+<ol>
+<li>Chi fa da banco apre questa pagina, meglio su uno schermo grande, e preme <b>Estrai</b>. Con <b>Automatico</b> i numeri escono da soli ogni pochi secondi.</li>
+<li>Ogni giocatore ha una o più cartelle, stampate oppure aperte sul proprio telefono. Su questa pagina basta toccare un numero per segnarlo.</li>
+<li>Chi completa un premio lo dice ad alta voce. Il banco controlla i numeri sul tabellone, dove gli estratti sono evidenziati.</li>
+<li>Si va avanti fino alla tombola. Si può continuare per la tombolino, il premio per la seconda cartella completa.</li>
+</ol>
+<p>Il numero lo scelgo in modo casuale con il generatore crittografico del browser, lo stesso usato per le password. Ogni numero ancora nel sacchetto ha la stessa probabilità di uscire.</p>
+
+<h2 id="premi">I premi della tombola</h2>
+<div class="tw"><table>
+<thead><tr><th>Premio</th><th>Quando si vince</th></tr></thead>
+<tbody>
+<tr><td>Ambo</td><td>2 numeri estratti sulla stessa riga della cartella</td></tr>
+<tr><td>Terno</td><td>3 numeri sulla stessa riga</td></tr>
+<tr><td>Quaterna</td><td>4 numeri sulla stessa riga</td></tr>
+<tr><td>Cinquina</td><td>Tutti i 5 numeri di una riga</td></tr>
+<tr><td>Tombola</td><td>Tutti i 15 numeri della cartella</td></tr>
+<tr><td>Tombolino</td><td>La seconda tombola, se lo decidete prima di iniziare</td></tr>
+</tbody></table></div>
+<p>Il premio vale solo sulla stessa riga. Due numeri su righe diverse non fanno ambo. Di solito il montepremi si divide in parti crescenti, dalla più piccola per l’ambo alla più grande per la tombola. Le regole le decidete voi al tavolo prima di iniziare.</p>
+
+<h2 id="tabellone">Il tabellone e le cartelle</h2>
+<p>Il tabellone ha i 90 numeri in 9 righe da 10. È diviso in 6 blocchi da 15 numeri, uno per cartella, e anche chi tiene il tabellone vince i premi come gli altri giocatori. Per questo ti segnalo quando sul tabellone c’è ambo, terno, quaterna, cinquina o tombola.</p>
+<p>Ogni cartella ha 15 numeri su 3 righe da 5. Le colonne sono 9, la prima con i numeri da 1 a 9, la seconda da 10 a 19 e così via fino all’ultima, da 80 a 90. Le cartelle che genero sono in serie da 6: in ogni serie ci sono tutti i 90 numeri, ciascuno una volta sola. Così in una serie un numero estratto è sempre su una cartella.</p>
+
+<h2 id="smorfia">La smorfia napoletana</h2>
+<p>Per ogni numero ti mostro il significato della smorfia, la tradizione napoletana che lega i 90 numeri a sogni, persone e cose. Alcuni dei più famosi sono 25 Natale, 33 gli anni di Cristo, 47 il morto, 77 i diavoli e 90 la paura.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si gioca a tombola online con amici lontani?</summary><div><p>Apri questa pagina e condividi lo schermo in videochiamata. Ogni amico apre la pagina sul suo telefono per avere le cartelle e segnare i numeri.</p></div></details>
+<details><summary>I numeri estratti sono davvero casuali?</summary><div><p>Sì. Uso il generatore crittografico del browser e ogni numero rimasto ha la stessa probabilità di uscire.</p></div></details>
+<details><summary>Quanti numeri ha una cartella della tombola?</summary><div><p>15 numeri, disposti su 3 righe da 5. In una serie da 6 cartelle ci sono tutti i numeri da 1 a 90.</p></div></details>
+<details><summary>Cosa vuol dire fare ambo?</summary><div><p>Avere 2 numeri estratti sulla stessa riga della cartella. Con 3 è terno, con 4 quaterna, con 5 cinquina.</p></div></details>
+<details><summary>Posso stampare le cartelle della tombola?</summary><div><p>Sì. Scegli quante serie ti servono e premi Stampa le cartelle. Puoi anche salvarle in PDF dalla finestra di stampa.</p></div></details>
+<details><summary>Se chiudo la pagina perdo la partita?</summary><div><p>No. I numeri estratti restano salvati in questo browser finché non premi Nuova partita.</p></div></details>
+<details><summary>Si può giocare a tombola con soldi online?</summary><div><p>Questa pagina serve solo a estrarre i numeri e non gestisce denaro. Il gioco a premi in denaro online è consentito solo sui siti autorizzati dall’Agenzia delle Dogane e dei Monopoli.</p></div></details>
+</div>
+</article>
+{{side}}
+</div>

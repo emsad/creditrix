@@ -88,7 +88,7 @@ function schema(p) {
   }
   if (p.app) {
     graph.push({
-      '@type': 'WebApplication', name: p.app, url: abs(p.url), applicationCategory: 'FinanceApplication',
+      '@type': 'WebApplication', name: p.app, url: abs(p.url), applicationCategory: p.appCat || 'FinanceApplication',
       operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       dateModified: p.updated, author: { '@type': 'Person', name: site.owner, url: site.url + '/metodologia/' }
