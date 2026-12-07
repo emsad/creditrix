@@ -30,7 +30,7 @@ const pages = walk(join(SRC, 'pages')).filter(f => f.endsWith('.html')).map(file
 });
 
 // ---------- parti comuni ----------
-const LOGO = `<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2438ff"/><rect x="7.5" y="10" width="13" height="2.8" rx="1.4" fill="#fff"/><rect x="7.5" y="15.2" width="13" height="2.8" rx="1.4" fill="#fff"/></svg>`;
+const LOGO = `<svg viewBox="0 0 96 96" aria-hidden="true"><rect class="lt" width="96" height="96" rx="22" fill="#2438ff"/><path class="lm" fill="#fff" d="M51.47 34.54A24.5 24.5 0 1 0 48.32 65.32L88.14 25.5H68.35L38.42 55.42A10.5 10.5 0 1 1 41.05 44.95Z"/><path fill="#ffd23f" d="M70.45 51.05L89.9 70.5H70.1L60.55 60.95Z"/></svg>`;
 const FIND = (cls, ph) => `<div class="${cls}" data-find><input type="search" placeholder="${ph}" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div>`;
 const MAIN_NAV = ['fisco', 'lavoro', 'risparmio', 'auto', 'date'];
 function header(p) {
@@ -108,7 +108,7 @@ function schema(p) {
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: strip(f[1]), acceptedAnswer: { '@type': 'Answer', text: strip(f[2]) } }))
     });
   }
-  if (p.url === '/') graph.push({ '@type': 'WebSite', name: 'creditrix.it', url: site.url + '/', inLanguage: 'it-IT' }, { '@type': 'Organization', name: 'creditrix.it', url: site.url + '/', logo: site.url + '/favicon.svg', email: 'info@creditrix.it', founder: { '@type': 'Person', name: site.owner } });
+  if (p.url === '/') graph.push({ '@type': 'WebSite', name: 'creditrix.it', url: site.url + '/', inLanguage: 'it-IT' }, { '@type': 'Organization', name: 'creditrix.it', url: site.url + '/', logo: site.url + '/icon-512.png', email: 'info@creditrix.it', founder: { '@type': 'Person', name: site.owner } });
   return graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>` : '';
 }
 
@@ -422,6 +422,7 @@ function embedPage(p) {
 <link rel="canonical" href="${canon}">
 <base target="_blank">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=${site.version}">
 <script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
@@ -502,6 +503,7 @@ ${AD.ads && AD.client ? `<script async src="https://pagead2.googlesyndication.co
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=${site.version}">
 <script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-performance="true" data-errors="true"></script>

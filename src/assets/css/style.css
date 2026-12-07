@@ -485,8 +485,8 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
 .is-calc .ftr .brand p,.is-calc .ftr .id{color:rgba(255,255,255,.75)}
 .is-calc .ftr .id{border-top-color:rgba(255,255,255,.25)}
 .is-calc .ftr .logo{color:#fff}
-.is-calc .ftr .logo svg rect:first-child{fill:#fff}
-.is-calc .ftr .logo svg rect+rect{fill:var(--blue)}
+.is-calc .ftr .logo svg .lt{fill:#fff}
+.is-calc .ftr .logo svg .lm{fill:var(--blue)}
 
 /* ---------- v3.2: indice laterale a card, footer a card ovunque, home ---------- */
 .side{background:#f4f6fd;border-radius:24px;padding:24px 22px 6px}
@@ -503,8 +503,8 @@ a.tile:hover{border:0;box-shadow:0 2px 6px rgba(36,56,255,.05),0 36px 80px -26px
 .ftr .brand p,.ftr .id{color:rgba(255,255,255,.75)}
 .ftr .id{border-top-color:rgba(255,255,255,.25)}
 .ftr .logo,.ftr .logo:hover{color:#fff}
-.ftr .logo svg rect:first-child{fill:#fff}
-.ftr .logo svg rect+rect{fill:var(--blue)}
+.ftr .logo svg .lt{fill:#fff}
+.ftr .logo svg .lm{fill:var(--blue)}
 
 /* hero */
 .hero{min-height:min(78vh,760px);padding:72px 0 40px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px}
