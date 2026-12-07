@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "39",
+  "version": "40",
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -671,6 +671,54 @@
       "desc": "Riduci il peso di foto e immagini",
       "ex": "4 MB → <em>circa 400 KB</em>",
       "kw": "comprimere immagini foto ridurre peso jpg png webp online"
+    },
+    {
+      "key": "media",
+      "cta": "Calcola la media",
+      "cat": "utility",
+      "live": true,
+      "url": "/calcolo-media-ponderata/",
+      "name": "Calcolo media ponderata",
+      "short": "Media ponderata",
+      "desc": "Media degli esami con i CFU e voto di laurea",
+      "ex": "Media 27 → <em>99/110</em>",
+      "kw": "media ponderata calcolo esami cfu voto di laurea 110 università lode media aritmetica"
+    },
+    {
+      "key": "proporzioni",
+      "cta": "Risolvi",
+      "cat": "utility",
+      "live": true,
+      "url": "/calcolo-proporzioni/",
+      "name": "Calcolo proporzioni",
+      "short": "Proporzioni",
+      "desc": "Trova la x in a : b = c : d",
+      "ex": "3 : 4 = 6 : x → <em>8</em>",
+      "kw": "proporzioni calcolo x incognita regola del tre medi estremi"
+    },
+    {
+      "key": "radice",
+      "cta": "Calcola",
+      "cat": "utility",
+      "live": true,
+      "url": "/radice-quadrata/",
+      "name": "Radice quadrata",
+      "short": "Radice quadrata",
+      "desc": "Radice quadrata, cubica e n-esima",
+      "ex": "√72 → <em>6√2</em>",
+      "kw": "radice quadrata calcolo radice cubica semplificare radicale"
+    },
+    {
+      "key": "cal2026",
+      "cta": "Apri il calendario",
+      "cat": "utility",
+      "live": true,
+      "url": "/calendario-2026/",
+      "name": "Calendario 2026 con festività e ponti",
+      "short": "Calendario 2026",
+      "desc": "Festività, ponti e giorni lavorativi 2026",
+      "ex": "Pasqua 2026 → <em>5 aprile</em>",
+      "kw": "calendario 2026 festività ponti pasqua giorni lavorativi stampare"
     },
     {
       "key": "tombola",

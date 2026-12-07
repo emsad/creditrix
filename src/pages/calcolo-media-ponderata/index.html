@@ -1,0 +1,74 @@
+<!--meta {
+  "title": "Calcolo media ponderata e voto di laurea in 110",
+  "description": "Calcola la media ponderata degli esami con i CFU e il voto di partenza della laurea in 110. Anche la media aritmetica e il valore della lode.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Media ponderata",
+      "/calcolo-media-ponderata/"
+    ]
+  ],
+  "app": "Calcolo media ponderata",
+  "appCat": "EducationalApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/mate.js"
+  ],
+  "related": [
+    "proporzioni",
+    "percentuale",
+    "radice"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo media ponderata e voto di laurea</h1>
+<p class="lead">Scrivi i voti e i crediti, o i pesi, di ogni esame. Ti calcolo la media ponderata, la media aritmetica e il voto di partenza della laurea in centodecimi.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="mate" data-mode="media" aria-label="Calcolo media ponderata">
+  <form class="calc-in" id="f" novalidate>
+    <div class="lines-h" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px"><span class="lbl">Voto</span><span class="lbl">CFU o peso</span><span></span></div>
+    <div id="esami"></div>
+    <button type="button" class="btn" id="add" style="justify-self:start">+ Aggiungi esame</button>
+    <p class="hint">Per la lode scrivi 30L. Se non hai pesi lascia vuoto: vale 1.</p>
+    <div class="row2">
+      <div><label class="lbl" for="scala">Scala dei voti</label><div class="fld sm"><select id="scala"><option value="30">In trentesimi, università</option><option value="10">In decimi o altro</option></select></div></div>
+      <div><label class="lbl" for="lode">La lode vale</label><div class="fld sm"><select id="lode"><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option></select></div></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>La media ponderata si calcola moltiplicando ogni voto per i suoi crediti, sommando i risultati e dividendo per il totale dei crediti. Per il voto di partenza della laurea moltiplichi la media ponderata per 110 e dividi per 30.</p></div>
+<h2 id="formula">Come si calcola la media ponderata</h2>
+<p class="formula">Media ponderata = Σ (voto × CFU) / Σ CFU</p>
+<p>Esempio: 28 in un esame da 6 CFU e 30 in uno da 9 CFU. (28 × 6 + 30 × 9) / 15 = 438 / 15 = 29,2. La media aritmetica sarebbe 29, perché non tiene conto dei crediti.</p>
+<h2 id="laurea">Voto di partenza della laurea</h2>
+<p class="formula">Voto di partenza = media ponderata × 110 / 30</p>
+<p>Con una media di 27 parti da 99. Ogni ateneo ha poi le sue regole: quanti punti vale la tesi, se ci sono punti bonus per lodi, Erasmus o laurea in corso, e quanto vale la lode nella media. Controlla il regolamento del tuo corso di studi.</p>
+<div class="tw"><table><thead><tr><th>Media</th><th>Voto di partenza</th></tr></thead><tbody>
+<tr><td>24</td><td>88</td></tr><tr><td>25</td><td>91,67</td></tr><tr><td>26</td><td>95,33</td></tr><tr><td>27</td><td>99</td></tr><tr><td>28</td><td>102,67</td></tr><tr><td>29</td><td>106,33</td></tr><tr><td>30</td><td>110</td></tr>
+</tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto vale la lode nella media?</summary><div><p>Dipende dall’ateneo. Spesso vale 30, in alcuni casi 31, 32 o 33. Puoi sceglierlo nel calcolatore.</p></div></details>
+<details><summary>Gli esami con idoneità contano nella media?</summary><div><p>No, gli esami senza voto non entrano nella media, anche se danno crediti.</p></div></details>
+<details><summary>Posso usarlo per la media scolastica?</summary><div><p>Sì, scegli la scala in decimi e usa come peso il numero di prove o il peso che dà il docente.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

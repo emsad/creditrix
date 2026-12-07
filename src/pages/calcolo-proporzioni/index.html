@@ -1,0 +1,65 @@
+<!--meta {
+  "title": "Calcolo proporzioni: trova il termine incognito x",
+  "description": "Risolvi le proporzioni online: scrivi tre termini e trovo la x. Con il procedimento, la verifica e la regola del tre semplice.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Calcolo proporzioni",
+      "/calcolo-proporzioni/"
+    ]
+  ],
+  "app": "Calcolo proporzioni",
+  "appCat": "EducationalApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/mate.js"
+  ],
+  "related": [
+    "percentuale",
+    "media",
+    "radice"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo proporzioni</h1>
+<p class="lead">Scrivi tre termini della proporzione e lascia vuoto quello che cerchi. Trovo la x e ti mostro il calcolo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="mate" data-mode="prop" aria-label="Calcolo proporzioni">
+  <form class="calc-in" id="f" novalidate>
+    <span class="lbl">a : b = c : d</span>
+    <div class="prop"><div class="fld"><input id="a" inputmode="decimal" value="3" aria-label="a"></div><b>:</b><div class="fld"><input id="b" inputmode="decimal" value="4" aria-label="b"></div></div>
+    <div class="prop"><div class="fld"><input id="c" inputmode="decimal" value="6" aria-label="c"></div><b>:</b><div class="fld"><input id="d" inputmode="decimal" placeholder="x" aria-label="d"></div></div>
+    <p class="hint">Lascia vuoto, o scrivi x, nel termine da trovare. Puoi usare la virgola per i decimali.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>In una proporzione a : b = c : d il prodotto degli estremi è uguale al prodotto dei medi, cioè a × d = b × c. Per trovare un estremo moltiplichi i medi e dividi per l’altro estremo. Per trovare un medio moltiplichi gli estremi e dividi per l’altro medio.</p></div>
+<h2 id="regola">La proprietà fondamentale</h2>
+<p class="formula">a : b = c : d  ⇔  a × d = b × c</p>
+<p>Esempio: 3 : 4 = 6 : x. x = 4 × 6 / 3 = 8.</p>
+<h2 id="regola-tre">La regola del tre semplice</h2>
+<p>Le proporzioni risolvono molti problemi di tutti i giorni. Se 3 kg di mele costano 4,50 €, quanto costano 5 kg? 3 : 4,50 = 5 : x, quindi x = 4,50 × 5 / 3 = 7,50 €. Funziona per ricette, scale di una mappa, consumi e prezzi al chilo.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si chiamano i termini di una proporzione?</summary><div><p>a e d sono gli estremi, b e c sono i medi. a e c sono gli antecedenti, b e d i conseguenti.</p></div></details>
+<details><summary>E se la proporzione è inversa?</summary><div><p>Quando una grandezza cresce e l’altra cala, come operai e giorni di lavoro, si moltiplicano tra loro le coppie: 4 operai × 6 giorni = 3 operai × x giorni, quindi x = 8.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

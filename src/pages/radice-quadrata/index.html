@@ -1,0 +1,65 @@
+<!--meta {
+  "title": "Radice quadrata online: calcolo e forma semplificata",
+  "description": "Calcola la radice quadrata, cubica o di qualsiasi indice di un numero, con molti decimali, la verifica e la forma semplificata del radicale.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Radice quadrata",
+      "/radice-quadrata/"
+    ]
+  ],
+  "app": "Calcolo radice quadrata",
+  "appCat": "EducationalApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/mate.js"
+  ],
+  "related": [
+    "proporzioni",
+    "percentuale",
+    "media"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo radice quadrata</h1>
+<p class="lead">Scrivi un numero e ti calcolo la radice quadrata. Puoi cambiare l’indice per la radice cubica o di qualsiasi grado, e ti mostro anche la forma semplificata.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="mate" data-mode="radice" aria-label="Calcolo radice quadrata">
+  <form class="calc-in" id="f" novalidate>
+    <div><label class="lbl" for="n">Numero</label><div class="fld"><input id="n" inputmode="decimal" value="72"></div></div>
+    <div><label class="lbl" for="k">Indice</label><div class="fld sm"><select id="k"><option value="2">2, radice quadrata</option><option value="3">3, radice cubica</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>La radice quadrata di un numero è il valore che, moltiplicato per se stesso, dà quel numero. √49 = 7 perché 7 × 7 = 49. Se il numero non è un quadrato perfetto la radice ha infiniti decimali, per esempio √2 = 1,41421356…</p></div>
+<h2 id="semplificare">Come semplificare una radice</h2>
+<p>Scomponi il numero e porta fuori i quadrati perfetti. √72 = √(36 × 2) = 6√2. Il calcolatore lo fa da solo per i numeri interi.</p>
+<h2 id="quadrati">Quadrati perfetti da 1 a 20</h2>
+<div class="tw"><table><thead><tr><th>n</th><th>n²</th><th>n</th><th>n²</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>11</td><td>121</td></tr><tr><td>2</td><td>4</td><td>12</td><td>144</td></tr><tr><td>3</td><td>9</td><td>13</td><td>169</td></tr><tr><td>4</td><td>16</td><td>14</td><td>196</td></tr><tr><td>5</td><td>25</td><td>15</td><td>225</td></tr><tr><td>6</td><td>36</td><td>16</td><td>256</td></tr><tr><td>7</td><td>49</td><td>17</td><td>289</td></tr><tr><td>8</td><td>64</td><td>18</td><td>324</td></tr><tr><td>9</td><td>81</td><td>19</td><td>361</td></tr><tr><td>10</td><td>100</td><td>20</td><td>400</td></tr>
+</tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto fa la radice quadrata di 2?</summary><div><p>Circa 1,41421356. È un numero irrazionale: i decimali non finiscono e non si ripetono.</p></div></details>
+<details><summary>Esiste la radice quadrata di un numero negativo?</summary><div><p>Non tra i numeri reali. Esiste tra i numeri complessi: √−1 = i. La radice cubica di un numero negativo invece esiste: ∛−8 = −2.</p></div></details>
+<details><summary>Come si fa la radice quadrata con la calcolatrice del telefono?</summary><div><p>Gira il telefono in orizzontale per la calcolatrice scientifica e usa il tasto √.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>
