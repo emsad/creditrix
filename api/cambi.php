@@ -7,9 +7,10 @@ header('X-Robots-Tag: noindex');
 $cache = sys_get_temp_dir() . '/creditrix-bce.json';
 if (is_file($cache) && time() - filemtime($cache) < 10800) { readfile($cache); exit; }
 $ch = curl_init('https://data-api.ecb.europa.eu/service/data/EXR/D..EUR.SP00.A?lastNObservations=1&format=jsondata');
-curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_USERAGENT => 'creditrix.it', CURLOPT_HTTPHEADER => ['Accept: application/json']]);
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_USERAGENT => 'creditrix.it']);
 $body = curl_exec($ch);
 $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$why = 'api ' . $code . ' ' . curl_error($ch);
 curl_close($ch);
 $out = null;
 $j = ($body && $code === 200) ? json_decode($body, true) : null;
@@ -28,6 +29,16 @@ if ($j && isset($j['structure']['dimensions']['series'][1]['values'], $j['struct
   foreach ($rows as $r) if ($r[1] === $max) $rates[$r[0]] = $r[2];
   if (count($rates) > 10) { ksort($rates); $out = json_encode(['date' => $max, 'base' => 'EUR', 'rates' => $rates]); @file_put_contents($cache, $out, LOCK_EX); }
 }
+if (!$out) {
+  $ch = curl_init('https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml');
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_USERAGENT => 'creditrix.it']);
+  $xml = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $why .= ' / xml ' . $code . ' ' . curl_error($ch); curl_close($ch);
+  if ($xml && $code === 200 && preg_match("/time=['\"](\d{4}-\d{2}-\d{2})['\"]/", $xml, $d) && preg_match_all("/currency=['\"]([A-Z]{3})['\"]\s+rate=['\"]([0-9.]+)['\"]/", $xml, $m)) {
+    $rates = [];
+    foreach ($m[1] as $i => $c) $rates[$c] = (float)$m[2][$i];
+    ksort($rates); $out = json_encode(['date' => $d[1], 'base' => 'EUR', 'rates' => $rates]); @file_put_contents($cache, $out, LOCK_EX);
+  }
+}
 if (!$out && is_file($cache)) { readfile($cache); exit; }
-if (!$out) { http_response_code(502); echo json_encode(['error' => 'bce']); exit; }
+if (!$out) { http_response_code(502); echo json_encode(['error' => 'bce', 'why' => $why]); exit; }
 echo $out;
