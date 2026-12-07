@@ -265,13 +265,27 @@ function catItems(key) {
   const ord = g ? g.k : [];
   return live.sort((x, y) => (ord.indexOf(x.key) + 1 || 99) - (ord.indexOf(y.key) + 1 || 99));
 }
-/* Griglia di card a dimensione uguale; per chiudere le righe alcune card diventano larghe (2 colonne) */
+/* Griglia "bento" a 4 colonne: card uguali, la più usata larga in alto a sinistra,
+   la seconda larga in basso a destra, la terza (se serve) larga al centro. */
 function toolGrid(items) {
-  const n = items.length, w4 = (4 - n % 4) % 4, w3 = (3 - n % 3) % 3, w2 = n % 2;
-  return `<ul class="band-g">${items.map((c, j) => {
-    const cls = ['tcard', j === 0 ? 'top' : '', j < w4 ? 'w4' : '', j < w3 ? 'w3' : '', j < w2 ? 'w2' : ''].filter(Boolean).join(' ');
-    return `<li class="${cls.replace('tcard', 'tli')}"><a class="${cls}" href="${c.url}">${j === 0 ? '<span class="badge">Il più usato</span>' : ''}<span class="tic">${IC[c.key] || ''}</span><span class="ttx"><b>${c.short}</b><small>${c.desc}</small></span>${c.ex && (j < w4 || j < w3 || j < w2) ? `<span class="tex">${c.ex}</span>` : ''}<span class="tgo" aria-hidden="true">→</span></a></li>`;
-  }).join('')}</ul>`;
+  const n = items.length, w = Math.min((4 - n % 4) % 4, n), R = Math.ceil((n + w) / 4);
+  const cells = Array.from({ length: R }, () => Array(4).fill(null));
+  const put = (j, r, c) => { cells[r][c] = { j, wide: true }; cells[r][c + 1] = 'x'; };
+  if (w >= 1) put(0, 0, 0);
+  if (w >= 2) put(1, R - 1, 2);
+  if (w >= 3) R > 2 ? put(2, 1, 1) : put(2, R - 1, 0);
+  let next = w;
+  const order = [];
+  for (const row of cells) for (let c = 0; c < 4; c++) {
+    if (row[c] === 'x') continue;
+    if (row[c]) order.push(row[c]); else if (next < n) order.push({ j: next++, wide: false });
+  }
+  if (!w) order.unshift(...[]); // nessuna card larga: ordine naturale
+  const card = ({ j, wide }) => {
+    const c = items[j], top = j === 0;
+    return `<li class="tli${wide ? ' wide' : ''}${top ? ' top' : ''}"><a class="tcard${top ? ' top' : ''}${wide ? ' wide' : ''}" href="${c.url}">${top ? '<span class="badge">Il più usato</span>' : ''}<span class="tmain"><span class="tic">${IC[c.key] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex">${wide ? '<span class="tex-k">Esempio</span>' : ''}<span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta || 'Calcola ora'}<i aria-hidden="true">→</i></span></a></li>`;
+  };
+  return `<ul class="band-g">${order.map(card).join('')}</ul>`;
 }
 /* Mappa delle aree (desktop): bollo al centro, 9 card collegate da raggi curvi. Su mobile lista. */
 const HUB_POS = { fisco: [175, 125], lavoro: [480, 68], risparmio: [800, 92], auto: [1050, 250], date: [1015, 520], matematica: [770, 688], pdf: [440, 680], testo: [150, 560], sorteggi: [128, 335] };
