@@ -791,3 +791,8 @@ a.promo-alt{font-size:15px;font-weight:600}
 .vr{display:grid;gap:4px;padding:14px 16px;border-radius:12px;font-size:15px;margin:4px 0 0;max-width:none;width:100%}
 .vr.ok{background:#e8f7ee;color:#0a5a2c}.vr.ko{background:#fdecea;color:#8a1c12}
 .vr span{font-weight:600}.vr small{opacity:.85}
+
+/* Spazi annuncio AdSense: altezza riservata per evitare salti di layout (CLS) */
+.adx{margin:32px 0;min-height:280px;text-align:center}
+.adx-l{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+@media (min-width:821px){.adx{min-height:250px}}

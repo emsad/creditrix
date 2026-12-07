@@ -216,6 +216,17 @@ function render(body, p) {
   return body.replace(/\{\{side\}\}/g, () => side(p, body));
 }
 
+/* AdSense: client vuoto = niente; client pieno = meta di verifica + ads.txt; ads true + id slot = annunci (solo dopo approvazione e CMP attiva) */
+const AD = site.adsense || {};
+function adSlot(name) {
+  const id = AD.ads && AD.client && AD.slots && AD.slots[name];
+  if (!id) return '';
+  return `<div class="adx noprint" data-ad="${name}"><span class="adx-l">Pubblicità</span><ins class="adsbygoogle" style="display:block" data-ad-client="${AD.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>`;
+}
+function withAds(html, p) {
+  if (!p.app) return html;
+  return html.replace('<div class="page">', () => adSlot('calc') + '<div class="page">').replace('<h2 id="faq">', () => adSlot('faq') + '<h2 id="faq">');
+}
 function page(p) {
   const canon = site.url + p.url;
   const robots = p.index === false ? '<meta name="robots" content="noindex,follow">' : '';
@@ -230,6 +241,8 @@ function page(p) {
 ${p.url === '/404.html' ? '' : `<link rel="canonical" href="${canon}">`}
 ${robots}
 <meta name="theme-color" content="#ffffff">
+${AD.client ? `<meta name="google-adsense-account" content="${AD.client}">` : ''}
+${AD.ads && AD.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD.client}" crossorigin="anonymous"></script>` : ''}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="creditrix.it">
@@ -250,7 +263,7 @@ ${schema(p)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="icg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#2438ff"/><stop offset="1" stop-color="#6b86ff"/></linearGradient></defs></svg>
 ${header(p)}
 <main id="main"><div class="wrap">
-${render(p.body, p).replace('{{crumbs}}', crumbs(p))}
+${withAds(render(p.body, p).replace('{{crumbs}}', crumbs(p)), p)}
 </div></main>
 ${footer()}
 <script type="application/json" id="calcs">${JSON.stringify(calcs)}</script>
@@ -279,6 +292,7 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(p => `  <url><loc>${site.url}${p.url}</loc><lastmod>${p.updated}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+if (AD.client) writeFileSync(join(OUT, 'ads.txt'), `google.com, ${AD.client.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Creato dist/ con ${pages.length} pagine, ${urls.length} in sitemap.`);
 
