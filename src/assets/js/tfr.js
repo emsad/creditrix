@@ -138,7 +138,7 @@
     if (aOut) nt.push('Un anticipo cade fuori dal periodo di lavoro e non l’ho considerato.');
     if (P) nt.push('Le quote versate al fondo pensione non sono nel netto: le paga il fondo, con la sua tassazione.');
     $('#notes').textContent = nt.join(' ');
-    $('#tbl').innerHTML = rows.map(function (r) {
+    if ($('#tbl')) $('#tbl').innerHTML = rows.map(function (r) {
       return '<tr><td>' + r[0] + '</td><td class="r">' + r[1] + '</td><td class="r"><input class="ry' + (ralY[r[0]] !== undefined ? ' set' : '') + '" data-y="' + r[0] + '" inputmode="decimal" aria-label="RAL ' + r[0] + '" value="' + C.num(r[2], 0) + '"></td><td class="r">' + (r[0] >= fp ? 'fondo pens.' : C.eur(r[3])) + '</td><td class="r">' + C.num(r[4], 3) + '%</td><td class="r">' + C.eur(r[5]) + '</td><td class="r">' + C.eur(r[6]) + (r[7] ? '<br><span class="small muted">anticipo −' + C.eur(r[7]) + '</span>' : '') + '</td></tr>';
     }).join('');
     C.next('Il TFR spetta alla fine del rapporto. Se arriva in ritardo puoi chiedere gli interessi legali da quando era dovuto.', [
@@ -157,7 +157,7 @@
   $('#ant').addEventListener('click', function (e) { if (e.target.classList.contains('del')) { e.target.parentNode.remove(); calc(); } });
   $('#ant-add').addEventListener('click', function () { addAnt(Math.min(+$('#ey').value, CUR_Y)); calc(); var v = document.querySelectorAll('#ant .av'); v[v.length - 1].focus(); });
   /* RAL anno per anno: ricalcolo quando esci dal campo, per non perdere il cursore mentre scrivi */
-  $('#tbl').addEventListener('change', function (e) {
+  if ($('#tbl')) $('#tbl').addEventListener('change', function (e) {
     if (!e.target.classList.contains('ry')) return;
     var v = C.parse(e.target.value), y = +e.target.dataset.y;
     if (e.target.value.trim() === '') delete ralY[y]; else if (isFinite(v) && v > 0) ralY[y] = v;

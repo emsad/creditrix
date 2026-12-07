@@ -69,7 +69,17 @@
     } catch (e) {}
   }
   var sh = document.getElementById('sh');
-  if (sh) copyBtn(sh, function () { return location.href; });
+  if (sh) copyBtn(sh, function () { return location.href.replace('/embed/', '/'); });
+  /* Widget incorporato in un altro sito: comunica l'altezza alla pagina che lo ospita */
+  if (document.body.classList.contains('is-embed') && window.parent !== window) {
+    var lastH = 0;
+    var sendH = function () { var h = Math.ceil(document.documentElement.scrollHeight); if (h !== lastH) { lastH = h; window.parent.postMessage({ crxH: h, crx: location.pathname }, '*'); } };
+    if (window.ResizeObserver) new ResizeObserver(sendH).observe(document.body);
+    window.addEventListener('load', sendH); sendH();
+  }
+  /* Codice per incorporare il calcolatore (pagina principale) */
+  var emb = document.getElementById('embcode');
+  if (emb) { var embb = document.getElementById('embcp'); if (embb) copyBtn(embb, function () { if (window.umami) umami.track('embed-copiato', { da: location.pathname }); return emb.value; }); emb.addEventListener('focus', function () { emb.select(); }); }
   var pr = document.getElementById('pr');
   if (pr) pr.addEventListener('click', function () { window.print(); });
 

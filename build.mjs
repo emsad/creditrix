@@ -76,7 +76,7 @@ function footer() {
 <div class="top">
 <div class="brand"><a class="logo" href="/">${LOGO}creditrix</a><p>Oltre 60 calcolatori e strumenti gratuiti per fisco, lavoro, soldi e tutti i giorni, con formule verificate su fonti ufficiali.</p></div>
 ${cats}
-<div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti gli strumenti</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
+<div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti gli strumenti</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/incorpora/">Calcolatori per il tuo sito</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
 <div><h2>Legale</h2><ul><li><a href="/note-legali/">Note legali</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li></ul></div>
 </div>
 <div class="id"><p>© ${site.year} ${site.owner} · P.IVA ${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
@@ -396,6 +396,51 @@ function promo(key, p) {
   p._promo = `<aside class="promo noprint" data-promo="${key}" data-variant="${x.id}" aria-label="Servizi di ${site.owner}"><div class="promo-m" aria-hidden="true">FF</div><div class="promo-b"><span class="promo-k">${x.k}</span><p class="promo-t">${x.t}</p><p class="promo-d">${x.d}</p><div class="promo-a"><a class="promo-cta" href="${x.u}" rel="noopener" target="_blank">${x.cta}<i aria-hidden="true">→</i></a><a class="promo-alt" href="${x.au}" rel="noopener" target="_blank">${x.alt}</a></div></div><script type="application/json" class="promo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script></aside>`;
   return '';
 }
+/* Widget incorporabili: /embed/<pagina>/ mostra solo il calcolatore, da mettere in un iframe su altri siti con link di credito */
+const canEmbed = p => p.app && p.body.includes('{{trust}}') && !p.noembed && p.index !== false;
+const slugOf = p => p.url.replace(/^\/|\/$/g, '');
+function embedCode(p) {
+  const s = slugOf(p), id = 'crx-' + s;
+  return `<iframe id="${id}" src="${site.url}/embed/${s}/" title="${esc(p.app)}" loading="lazy" allow="clipboard-write" style="width:100%;max-width:760px;height:760px;border:0;border-radius:16px;display:block"></iframe>
+<p style="font-size:13px;margin:6px 0 0">Calcolatore gratuito: <a href="${site.url}${p.url}">${esc(p.app)}</a> di creditrix.it</p>
+<script>addEventListener('message',function(e){if(e.origin==='${site.url}'&&e.data&&e.data.crxH&&e.data.crx==='/embed/${s}/'){document.getElementById('${id}').style.height=e.data.crxH+'px'}})</script>`;
+}
+function embedBox(p) {
+  return `<section class="embx noprint" id="incorpora"><h2>Metti questo calcolatore sul tuo sito</h2><p>Hai un blog, il sito di uno studio o una pagina per i tuoi clienti? Copia il codice e incolla il calcolatore dove vuoi, gratis. Lo aggiorno io quando cambiano aliquote e regole, e i dati inseriti restano nel browser di chi lo usa.</p><textarea id="embcode" readonly rows="5" aria-label="Codice da incorporare">${esc(embedCode(p))}</textarea><div class="embx-a"><button class="btn" type="button" id="embcp">Copia il codice</button><a href="/embed/${slugOf(p)}/" target="_blank" rel="noopener">Vedi l’anteprima</a></div><p class="embx-n">Funziona su WordPress (blocco HTML personalizzato), Wix, Squarespace e su ogni sito che accetta codice HTML. Ti chiedo solo di lasciare il link sotto il calcolatore. Altri calcolatori nella pagina <a href="/incorpora/">Calcolatori per il tuo sito</a>.</p></section>`;
+}
+function embedPage(p) {
+  let pre = p.body.split('{{trust}}')[0].replace(/<div class="phead">[\s\S]*?<\/div>\s*/, '');
+  pre = render(pre, p);
+  const canon = site.url + p.url;
+  return `<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(p.app)} | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="${canon}">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=${site.version}">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+${pre}
+<p class="embf"><a href="${canon}" rel="noopener">${esc(p.app)}</a> · calcolatore gratuito di <a href="${site.url}/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=${site.version}" defer></script>
+${(p.scripts || []).map(s => `<script src="${s}?v=${site.version}" defer></script>`).join('\n')}
+</body>
+</html>
+`;
+}
+function embedList() {
+  return `<div class="embl">${pages.filter(canEmbed).sort((a, b) => a.app.localeCompare(b.app, 'it')).map(p => `<details class="embi"><summary><b>${esc(p.app)}</b><span>${esc((site.calculators.find(c => c.url === p.url) || {}).desc || '')}</span></summary><textarea readonly rows="5" aria-label="Codice per ${esc(p.app)}" onfocus="this.select()">${esc(embedCode(p))}</textarea><p><a href="/embed/${slugOf(p)}/" target="_blank" rel="noopener">Anteprima</a> · <a href="${p.url}">Pagina completa</a></p></details>`).join('\n')}</div>`;
+}
 function render(body, p) {
   body = body
     .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homehub\}\}/g, homehub)
@@ -407,6 +452,7 @@ function render(body, p) {
     .replace(/\{\{allcats\}\}/g, () => site.categories.map(c => { const g = catOf(c.key), n = catItems(c.key).length; return `<section class="allcat" id="${c.key}"><div class="band-h"><span class="band-ic">${g ? g.ic : ''}</span><div class="band-t"><h2><a href="${c.url}">${c.long}</a></h2><p>${n} strumenti gratuiti${g ? '. ' + g.d : ''}</p></div></div>\n${catList(c.key)}</section>`; }).join('\n'))
     .replace(/\{\{promo:([\w-]+)\}\}/g, (_, k) => promo(k, p))
     .replace(/\{\{trust\}\}/g, TRUST)
+    .replace(/\{\{embedlist\}\}/g, () => embedList())
     .replace(/\{\{copy\}\}/g, COPY)
     .replace(/\{\{bigfind\}\}/g, FIND('find bigfind', 'Cerca: IVA, TFR, interessi…'))
     .replace(/\{\{disclaimer\}\}/g, `<p class="disc">I risultati sono indicativi e non costituiscono consulenza fiscale o legale. Per il tuo caso specifico rivolgiti a un commercialista o a un consulente del lavoro.</p>`)
@@ -426,6 +472,7 @@ function withAds(html, p) {
   if (!p.app) return html;
   const g = !p._promo && promoGroup(p); if (g) promo(g, p);
   if (p._promo && !html.includes('<div class="page">')) console.warn('Promo non inserita, manca .page: ' + p.url);
+  if (canEmbed(p)) html = html.replace('</article>', () => embedBox(p) + '</article>');
   return html.replace('<div class="page">', () => amazonBox(p) + (p._promo || '') + adSlot('calc') + '<div class="page">').replace('<h2 id="faq">', () => adSlot('faq') + '<h2 id="faq">');
 }
 function page(p) {
@@ -487,6 +534,14 @@ for (const p of pages) {
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, page(p).replace(/\n{2,}/g, '\n'));
 }
+
+let nEmb = 0;
+for (const p of pages.filter(canEmbed)) {
+  const dest = join(OUT, 'embed', slugOf(p), 'index.html');
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, embedPage(p).replace(/\n{2,}/g, '\n')); nEmb++;
+}
+console.log(`Widget incorporabili: ${nEmb}`);
 
 const urls = pages.filter(p => p.index !== false && p.url !== '/404.html').sort((a, b) => a.url.localeCompare(b.url));
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
