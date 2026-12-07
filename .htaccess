@@ -18,6 +18,8 @@ RewriteRule ^(.*)$ https://creditrix.it/$1/ [L,R=301]
 
 # Vecchie pagine del sito precedente: aggiungere qui i 301 verso la pagina più vicina
 # RewriteRule ^vecchia-pagina/?$ /calcolatori/ [L,R=301]
+# Categoria Utility divisa in sei nuove aree (7/12/2026)
+RewriteRule ^utility/?$ /calcolatori/ [L,R=301]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
