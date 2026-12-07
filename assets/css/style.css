@@ -843,3 +843,7 @@ a.promo-alt{font-size:15px;font-weight:600}
 .chars button{aspect-ratio:1;border:1px solid var(--line2);background:#fff;border-radius:10px;font:500 22px var(--font);color:var(--ink);cursor:pointer}
 .chars button:hover{border-color:var(--blue);color:var(--blue)}
 .chars button.ok{background:var(--blue);color:#fff;border-color:var(--blue)}
+.line.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px;margin-bottom:8px}
+.line.mrow .btn{padding:0;justify-content:center;min-height:42px}
+.prop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.prop b{font-size:22px;text-align:center}
