@@ -356,6 +356,36 @@ function promoGroup(p) {
   const c = site.calculators.find(x => x.url === p.url); if (!c) return null;
   return Object.keys(PROMO_ON).find(g => PROMO_ON[g].includes(c.key)) || null;
 }
+/* Box Amazon (affiliazione): solo link di testo, nessun widget e nessun cookie su creditrix.it. Compare solo se site.json ha amazon.tag */
+const AMZ = {
+  tombola: { t: 'Giochi le feste dal vivo?', items: [
+    ['Tombola con cartelle', 'Cartellone, numeri e cartelle per tutta la famiglia', 'tombola cartelle'],
+    ['Tombola napoletana', 'La versione tradizionale con la smorfia', 'tombola napoletana'],
+    ['Giochi da tavolo per le feste', 'Per quando la tombola è finita', 'giochi da tavolo famiglia natale'] ] },
+  santa: { t: 'Ti serve un’idea per il regalo?', items: [
+    ['Idee regalo sotto 10 €', 'Pensierini per colleghi e amici', 'idee regalo sotto 10 euro'],
+    ['Idee regalo sotto 20 €', 'Per il budget classico del Secret Santa', 'idee regalo sotto 20 euro'],
+    ['Regali divertenti', 'Per far ridere tutti all’apertura', 'regali divertenti'] ] },
+  natale: { t: 'Ti manca ancora qualcosa per Natale?', items: [
+    ['Idee regalo di Natale', 'Le più cercate di questi giorni', 'idee regalo natale'],
+    ['Addobbi natalizi', 'Luci, palline e decorazioni', 'addobbi natalizi'],
+    ['Calendario dell’Avvento', 'Anche per adulti', 'calendario avvento'] ] },
+  capodanno: { t: 'Prepari la festa di Capodanno?', items: [
+    ['Addobbi per Capodanno', 'Festoni, palloncini e numeri del nuovo anno', 'addobbi capodanno 2027'],
+    ['Giochi di società', 'Per arrivare a mezzanotte', 'giochi di società adulti'],
+    ['Biancheria rossa', 'Per chi segue la tradizione', 'intimo rosso capodanno'] ] },
+  calendario: { t: 'Preferisci averlo su carta?', items: [
+    ['Agenda 2027', 'Giornaliera o settimanale', 'agenda 2027'],
+    ['Calendario da parete 2027', 'Per casa e ufficio', 'calendario parete 2027'],
+    ['Planner da scrivania', 'Per organizzare la settimana', 'planner settimanale'] ] }
+};
+const AMZ_ON = { tombola: 'tombola', santa: 'santa', sorteggio: 'santa', natale: 'natale', capodanno: 'capodanno', calendario: 'calendario' };
+function amazonBox(p) {
+  const tag = site.amazon && site.amazon.tag; if (!tag) return '';
+  const c = site.calculators.find(x => x.url === p.url); const g = c && AMZ[AMZ_ON[c.key]]; if (!g) return '';
+  const u = q => `https://www.amazon.it/s?k=${encodeURIComponent(q).replace(/%20/g, '+')}&tag=${tag}`;
+  return `<aside class="aff noprint" data-aff="amazon-${AMZ_ON[c.key]}" aria-label="Suggerimenti su Amazon"><p class="aff-t">${g.t}</p><div class="aff-l">${g.items.map(i => `<a class="aff-i" href="${u(i[2])}" rel="sponsored nofollow noopener" target="_blank"><b>${i[0]}</b><span>${i[1]}</span><i aria-hidden="true">Vedi su Amazon →</i></a>`).join('')}</div><p class="aff-d">Link affiliato. In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei, senza costi in più per te.</p></aside>`;
+}
 function promo(key, p) {
   const vs = PROMO[key]; if (!vs) throw new Error('Promo sconosciuta ' + key);
   const page = encodeURIComponent(p.url.replace(/\//g, '') || 'home');
@@ -396,7 +426,7 @@ function withAds(html, p) {
   if (!p.app) return html;
   const g = !p._promo && promoGroup(p); if (g) promo(g, p);
   if (p._promo && !html.includes('<div class="page">')) console.warn('Promo non inserita, manca .page: ' + p.url);
-  return html.replace('<div class="page">', () => (p._promo || '') + adSlot('calc') + '<div class="page">').replace('<h2 id="faq">', () => adSlot('faq') + '<h2 id="faq">');
+  return html.replace('<div class="page">', () => amazonBox(p) + (p._promo || '') + adSlot('calc') + '<div class="page">').replace('<h2 id="faq">', () => adSlot('faq') + '<h2 id="faq">');
 }
 function page(p) {
   const canon = site.url + p.url;

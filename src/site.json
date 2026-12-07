@@ -5,6 +5,7 @@
   "email": "info@creditrix.it",
   "year": "2026",
   "version": "43",
+  "amazon": { "tag": "" },
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,

@@ -285,5 +285,6 @@
   })();
   document.addEventListener('click', function (e) { var a = e.target.closest('.next-i'); if (a) track('e-adesso', { verso: a.getAttribute('href').split('?')[0], da: location.pathname }); }, true);
 
+  document.addEventListener('click', function (e) { var a = e.target.closest('.aff a'); if (a) track('affiliato', { box: a.closest('.aff').getAttribute('data-aff'), voce: a.querySelector('b').textContent, da: location.pathname }); }, true);
   window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll, next: next, q: q };
 })();
