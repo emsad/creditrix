@@ -1172,3 +1172,6 @@ a.promo-alt{font-size:15px;font-weight:600}
   .band-ic{width:52px;height:52px}
   .band h2{font-size:30px}
 }
+/* le CTA restano dentro il padding della card */
+.tgo{max-width:100%;white-space:normal;line-height:1.25;text-align:left}
+.tgo i{flex:none}
