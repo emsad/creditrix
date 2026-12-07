@@ -1,0 +1,61 @@
+<!--meta {
+  "title": "Numeri romani: convertitore online da numeri arabi e viceversa",
+  "description": "Converti numeri e date in numeri romani e i numeri romani in cifre. Con la tabella da 1 a 1000, gli anni e le regole per scriverli correttamente.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Numeri romani", "/numeri-romani/"]],
+  "app": "Convertitore numeri romani",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/romani.js"],
+  "related": ["percentuale", "eta", "giorni"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Convertitore numeri romani</h1>
+<p class="lead">Scrivi un numero, un numero romano o una data. Ti do subito la conversione e ti mostro come si scompone, così capisci perché si scrive in quel modo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-romani" aria-label="Convertitore numeri romani">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="q">Numero, numero romano o data</label>
+      <div class="fld"><input id="q" value="2026" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+      <p class="hint">Esempi: 1994, MCMXCIV, 15/06/2026. I numeri romani standard vanno da 1 a 3999.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>I numeri romani usano sette lettere: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Si sommano da sinistra a destra, ma un simbolo minore prima di uno maggiore si sottrae. Per esempio IV = 4, IX = 9, XL = 40, XC = 90, CD = 400 e CM = 900. Il 2026 si scrive MMXXVI.</p></div>
+<h2 id="regole">Le regole per scrivere i numeri romani</h2>
+<ol>
+<li><b>Somma.</b> I simboli uguali o decrescenti si sommano. VIII = 5 + 3 = 8.</li>
+<li><b>Sottrazione.</b> I, X e C messi prima di un simbolo più grande si sottraggono, ma solo nelle coppie IV, IX, XL, XC, CD e CM.</li>
+<li><b>Ripetizione.</b> I, X, C e M si ripetono al massimo tre volte di fila. V, L e D non si ripetono mai.</li>
+<li><b>Lo zero.</b> Non esiste. Per i numeri sopra il 3999 i Romani usavano una linea sopra la lettera, che moltiplica per mille.</li>
+</ol>
+<h2 id="tabella">Tabella dei numeri romani</h2>
+<div class="tw"><table><thead><tr><th>Numero</th><th>Romano</th></tr></thead><tbody><tr><td>1</td><td>I</td></tr><tr><td>2</td><td>II</td></tr><tr><td>3</td><td>III</td></tr><tr><td>4</td><td>IV</td></tr><tr><td>5</td><td>V</td></tr><tr><td>6</td><td>VI</td></tr><tr><td>7</td><td>VII</td></tr><tr><td>8</td><td>VIII</td></tr><tr><td>9</td><td>IX</td></tr><tr><td>10</td><td>X</td></tr><tr><td>11</td><td>XI</td></tr><tr><td>12</td><td>XII</td></tr><tr><td>13</td><td>XIII</td></tr><tr><td>14</td><td>XIV</td></tr><tr><td>15</td><td>XV</td></tr><tr><td>16</td><td>XVI</td></tr><tr><td>17</td><td>XVII</td></tr><tr><td>18</td><td>XVIII</td></tr><tr><td>19</td><td>XIX</td></tr><tr><td>20</td><td>XX</td></tr><tr><td>30</td><td>XXX</td></tr><tr><td>40</td><td>XL</td></tr><tr><td>50</td><td>L</td></tr><tr><td>60</td><td>LX</td></tr><tr><td>70</td><td>LXX</td></tr><tr><td>80</td><td>LXXX</td></tr><tr><td>90</td><td>XC</td></tr><tr><td>100</td><td>C</td></tr><tr><td>200</td><td>CC</td></tr><tr><td>400</td><td>CD</td></tr><tr><td>500</td><td>D</td></tr><tr><td>900</td><td>CM</td></tr><tr><td>1000</td><td>M</td></tr></tbody></table></div>
+<h2 id="anni">Gli anni in numeri romani</h2>
+<div class="tw"><table><thead><tr><th>Anno</th><th>Romano</th></tr></thead><tbody><tr><td>1900</td><td>MCM</td></tr><tr><td>1950</td><td>MCML</td></tr><tr><td>1980</td><td>MCMLXXX</td></tr><tr><td>1990</td><td>MCMXC</td></tr><tr><td>2000</td><td>MM</td></tr><tr><td>2010</td><td>MMX</td></tr><tr><td>2020</td><td>MMXX</td></tr><tr><td>2025</td><td>MMXXV</td></tr><tr><td>2026</td><td>MMXXVI</td></tr><tr><td>2027</td><td>MMXXVII</td></tr></tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si scrive 2026 in numeri romani?</summary><div><p>MMXXVI. MM sono 2000, XX sono 20 e VI è 6.</p></div></details>
+<details><summary>Come si scrive 4 in numeri romani, IV o IIII?</summary><div><p>La forma standard è IV. Sui quadranti degli orologi si trova spesso IIII per tradizione, ma nei testi e nelle date si usa IV.</p></div></details>
+<details><summary>Come si scrive una data in numeri romani?</summary><div><p>Si converte ogni parte separatamente. Il 15/06/2026 diventa XV.VI.MMXXVI. Nel calcolatore scrivi la data con le barre e la converto io.</p></div></details>
+<details><summary>Qual è il numero romano più grande?</summary><div><p>Con le regole standard è MMMCMXCIX, cioè 3999. Per numeri più grandi serviva la linea sopra le lettere.</p></div></details>
+<details><summary>Perché MCMXCIV è 1994?</summary><div><p>M = 1000, CM = 900, XC = 90 e IV = 4. La somma fa 1994.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

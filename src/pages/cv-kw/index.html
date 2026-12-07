@@ -1,0 +1,58 @@
+<!--meta {
+  "title": "Da CV a kW e da kW a CV: convertitore e tabella",
+  "description": "Converti cavalli vapore (CV) in kilowatt (kW) e viceversa. 1 CV = 0,7355 kW. Con la tabella delle potenze più comuni e la differenza tra CV e hp.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Da CV a kW", "/cv-kw/"]],
+  "app": "Convertitore CV kW",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/unita.js"],
+  "related": ["superbollo", "passaggio", "pollici"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Convertitore da CV a kW</h1>
+<p class="lead">Scrivi la potenza in cavalli o in kilowatt e la converto all’istante, anche in hp e in watt.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+<section class="calc" id="calc-unita" data-mode="cv" aria-label="Convertitore CV kW">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl">Converti</span>
+      <div class="seg" id="dir" role="group" aria-label="Direzione"><button type="button" data-v="ab" aria-pressed="true">Da CV a kW</button><button type="button" data-v="ba" aria-pressed="false">Da kW a CV</button></div>
+    </div>
+    <div>
+      <label class="lbl" for="v">Valore</label>
+      <div class="fld"><input id="v" inputmode="decimal" value="100"><span id="u">CV</span></div>
+    </div>
+    
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>1 CV vale 0,7355 kW e 1 kW vale 1,36 CV. Per passare dai CV ai kW moltiplica per 0,7355, per passare dai kW ai CV moltiplica per 1,36. Un’auto da 100 CV ha 73,5 kW.</p></div>
+<h2 id="formula">Come si convertono CV e kW</h2>
+<p class="formula">kW = CV × 0,7355 · CV = kW × 1,3596</p>
+<p>Il cavallo vapore metrico (CV) vale 735,49875 watt. Nel libretto di circolazione la potenza è in kW, alla voce P.2. Bollo, superbollo e passaggio di proprietà si calcolano sui kW.</p>
+<h2 id="tabella">Tabella da CV a kW</h2>
+<div class="tw"><table><thead><tr><th>CV</th><th>kW</th></tr></thead><tbody><tr><td>50 CV</td><td>36,8 kW</td></tr><tr><td>60 CV</td><td>44,1 kW</td></tr><tr><td>70 CV</td><td>51,5 kW</td></tr><tr><td>75 CV</td><td>55,2 kW</td></tr><tr><td>90 CV</td><td>66,2 kW</td></tr><tr><td>100 CV</td><td>73,5 kW</td></tr><tr><td>110 CV</td><td>80,9 kW</td></tr><tr><td>115 CV</td><td>84,6 kW</td></tr><tr><td>120 CV</td><td>88,3 kW</td></tr><tr><td>130 CV</td><td>95,6 kW</td></tr><tr><td>150 CV</td><td>110,3 kW</td></tr><tr><td>170 CV</td><td>125,0 kW</td></tr><tr><td>190 CV</td><td>139,7 kW</td></tr><tr><td>200 CV</td><td>147,1 kW</td></tr><tr><td>250 CV</td><td>183,9 kW</td></tr><tr><td>300 CV</td><td>220,6 kW</td></tr></tbody></table></div>
+<h2 id="tabella-kw">Tabella da kW a CV</h2>
+<div class="tw"><table><thead><tr><th>kW</th><th>CV</th></tr></thead><tbody><tr><td>44 kW</td><td>60 CV</td></tr><tr><td>51 kW</td><td>69 CV</td></tr><tr><td>55 kW</td><td>75 CV</td></tr><tr><td>66 kW</td><td>90 CV</td></tr><tr><td>74 kW</td><td>101 CV</td></tr><tr><td>81 kW</td><td>110 CV</td></tr><tr><td>85 kW</td><td>116 CV</td></tr><tr><td>96 kW</td><td>131 CV</td></tr><tr><td>110 kW</td><td>150 CV</td></tr><tr><td>125 kW</td><td>170 CV</td></tr><tr><td>150 kW</td><td>204 CV</td></tr><tr><td>185 kW</td><td>252 CV</td></tr></tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Che differenza c’è tra CV e hp?</summary><div><p>Il CV è il cavallo vapore metrico, 0,7355 kW. L’hp è il cavallo inglese, 0,7457 kW. 100 hp sono circa 101,4 CV.</p></div></details>
+<details><summary>Quanti kW sono 100 CV?</summary><div><p>73,5 kW.</p></div></details>
+<details><summary>Quanti CV sono 185 kW?</summary><div><p>Circa 251,5 CV. È la soglia oltre la quale si paga il <a href="/calcolo-superbollo/">superbollo</a>.</p></div></details>
+<details><summary>Dove trovo i kW della mia auto?</summary><div><p>Nel libretto di circolazione, alla voce P.2. Per le auto ibride può esserci anche la potenza del motore elettrico.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "33",
+  "version": "34",
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -419,6 +419,42 @@
       "desc": "Festività nazionali con il giorno della settimana e i patroni",
       "ex": "San Francesco 2027 → <em>lunedì 4 ottobre</em>",
       "kw": "giorni festivi festività 2026 2027 feste nazionali patrono pasqua ponti 4 ottobre"
+    },
+    {
+      "key": "romani",
+      "cta": "Converti",
+      "cat": "utility",
+      "live": true,
+      "url": "/numeri-romani/",
+      "name": "Convertitore numeri romani",
+      "short": "Numeri romani",
+      "desc": "Da numeri a romani e viceversa, anche le date",
+      "ex": "2026 → <em>MMXXVI</em>",
+      "kw": "numeri romani convertitore traduttore date anni tatuaggio tabella 1 100 1000 mcmxciv"
+    },
+    {
+      "key": "pollici",
+      "cta": "Converti",
+      "cat": "utility",
+      "live": true,
+      "url": "/pollici-in-cm/",
+      "name": "Pollici in cm",
+      "short": "Pollici in cm",
+      "desc": "Pollici e centimetri, con base e altezza delle TV",
+      "ex": "55 pollici → <em>139,7 cm</em>",
+      "kw": "pollici cm centimetri convertitore tv monitor schermo diagonale pollice inch"
+    },
+    {
+      "key": "cvkw",
+      "cta": "Converti",
+      "cat": "utility",
+      "live": true,
+      "url": "/cv-kw/",
+      "name": "Da CV a kW",
+      "short": "CV e kW",
+      "desc": "Cavalli vapore e kilowatt, anche hp",
+      "ex": "100 CV → <em>73,5 kW</em>",
+      "kw": "cv kw cavalli kilowatt convertitore potenza auto hp libretto"
     },
     {
       "key": "tombola",

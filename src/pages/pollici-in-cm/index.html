@@ -1,0 +1,59 @@
+<!--meta {
+  "title": "Pollici in cm: convertitore e tabella, anche per TV e monitor",
+  "description": "Converti pollici in centimetri e centimetri in pollici. 1 pollice = 2,54 cm. Con base e altezza degli schermi 16:9 per TV, monitor e smartphone.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Pollici in cm", "/pollici-in-cm/"]],
+  "app": "Convertitore pollici cm",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/unita.js"],
+  "related": ["cvkw", "romani", "percentuale"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Convertitore pollici in cm</h1>
+<p class="lead">Scrivi una misura in pollici o in centimetri e la converto all’istante. Per TV e monitor ti calcolo anche base e altezza dello schermo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+<section class="calc" id="calc-unita" data-mode="pollici" aria-label="Convertitore pollici cm">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl">Converti</span>
+      <div class="seg" id="dir" role="group" aria-label="Direzione"><button type="button" data-v="ab" aria-pressed="true">Da pollici a cm</button><button type="button" data-v="ba" aria-pressed="false">Da cm a pollici</button></div>
+    </div>
+    <div>
+      <label class="lbl" for="v">Valore</label>
+      <div class="fld"><input id="v" inputmode="decimal" value="55"><span id="u">pollici</span></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="tv" checked> È la diagonale di uno schermo 16:9</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Un pollice vale esattamente 2,54 cm. Per passare dai pollici ai centimetri moltiplica per 2,54, per tornare indietro dividi per 2,54. Una TV da 55 pollici ha una diagonale di 139,7 cm e uno schermo di circa 121,8 × 68,5 cm.</p></div>
+<h2 id="formula">Come si convertono i pollici in cm</h2>
+<p class="formula">cm = pollici × 2,54 · pollici = cm / 2,54</p>
+<p>Il valore è esatto per accordo internazionale dal 1959. Il simbolo del pollice è ″, per esempio 27″.</p>
+<h2 id="tabella">Tabella pollici in cm</h2>
+<div class="tw"><table><thead><tr><th>Pollici</th><th>Centimetri</th></tr></thead><tbody><tr><td>1″</td><td>2,54 cm</td></tr><tr><td>2″</td><td>5,08 cm</td></tr><tr><td>3″</td><td>7,62 cm</td></tr><tr><td>4″</td><td>10,16 cm</td></tr><tr><td>5″</td><td>12,70 cm</td></tr><tr><td>6″</td><td>15,24 cm</td></tr><tr><td>8″</td><td>20,32 cm</td></tr><tr><td>10″</td><td>25,40 cm</td></tr><tr><td>12″</td><td>30,48 cm</td></tr><tr><td>14″</td><td>35,56 cm</td></tr><tr><td>15″</td><td>38,10 cm</td></tr><tr><td>16″</td><td>40,64 cm</td></tr><tr><td>17″</td><td>43,18 cm</td></tr><tr><td>24″</td><td>60,96 cm</td></tr><tr><td>27″</td><td>68,58 cm</td></tr><tr><td>32″</td><td>81,28 cm</td></tr></tbody></table></div>
+<h2 id="tv">Pollici delle TV in cm</h2>
+<p>I pollici di una TV misurano la diagonale dello schermo, non la base. Per uno schermo 16:9 la base è la diagonale × 0,872 e l’altezza la diagonale × 0,49. Attiva l’opzione nel convertitore per vederle.</p>
+<div class="tw"><table><thead><tr><th>TV</th><th>Diagonale</th><th>Schermo (base × altezza)</th></tr></thead><tbody><tr><td>32″</td><td>81,3 cm</td><td>70,8 × 39,8 cm</td></tr><tr><td>40″</td><td>101,6 cm</td><td>88,6 × 49,8 cm</td></tr><tr><td>43″</td><td>109,2 cm</td><td>95,2 × 53,5 cm</td></tr><tr><td>50″</td><td>127,0 cm</td><td>110,7 × 62,3 cm</td></tr><tr><td>55″</td><td>139,7 cm</td><td>121,8 × 68,5 cm</td></tr><tr><td>65″</td><td>165,1 cm</td><td>143,9 × 80,9 cm</td></tr><tr><td>75″</td><td>190,5 cm</td><td>166,0 × 93,4 cm</td></tr><tr><td>85″</td><td>215,9 cm</td><td>188,2 × 105,8 cm</td></tr></tbody></table></div>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanti cm è un pollice?</summary><div><p>Esattamente 2,54 cm, cioè 25,4 mm.</p></div></details>
+<details><summary>Quanti cm sono 55 pollici?</summary><div><p>139,7 cm di diagonale. Per una TV 16:9 lo schermo misura circa 121,8 cm di base e 68,5 cm di altezza, senza la cornice.</p></div></details>
+<details><summary>Quanti pollici sono 1 metro?</summary><div><p>Circa 39,37 pollici.</p></div></details>
+<details><summary>Come si misurano i pollici di un cerchione o di un tubo?</summary><div><p>Per i cerchioni indicano il diametro del cerchio senza pneumatico. Per i tubi idraulici il pollice è una misura nominale e non corrisponde esattamente al diametro reale.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>
