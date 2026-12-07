@@ -1,0 +1,72 @@
+<!--meta {
+  "title": "Contatore caratteri e parole online, con e senza spazi",
+  "description": "Conta caratteri con e senza spazi, parole, frasi, paragrafi e tempo di lettura. Con i limiti per post, meta description e SMS.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Contatore caratteri",
+      "/contatore-caratteri/"
+    ]
+  ],
+  "app": "Contatore caratteri",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/testo.js"
+  ],
+  "related": [
+    "speciali",
+    "lorem",
+    "percentuale"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Contatore caratteri e parole</h1>
+<p class="lead">Incolla o scrivi il testo. Conto in tempo reale caratteri con e senza spazi, parole, frasi e paragrafi, e ti dico se rientri nei limiti di social, SEO e SMS.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="testo" data-mode="contatore" aria-label="Contatore caratteri">
+  <div class="calc-in">
+    <label class="lbl" for="txt">Il tuo testo</label>
+    <textarea id="txt" style="min-height:300px" placeholder="Scrivi o incolla qui il testo">Scrivi o incolla qui il tuo testo. Il conteggio si aggiorna mentre scrivi.</textarea>
+    <p class="hint">Il testo resta nel tuo browser, non lo invio da nessuna parte.</p>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Conteggio</span>
+    <div class="big" id="r-big">–</div>
+    
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il contatore conta ogni carattere, spazi e a capo compresi, e anche i caratteri senza spazi. Le parole sono gruppi di lettere o numeri separati da spazi o punteggiatura. Il tempo di lettura è calcolato a 200 parole al minuto.</p></div>
+<h2 id="limiti">Limiti di caratteri più comuni</h2>
+<div class="tw"><table><thead><tr><th>Dove</th><th>Limite</th></tr></thead><tbody>
+<tr><td>Post su X</td><td>280 caratteri</td></tr>
+<tr><td>SMS</td><td>160 caratteri, 153 per ogni parte se è più lungo</td></tr>
+<tr><td>Meta description per Google</td><td>circa 155 caratteri visibili</td></tr>
+<tr><td>Title per Google</td><td>circa 60 caratteri visibili</td></tr>
+<tr><td>Didascalia Instagram</td><td>2.200 caratteri</td></tr>
+<tr><td>Post LinkedIn</td><td>3.000 caratteri</td></tr>
+<tr><td>Bio Instagram</td><td>150 caratteri</td></tr>
+</tbody></table></div>
+<h2 id="cartella">Quanti caratteri ha una cartella?</h2>
+<p>Nell’editoria e nelle traduzioni una cartella standard è di 1.800 caratteri spazi inclusi, cioè 30 righe da 60 battute. Per sapere quante cartelle è il tuo testo dividi i caratteri per 1.800.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Gli spazi contano come caratteri?</summary><div><p>Sì, nel conteggio “caratteri” gli spazi e gli a capo contano. Per questo trovi anche il conteggio senza spazi.</p></div></details>
+<details><summary>Le emoji contano come un carattere?</summary><div><p>Qui contano come un carattere ciascuna. Alcuni social le contano come due, quindi tieni un piccolo margine.</p></div></details>
+<details><summary>Quante parole ci sono in una pagina?</summary><div><p>In una pagina Word con carattere 12 e interlinea singola ci sono circa 500 parole, con interlinea doppia circa 250.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

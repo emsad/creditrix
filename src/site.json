@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "37",
+  "version": "38",
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -563,6 +563,66 @@
       "desc": "Sorteggio del Babbo Natale segreto",
       "ex": "6 amici → <em>chi regala a chi</em>",
       "kw": "secret santa babbo natale segreto amico segreto sorteggio regali online"
+    },
+    {
+      "key": "contatore",
+      "cta": "Conta",
+      "cat": "utility",
+      "live": true,
+      "url": "/contatore-caratteri/",
+      "name": "Contatore caratteri e parole",
+      "short": "Contatore caratteri",
+      "desc": "Caratteri, parole, frasi e tempo di lettura",
+      "ex": "Un testo → <em>caratteri e parole</em>",
+      "kw": "contatore caratteri parole conta caratteri spazi online battute cartella"
+    },
+    {
+      "key": "speciali",
+      "cta": "Copia",
+      "cat": "utility",
+      "live": true,
+      "url": "/caratteri-speciali/",
+      "name": "Caratteri speciali",
+      "short": "Caratteri speciali",
+      "desc": "Simboli da copiare e codici Alt",
+      "ex": "È maiuscola → <em>Alt+0200</em>",
+      "kw": "caratteri speciali simboli copia incolla e maiuscola accentata chiocciola codici alt tastiera"
+    },
+    {
+      "key": "lorem",
+      "cta": "Genera",
+      "cat": "utility",
+      "live": true,
+      "url": "/lorem-ipsum/",
+      "name": "Generatore lorem ipsum",
+      "short": "Lorem ipsum",
+      "desc": "Testo segnaposto per i layout",
+      "ex": "3 paragrafi → <em>pronti da copiare</em>",
+      "kw": "lorem ipsum generatore testo segnaposto finto"
+    },
+    {
+      "key": "morse",
+      "cta": "Traduci",
+      "cat": "utility",
+      "live": true,
+      "url": "/codice-morse/",
+      "name": "Traduttore codice morse",
+      "short": "Codice morse",
+      "desc": "Da testo a morse e viceversa, con audio",
+      "ex": "SOS → <em>... --- ...</em>",
+      "kw": "codice morse traduttore alfabeto morse sos punti linee"
+    },
+    {
+      "key": "password",
+      "cta": "Genera",
+      "cat": "utility",
+      "live": true,
+      "url": "/generatore-password/",
+      "name": "Generatore di password",
+      "short": "Generatore password",
+      "desc": "Password sicure e casuali",
+      "ex": "16 caratteri → <em>fortissima</em>",
+      "kw": "generatore password sicura casuale online robustezza"
     },
     {
       "key": "tombola",

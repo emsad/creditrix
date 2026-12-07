@@ -1,0 +1,66 @@
+<!--meta {
+  "title": "Lorem ipsum: generatore di testo segnaposto",
+  "description": "Genera testo lorem ipsum per i tuoi layout: paragrafi, frasi o parole, anche in HTML con i tag p. Copia con un clic.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Lorem ipsum",
+      "/lorem-ipsum/"
+    ]
+  ],
+  "app": "Generatore lorem ipsum",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/testo.js"
+  ],
+  "related": [
+    "contatore",
+    "speciali",
+    "pdfmerge"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Generatore lorem ipsum</h1>
+<p class="lead">Scegli quanti paragrafi, frasi o parole ti servono e genero il testo segnaposto, pronto da copiare nel tuo layout.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="testo" data-mode="lorem" aria-label="Generatore lorem ipsum">
+  <form class="calc-in" id="f" novalidate>
+    <div><span class="lbl">Genera</span>
+    <div class="seg" id="kind" role="group" aria-label="Unità"><button type="button" data-v="p" aria-pressed="true">Paragrafi</button><button type="button" data-v="s" aria-pressed="false">Frasi</button><button type="button" data-v="w" aria-pressed="false">Parole</button></div></div>
+    <div><label class="lbl" for="n">Quanti</label><div class="fld sm"><input id="n" type="number" min="1" max="200" value="3" inputmode="numeric"></div></div>
+    <label class="chk"><input type="checkbox" id="st" checked> Inizia con “Lorem ipsum dolor sit amet”</label>
+    <label class="chk"><input type="checkbox" id="html"> Con i tag &lt;p&gt; per l’HTML</label>
+    <label class="lbl" for="out">Testo</label>
+    <textarea id="out" style="min-height:260px" readonly></textarea>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Generato</span>
+    <div class="big" id="r-big">–</div>
+    <p class="say">Premi Copia risultato e incolla il testo nel tuo layout.</p>
+    <button class="t-go" type="button" id="go">Rigenera</button>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il lorem ipsum è un testo finto in latino maccheronico usato da grafici e sviluppatori per riempire i layout prima di avere i testi veri. Lo uso anch’io da designer: fa vedere la forma della pagina senza distrarre con il significato.</p></div>
+<h2 id="origine">Da dove viene il lorem ipsum</h2>
+<p>Deriva da un brano del De finibus bonorum et malorum di Cicerone, del 45 avanti Cristo, tagliato e rimescolato. Si usa come testo segnaposto almeno dal Novecento ed è diventato lo standard con i programmi di impaginazione digitale.</p>
+<h2 id="quando">Quando usarlo e quando no</h2>
+<p>È utile nei primi mockup per valutare tipografia e spazi. Appena possibile conviene però usare testi reali, anche in bozza: le parole vere hanno lunghezze diverse e mostrano subito i problemi del layout.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Cosa significa lorem ipsum?</summary><div><p>Niente di preciso. “Lorem” è un pezzo di “dolorem”, dolore. Il testo è volutamente senza senso.</p></div></details>
+<details><summary>Posso usarlo gratis?</summary><div><p>Sì, è libero da diritti e lo puoi usare dove vuoi.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

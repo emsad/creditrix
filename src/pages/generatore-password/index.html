@@ -1,0 +1,72 @@
+<!--meta {
+  "title": "Generatore di password sicure online",
+  "description": "Genera password sicure e casuali: scegli lunghezza, lettere, numeri e simboli. Con la stima di robustezza. La password resta nel tuo browser.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Generatore password",
+      "/generatore-password/"
+    ]
+  ],
+  "app": "Generatore di password",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/testo.js"
+  ],
+  "related": [
+    "contatore",
+    "speciali",
+    "iban"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Generatore di password sicure</h1>
+<p class="lead">Scegli la lunghezza e i tipi di carattere e genero una password casuale con il generatore crittografico del browser. Non la vedo io e non arriva a nessun server.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="testo" data-mode="password" aria-label="Generatore di password">
+  <form class="calc-in" id="f" novalidate>
+    <div><label class="lbl" for="len">Lunghezza: <b id="lenv">16</b> caratteri</label><input id="len" type="range" min="8" max="64" value="16" style="width:100%"></div>
+    <label class="chk"><input type="checkbox" id="lo" checked> Lettere minuscole</label>
+    <label class="chk"><input type="checkbox" id="up" checked> Lettere maiuscole</label>
+    <label class="chk"><input type="checkbox" id="nu" checked> Numeri</label>
+    <label class="chk"><input type="checkbox" id="sy" checked> Simboli</label>
+    <label class="chk"><input type="checkbox" id="amb"> Evita caratteri simili, come l, 1, O e 0</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">La tua password</span>
+    <div class="big" id="r-big" style="font-size:clamp(20px,3.2vw,30px);word-break:break-all;font-family:ui-monospace,Menlo,monospace">–</div>
+    <div class="bar" style="height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;margin:10px 0"><i id="bar" style="display:block;height:100%;background:#fff;width:0"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <button class="t-go" type="button" id="go">Genera un’altra</button>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Una password sicura è lunga almeno 14-16 caratteri, casuale e diversa per ogni account. La lunghezza conta più dei simboli. Il modo più comodo per gestirle è un password manager.</p></div>
+<h2 id="sicura">Come genero la password</h2>
+<p>Uso il generatore crittografico del browser, crypto.getRandomValues, e mi assicuro che ci sia almeno un carattere di ogni tipo scelto. La password nasce sul tuo dispositivo e non passa da nessun server.</p>
+<h2 id="robustezza">Come leggo la robustezza</h2>
+<p>L’entropia misura quante combinazioni possibili esistono, in bit. Ogni bit in più raddoppia il lavoro per indovinarla. Il tempo che ti mostro ipotizza un attacco da 10 miliardi di tentativi al secondo, cioè un computer potente contro una password rubata.</p>
+<div class="tw"><table><thead><tr><th>Entropia</th><th>Robustezza</th></tr></thead><tbody>
+<tr><td>Meno di 50 bit</td><td>Debole</td></tr><tr><td>50-75 bit</td><td>Buona</td></tr><tr><td>75-100 bit</td><td>Forte</td></tr><tr><td>Oltre 100 bit</td><td>Fortissima</td></tr>
+</tbody></table></div>
+<h2 id="consigli">Consigli</h2>
+<ul><li>Non riusare mai la stessa password su più siti.</li><li>Attiva l’autenticazione a due fattori dove puoi.</li><li>Salva le password in un password manager, non in un file o su un foglio.</li></ul>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>È sicuro generare una password online?</summary><div><p>Qui sì, perché la password è generata nel tuo browser e non viene inviata. Puoi verificarlo staccando internet: il generatore funziona lo stesso.</p></div></details>
+<details><summary>Quanto deve essere lunga una password?</summary><div><p>Almeno 12 caratteri, meglio 16 o più per gli account importanti come email e banca.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

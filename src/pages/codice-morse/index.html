@@ -1,0 +1,73 @@
+<!--meta {
+  "title": "Codice morse: traduttore da testo a morse e viceversa, con audio",
+  "description": "Traduci testo in codice morse e codice morse in testo. Ascolta il suono e consulta l’alfabeto morse completo con lettere, numeri e punteggiatura.",
+  "section": "utility",
+  "crumbs": [
+    [
+      "Utility",
+      "/utility/"
+    ],
+    [
+      "Codice morse",
+      "/codice-morse/"
+    ]
+  ],
+  "app": "Traduttore codice morse",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-07",
+  "scripts": [
+    "/assets/js/testo.js"
+  ],
+  "related": [
+    "speciali",
+    "romani",
+    "contatore"
+  ]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Traduttore codice morse</h1>
+<p class="lead">Scrivi un testo e lo traduco in codice morse, oppure incolla punti e linee e lo traduco in lettere. Puoi anche ascoltarlo.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc caso" id="testo" data-mode="morse" aria-label="Traduttore codice morse">
+  <div class="calc-in">
+    <div><span class="lbl">Direzione</span>
+    <div class="seg" id="dir" role="group" aria-label="Direzione"><button type="button" data-v="tm" aria-pressed="true">Testo → Morse</button><button type="button" data-v="mt" aria-pressed="false">Morse → Testo</button></div></div>
+    <label class="lbl" for="in" id="lin">Testo</label>
+    <textarea id="in" style="min-height:140px" spellcheck="false">SOS ciao</textarea>
+    <label class="lbl" for="out" id="lout">Codice morse</label>
+    <textarea id="out" style="min-height:140px" readonly></textarea>
+    <p class="hint">Separo le lettere con uno spazio e le parole con una barra /.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Ascolta</span>
+    <div class="fld sm" style="background:#fff;border-radius:12px;margin:10px 0"><input id="wpm" type="number" min="5" max="40" value="18" inputmode="numeric" aria-label="Velocità in parole al minuto"><span>parole/min</span></div>
+    <button class="t-go" type="button" id="play">Ascolta</button>
+    <p class="say">Il suono è a 650 Hz. Un punto dura un’unità, una linea tre, la pausa tra lettere tre unità e tra parole sette.</p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nel codice morse ogni lettera è una sequenza di punti e linee. SOS si scrive ... --- ... ed è il segnale di soccorso più famoso. Una linea dura tre volte un punto.</p></div>
+<h2 id="alfabeto">Alfabeto morse</h2>
+<div class="tw"><table><thead><tr><th>Lettera</th><th>Morse</th><th>Lettera</th><th>Morse</th></tr></thead><tbody>
+<tr><td>A</td><td>.-</td><td>N</td><td>-.</td></tr><tr><td>B</td><td>-...</td><td>O</td><td>---</td></tr><tr><td>C</td><td>-.-.</td><td>P</td><td>.--.</td></tr><tr><td>D</td><td>-..</td><td>Q</td><td>--.-</td></tr><tr><td>E</td><td>.</td><td>R</td><td>.-.</td></tr><tr><td>F</td><td>..-.</td><td>S</td><td>...</td></tr><tr><td>G</td><td>--.</td><td>T</td><td>-</td></tr><tr><td>H</td><td>....</td><td>U</td><td>..-</td></tr><tr><td>I</td><td>..</td><td>V</td><td>...-</td></tr><tr><td>J</td><td>.---</td><td>W</td><td>.--</td></tr><tr><td>K</td><td>-.-</td><td>X</td><td>-..-</td></tr><tr><td>L</td><td>.-..</td><td>Y</td><td>-.--</td></tr><tr><td>M</td><td>--</td><td>Z</td><td>--..</td></tr>
+</tbody></table></div>
+<h2 id="numeri">Numeri in morse</h2>
+<div class="tw"><table><thead><tr><th>Numero</th><th>Morse</th><th>Numero</th><th>Morse</th></tr></thead><tbody>
+<tr><td>1</td><td>.----</td><td>6</td><td>-....</td></tr><tr><td>2</td><td>..---</td><td>7</td><td>--...</td></tr><tr><td>3</td><td>...--</td><td>8</td><td>---..</td></tr><tr><td>4</td><td>....-</td><td>9</td><td>----.</td></tr><tr><td>5</td><td>.....</td><td>0</td><td>-----</td></tr>
+</tbody></table></div>
+<h2 id="storia">Un po’ di storia</h2>
+<p>Il codice nasce negli anni Quaranta dell’Ottocento con il telegrafo di Samuel Morse e Alfred Vail. La versione usata oggi è il codice morse internazionale, standardizzato dall’ITU. I radioamatori lo usano ancora.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si scrive SOS in morse?</summary><div><p>... --- ..., tre punti, tre linee, tre punti, senza pause tra le lettere quando lo si trasmette.</p></div></details>
+<details><summary>Come si scrivono le lettere accentate?</summary><div><p>Il morse internazionale ha codici solo per É e À. Le altre lettere accentate le traduco come la lettera senza accento.</p></div></details>
+</div>
+<p class="small muted">Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>
