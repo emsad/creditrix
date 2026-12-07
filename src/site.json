@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "30",
+  "version": "31",
   "adsense": {
     "client": "",
     "ads": false,
@@ -227,6 +227,18 @@
       "desc": "IMU dalla rendita catastale, con acconto, saldo e riduzioni",
       "ex": "Seconda casa, rendita 800 €, 1,06% → <em>1.424,64 €</em>",
       "kw": "imu seconda casa rendita catastale acconto saldo giugno dicembre aliquota comune f24 3918 3912 comodato canone concordato terreni aree fabbricabili capannone"
+    },
+    {
+      "key": "passaggio",
+      "cta": "Calcola il passaggio",
+      "cat": "fisco",
+      "live": true,
+      "url": "/costo-passaggio-di-proprieta/",
+      "name": "Costo passaggio di proprietà 2026",
+      "short": "Passaggio di proprietà",
+      "desc": "IPT per kW e Provincia, emolumenti ACI e bolli",
+      "ex": "100 kW, maggiorazione 30% → <em>557,75 €</em>",
+      "kw": "passaggio di proprietà auto moto costo ipt imposta provinciale trascrizione kw cv provincia aci pra bolli auto usata quanto costa"
     },
     {
       "key": "superbollo",

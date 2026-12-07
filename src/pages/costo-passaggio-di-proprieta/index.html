@@ -1,0 +1,99 @@
+<!--meta {
+  "title": "Costo passaggio di proprietà auto 2026: calcolo con IPT per kW",
+  "description": "Calcola quanto costa il passaggio di proprietà di un’auto nel 2026: IPT in base ai kW e alla Provincia, emolumenti ACI, bolli e diritti. Con e senza agenzia.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Costo passaggio di proprietà", "/costo-passaggio-di-proprieta/"]],
+  "app": "Calcolo costo passaggio di proprietà",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/passaggio.js"],
+  "related": ["superbollo", "iban", "percentuale"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Costo passaggio di proprietà auto 2026</h1>
+<p class="lead">Scrivi la potenza dell’auto e la maggiorazione della tua Provincia. Ti dico quanto costa il passaggio di proprietà, voce per voce, con l’IPT e tutti i costi fissi del PRA e della Motorizzazione.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-passaggio" aria-label="Calcolo costo passaggio di proprietà">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl">Potenza</span>
+      <div class="seg" id="unit" role="group" aria-label="Unità di misura"><button type="button" data-v="kw" aria-pressed="true">kW</button><button type="button" data-v="cv" aria-pressed="false">CV</button></div>
+    </div>
+    <div>
+      <label class="lbl" for="pot">Potenza del motore</label>
+      <div class="fld"><input id="pot" inputmode="decimal" value="100"><span id="u">kW</span></div>
+      <p class="hint">La trovi nel libretto di circolazione, alla voce P.2.</p>
+    </div>
+    <div>
+      <label class="lbl" for="mag">Maggiorazione IPT della Provincia</label>
+      <div class="fld"><select id="mag">
+        <option value="30" selected>30% (la più diffusa)</option>
+        <option value="25">25%</option>
+        <option value="20">20%</option>
+        <option value="15">15%</option>
+        <option value="10">10%</option>
+        <option value="0">Nessuna</option>
+      </select></div>
+      <p class="hint">Conta la Provincia di residenza di chi compra. La maggior parte applica il 30%: se non la conosci lascia questo valore.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="ag"> Mi rivolgo a un’agenzia di pratiche auto</label>
+    <div id="p-fee" hidden>
+      <label class="lbl" for="fee">Compenso dell’agenzia</label>
+      <div class="fld sm"><input id="fee" inputmode="decimal" value="100"><span>€</span></div>
+      <p class="hint">Di solito tra 50 e 200 € più IVA. Chiedi un preventivo.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Costo totale</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il passaggio di proprietà costa l’IPT più 101,20 € di costi fissi. L’IPT è 150,81 € fino a 53 kW e 3,5119 € per ogni kW sopra i 53, più la maggiorazione della Provincia fino al 30%. Un’auto da 100 kW con la maggiorazione del 30% costa circa 558 € di passaggio, senza agenzia.</p></div>
+<h2 id="come">Come si calcola il costo</h2>
+<p class="formula">Costo = IPT + 101,20 € + eventuale agenzia</p>
+<ol>
+<li><b>IPT.</b> È l’imposta provinciale di trascrizione. Fino a 53 kW è fissa, 150,81 €. Oltre i 53 kW si paga 3,5119 € per ogni kW di potenza.</li>
+<li><b>Maggiorazione.</b> Ogni Provincia può aumentare l’IPT fino al 30%. Conta la Provincia dove risiede chi compra.</li>
+<li><b>Costi fissi.</b> 27 € di emolumenti ACI, 10,20 € di diritti della Motorizzazione, 32 € di bollo per l’istanza, 16 € di bollo per il nuovo Documento Unico e 16 € di bollo per l’autentica della firma.</li>
+</ol>
+<h2 id="tabella">Quanto costa in base ai kW</h2>
+<div class="tw"><table>
+<thead><tr><th>Potenza</th><th>IPT di base</th><th>IPT +30%</th><th>Totale +30%</th></tr></thead>
+<tbody>
+<tr><td>Fino a 53 kW</td><td>150,81 €</td><td>196,05 €</td><td>297,25 €</td></tr>
+<tr><td>70 kW (95 CV)</td><td>245,83 €</td><td>319,58 €</td><td>420,78 €</td></tr>
+<tr><td>85 kW (116 CV)</td><td>298,51 €</td><td>388,06 €</td><td>489,26 €</td></tr>
+<tr><td>100 kW (136 CV)</td><td>351,19 €</td><td>456,55 €</td><td>557,75 €</td></tr>
+<tr><td>130 kW (177 CV)</td><td>456,55 €</td><td>593,51 €</td><td>694,71 €</td></tr>
+<tr><td>150 kW (204 CV)</td><td>526,78 €</td><td>684,82 €</td><td>786,02 €</td></tr>
+</tbody></table></div>
+<p>I totali sono senza agenzia. Se ti rivolgi a un’agenzia aggiungi il suo compenso.</p>
+<h2 id="come-si-fa">Come si fa il passaggio</h2>
+<p>Venditore e compratore firmano l’atto di vendita e la firma del venditore va autenticata, in Comune, da un notaio o in uno Sportello Telematico dell’Automobilista, cioè un ufficio ACI, della Motorizzazione o un’agenzia abilitata. La trascrizione al PRA va chiesta entro 60 giorni dall’autentica. Allo sportello autentica, trascrizione e nuovo Documento Unico si fanno nella stessa pratica.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Chi paga il passaggio di proprietà?</summary><div><p>Per legge non c’è un obbligo preciso, ma di solito paga chi compra. Venditore e compratore possono mettersi d’accordo in modo diverso.</p></div></details>
+<details><summary>Quale Provincia conta per l’IPT?</summary><div><p>Quella di residenza di chi compra. La maggior parte delle Province applica la maggiorazione massima del 30%.</p></div></details>
+<details><summary>Quanto costa il passaggio senza agenzia?</summary><div><p>Solo l’IPT e i 101,20 € di costi fissi. Puoi fare la pratica direttamente in un ufficio ACI o della Motorizzazione, oppure in parte online con lo Sportello Online del PRA.</p></div></details>
+<details><summary>Le auto per persone con disabilità pagano l’IPT?</summary><div><p>No. I passaggi di veicoli adattati per persone con disabilità indicate dalla legge 449/1997 sono esenti dall’IPT. Restano i costi fissi.</p></div></details>
+<details><summary>Come passo dai CV ai kW?</summary><div><p>Moltiplica i CV per 0,7355. Per esempio 136 CV sono circa 100 kW. Nel calcolatore puoi scrivere la potenza nell’unità che preferisci.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://aci.gov.it/pratica-auto/normativa-ipt-ministero-delle-finanze-decreto-27-novembre-1998-n-435/" rel="noopener"><span><b>DM 27 novembre 1998, n. 435</b><span>tariffe IPT, 150,81 € e 3,5119 € per kW (ACI)</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446" rel="noopener"><span><b>D.Lgs. 15 dicembre 1997, n. 446</b><span>art. 56, imposta provinciale di trascrizione e maggiorazione fino al 30%</span></span></a></li>
+<li><a href="https://www.lautomobile.aci.it/attualita/passaggio-di-proprieta-auto-2026-quanto-costa-e-come-si-fa/" rel="noopener"><span><b>L’Automobile, ACI</b><span>costi fissi del passaggio di proprietà 2026</span></span></a></li>
+</ul>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
