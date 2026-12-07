@@ -867,38 +867,38 @@ a.promo-alt{font-size:15px;font-weight:600}
 .hero-v .demo:hover{transform:rotate(0) translateY(-4px)}
 @media (max-width:900px){.hero-v{padding:0 0 56px 24px;max-width:460px}.hero-v .demo{transform:none}}
 
-/* carosello aree, loop infinito morbido */
-.cz-sec{margin-top:80px}
-.cz-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 32px}
-.cz-head h2{margin:0}
-.cz-head p{margin:0;color:var(--mut)}
-.cz-wrap{margin:32px calc(50% - 50vw) 0;overflow:hidden;padding:24px 0 56px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
-.cz-track{list-style:none;margin:0;padding:0;display:flex;gap:24px;width:max-content;animation:czloop 90s linear infinite;will-change:transform}
-.cz-wrap:hover .cz-track,.cz-wrap:focus-within .cz-track{animation-play-state:paused}
-@keyframes czloop{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 12px),0,0)}}
-.cz-track li{margin:0;flex:none;width:clamp(260px,26vw,340px)}
-.cz{display:flex;flex-direction:column;height:100%;border-radius:var(--r3);background:#fff;box-shadow:var(--soft);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s cubic-bezier(.2,.7,.2,1)}
-.cz:hover{transform:translateY(-8px);color:var(--ink);box-shadow:0 2px 6px rgba(36,56,255,.05),0 40px 80px -30px rgba(36,56,200,.4)}
-.cz-img{position:relative;display:block;aspect-ratio:1/1;margin:10px 10px 0;border-radius:calc(var(--r3) - 8px);background:var(--grad);overflow:hidden}
-.cz-img::before,.cz-img::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
-.cz-img::before{width:80%;height:80%;right:-22%;top:-18%}
-.cz-img::after{width:56%;height:56%;left:-16%;bottom:-20%}
-.cz-big{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.95)}
-.cz-big svg{width:34%;height:34%;stroke-width:1.4}
-.cz-t{position:absolute;display:grid;place-items:center;width:23%;aspect-ratio:1;border-radius:20%;background:#fff;color:var(--blue);box-shadow:0 18px 30px -14px rgba(0,0,60,.55);animation:czfloat 6s ease-in-out infinite}
-.cz-t svg{width:58%;height:58%}
-.cz-t1{left:10%;top:12%}
-.cz-t2{right:10%;top:30%;animation-delay:-2s}
-.cz-t3{left:24%;bottom:10%;animation-delay:-4s}
-@keyframes czfloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
-.cz-b{display:flex;flex-direction:column;gap:6px;padding:22px 24px 26px}
-.cz-b b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.12}
-.cz-n{font-size:15px;color:var(--mut)}
-.cz-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:12px 20px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;box-shadow:0 12px 24px -14px rgba(36,56,255,.8)}
-.cz-go i{font-style:normal;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.cz:hover .cz-go i{transform:translateX(4px)}
-.cz .cz-t svg *{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:reduce){.cz-wrap{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cz-track{animation:none;padding:0 max(4vw,16px)}.cz-track li[aria-hidden]{display:none}.cz-t{animation:none}}
+/* mappa delle aree: bollo centrale e raggi (desktop), lista (mobile) */
+.hub-sec{margin-top:72px}
+.hub{position:relative;aspect-ratio:1200/760;max-width:1200px;margin:0 auto}
+.hub-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hub-p{fill:none;stroke:#2438ff;stroke-opacity:.32;stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;transition:stroke-opacity .5s,stroke-width .5s}
+.hub-dot{fill:var(--blue)}
+.hub-ring{fill:none;stroke:#2438ff;stroke-opacity:.08;stroke-width:1.5;transform-origin:600px 380px;animation:hubring 7s ease-in-out infinite}
+.hub-ring.r2{stroke-opacity:.05;animation-delay:-3.5s}
+@keyframes hubring{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
+.hub-c{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--grad);box-shadow:var(--glow),inset 0 0 0 10px rgba(255,255,255,.08);display:grid;place-items:center;text-align:center;color:#fff}
+.hub-c-in{display:grid;gap:8px;padding:0 14%}
+.hub-c b{font-size:clamp(22px,2.3vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+.hub-c small{font-size:14px;color:rgba(255,255,255,.8);line-height:1.35}
+.hub-k{position:absolute;transform:translate(-50%,-50%);display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;width:clamp(200px,19.5vw,240px);padding:14px 18px 14px 14px;border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 2px 6px rgba(36,56,255,.05),0 24px 50px -24px rgba(36,56,160,.3);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s cubic-bezier(.2,.7,.2,1)}
+.hub-k:hover{transform:translate(-50%,calc(-50% - 6px));color:var(--ink);box-shadow:0 2px 6px rgba(36,56,255,.06),0 36px 70px -26px rgba(36,56,200,.45)}
+.hub-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--grad);color:#fff;box-shadow:0 12px 22px -12px rgba(36,56,255,.75)}
+.hub-ic svg{width:24px;height:24px}
+.hub-k b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.hub-k small{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
+.hjump-m{display:none}
+.hjump-m h2{margin:0 0 6px}
+.hjump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.hjump a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:14px 18px 14px 14px;border-radius:20px;background:#f3f5fe;color:var(--ink);text-decoration:none;transition:background .4s}
+.hjump a:hover,.hjump a:active{background:#eaeefe;color:var(--ink)}
+.hj-ic{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--grad);color:#fff}
+.hj-ic svg{width:24px;height:24px}
+.hjump b{font-size:16px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.hjump small{grid-column:2;color:var(--mut);font-size:13.5px}
+.hjump i{grid-row:1/3;grid-column:3;font-style:normal;font-weight:700;color:var(--blue)}
+@media (max-width:1000px){.hub{display:none}.hjump-m{display:block}.hub-sec{margin-top:56px}}
+@media (max-width:600px){.hjump{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.hub-ring{animation:none}.hub-dot{display:none}}
 
 /* fasce */
 .bands{margin:88px calc(50% - 50vw) 0;display:grid;gap:max(2vw,12px)}

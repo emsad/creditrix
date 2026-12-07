@@ -273,15 +273,30 @@ function toolGrid(items) {
     return `<li class="${cls.replace('tcard', 'tli')}"><a class="${cls}" href="${c.url}">${j === 0 ? '<span class="badge">Il più usato</span>' : ''}<span class="tic">${IC[c.key] || ''}</span><span class="ttx"><b>${c.short}</b><small>${c.desc}</small></span>${c.ex && (j < w4 || j < w3 || j < w2) ? `<span class="tex">${c.ex}</span>` : ''}<span class="tgo" aria-hidden="true">→</span></a></li>`;
   }).join('')}</ul>`;
 }
-/* Carosello aree: due copie della stessa fila, scorre all'infinito */
-function homecarousel() {
-  const card = (g, hide) => {
-    const items = catItems(g.id), C = site.categories.find(c => c.key === g.id);
-    const mini = items.slice(0, 3).map((c, j) => `<span class="cz-t cz-t${j + 1}">${IC[c.key] || ''}</span>`).join('');
-    return `<li${hide ? ' aria-hidden="true"' : ''}><a class="cz" href="${C.url}"${hide ? ' tabindex="-1"' : ''}><span class="cz-img"><span class="cz-big">${g.ic}</span>${mini}</span><span class="cz-b"><b>${C.long}</b><span class="cz-n">${items.length} strumenti gratuiti</span><span class="cz-go">Esplora<i aria-hidden="true">→</i></span></span></a></li>`;
-  };
-  const row = hide => HOME.map(g => card(g, hide)).join('');
-  return `<div class="cz-wrap"><ul class="cz-track">${row(false)}${row(true)}</ul></div>`;
+/* Mappa delle aree (desktop): bollo al centro, 9 card collegate da raggi curvi. Su mobile lista. */
+const HUB_POS = { fisco: [175, 125], lavoro: [480, 68], risparmio: [800, 92], auto: [1050, 250], date: [1015, 520], matematica: [770, 688], pdf: [440, 680], testo: [150, 560], sorteggi: [128, 335] };
+function homehub() {
+  const W = 1200, H = 760, cx = 600, cy = 380;
+  const list = HOME.map((g, i) => {
+    const C = site.categories.find(c => c.key === g.id), n = catItems(g.id).length;
+    const [x, y] = HUB_POS[g.id], mx = (cx + x) / 2, my = (cy + y) / 2, dx = x - cx, dy = y - cy;
+    const k = (i % 2 ? .22 : -.22), qx = Math.round(mx - dy * k), qy = Math.round(my + dx * k);
+    return { g, C, n, i, x, y, d: `M${cx} ${cy}Q${qx} ${qy} ${x} ${y}` };
+  });
+  const lines = list.map(o => `<path id="hp${o.i}" class="hub-p hp${o.i}" d="${o.d}"/><circle class="hub-dot hd${o.i}" r="3.5"><animateMotion dur="${(5.5 + (o.i % 4) * .9).toFixed(1)}s" begin="${(-o.i * .7).toFixed(1)}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#hp${o.i}"/></animateMotion></circle>`).join('');
+  const cards = list.map(o => `<a class="hub-k hk${o.i}" href="${o.C.url}" style="left:${(o.x / W * 100).toFixed(2)}%;top:${(o.y / H * 100).toFixed(2)}%"><span class="hub-ic">${o.g.ic}</span><span><b>${o.C.long}</b><small>${o.n} strumenti</small></span></a>`).join('');
+  const hov = list.map(o => `.hub:has(.hk${o.i}:hover) .hp${o.i},.hub:has(.hk${o.i}:focus-visible) .hp${o.i}{stroke:var(--blue);stroke-opacity:1;stroke-width:2}`).join('');
+  const total = HOME.reduce((t, g) => t + catItems(g.id).length, 0);
+  return `<style>${hov}</style><div class="hub"><svg class="hub-l" viewBox="0 0 ${W} ${H}" aria-hidden="true"><circle class="hub-ring" cx="${cx}" cy="${cy}" r="150"/><circle class="hub-ring r2" cx="${cx}" cy="${cy}" r="205"/>${lines}</svg>
+<div class="hub-c"><span class="hub-c-in"><b>Cosa ti serve oggi?</b><small>${total} strumenti gratuiti in ${HOME.length} aree</small></span></div>
+${cards}</div>
+<div class="hjump-m"><h2>Cosa ti serve oggi?</h2><p class="muted">${total} strumenti gratuiti in ${HOME.length} aree. Scegli da dove partire.</p>${homejump()}</div>`;
+}
+function homejump() {
+  return `<nav class="hjump" aria-label="Aree">${HOME.map(g => {
+    const C = site.categories.find(c => c.key === g.id);
+    return `<a href="${C.url}"><span class="hj-ic">${g.ic}</span><b>${C.long}</b><small>${catItems(g.id).length} strumenti</small><i aria-hidden="true">→</i></a>`;
+  }).join('')}</nav>`;
 }
 function homesections() {
   return HOME.map((g, i) => {
@@ -316,7 +331,7 @@ function promo(key, p) {
 }
 function render(body, p) {
   body = body
-    .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homecarousel\}\}/g, homecarousel)
+    .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homehub\}\}/g, homehub)
     .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
     .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
     .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
