@@ -1,0 +1,86 @@
+<!--meta {
+  "title": "Calcolo superbollo 2026: quanto si paga con riduzioni dopo 5, 10 e 15 anni",
+  "description": "Calcola il superbollo auto: 20 € per ogni kW oltre 185, con le riduzioni al 60%, 30% e 15% dopo 5, 10 e 15 anni e l’esenzione dopo 20. Anche partendo dai CV.",
+  "section": "fisco",
+  "crumbs": [["Fisco", "/fisco/"], ["Calcolo superbollo", "/calcolo-superbollo/"]],
+  "app": "Calcolo superbollo",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/superbollo.js"],
+  "related": ["ravvedimento", "iva", "mora"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo superbollo 2026</h1>
+<p class="lead">Scrivi la potenza dell’auto in kW o in CV e l’anno di costruzione. Ti dico quanto superbollo paghi quest’anno, con la riduzione per l’età dell’auto, e da quando pagherai meno.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-superbollo" aria-label="Calcolo superbollo">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl">Potenza</span>
+      <div class="seg" id="unit" role="group" aria-label="Unità di misura"><button type="button" data-v="kw" aria-pressed="true">kW</button><button type="button" data-v="cv" aria-pressed="false">CV</button></div>
+    </div>
+    <div>
+      <label class="lbl" for="pot">Potenza del motore</label>
+      <div class="fld"><input id="pot" inputmode="decimal" value="250"><span id="u">kW</span></div>
+      <p class="hint">La trovi nel libretto di circolazione, alla voce P.2.</p>
+    </div>
+    <div class="row2">
+      <div><label class="lbl" for="anno">Anno di costruzione</label><div class="fld sm"><input id="anno" type="number" min="1950" max="2030" value="2022" inputmode="numeric"></div></div>
+      <div><label class="lbl" for="pay">Anno del pagamento</label><div class="fld sm"><input id="pay" type="number" min="1990" inputmode="numeric"></div></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Superbollo</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il superbollo si paga sulle auto con più di 185 kW, cioè circa 252 CV. Costa 20 € per ogni kW oltre 185. Dopo 5 anni dalla costruzione si paga il 60%, dopo 10 il 30%, dopo 15 il 15% e dopo 20 anni non si paga più. Un’auto nuova da 250 kW paga 65 × 20 = 1.300 € l’anno.</p></div>
+<h2 id="come">Come si calcola il superbollo</h2>
+<p class="formula">Superbollo = (kW − 185) × 20 € × quota per età</p>
+<div class="tw"><table>
+<thead><tr><th>Anni dalla costruzione</th><th>Quota</th><th>Per ogni kW oltre 185</th></tr></thead>
+<tbody>
+<tr><td>Fino a 5</td><td>100%</td><td>20,00 €</td></tr>
+<tr><td>Da 6 a 10</td><td>60%</td><td>12,00 €</td></tr>
+<tr><td>Da 11 a 15</td><td>30%</td><td>6,00 €</td></tr>
+<tr><td>Da 16 a 20</td><td>15%</td><td>3,00 €</td></tr>
+<tr><td>Oltre 20</td><td>0%</td><td>non si paga</td></tr>
+</tbody></table></div>
+<p>Gli anni si contano dal 1° gennaio dell’anno dopo quello di costruzione. Un’auto costruita nel 2020 compie i 5 anni il 31 dicembre 2025, quindi paga il 60% dal 2026.</p>
+<h3>Esempi</h3>
+<p>Un’auto da 300 kW costruita nel 2018, nel 2026 ha 8 anni. I kW in più sono 115 e la quota è il 60%, quindi 115 × 12 € = 1.380 €.</p>
+<p>Un’auto da 400 CV ha circa 294,2 kW. Se è nuova paga (294,2 − 185) × 20 € = circa 2.184 € l’anno.</p>
+
+<h2 id="pagamento">Come e quando si paga</h2>
+<p>Il superbollo è un’imposta dello Stato, separata dal bollo regionale. Si paga con il modello F24 Elide, codice tributo 3364, negli stessi tempi del bollo auto. Lo deve chi risulta proprietario al PRA alla scadenza del pagamento, oppure l’usufruttuario, chi ha comprato con patto di riservato dominio o chi ha l’auto in leasing.</p>
+<p>Se paghi in ritardo puoi rimediare con il ravvedimento operoso, pagando una sanzione ridotta e gli interessi.</p>
+
+<h2 id="cv-kw">Da CV a kW</h2>
+<p>1 CV vale 0,7355 kW. Per passare dai CV ai kW moltiplica per 0,7355, per passare dai kW ai CV dividi. La soglia di 185 kW corrisponde a circa 251,5 CV. Nel calcolatore puoi scrivere la potenza nell’unità che preferisci.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Da quanti CV si paga il superbollo?</summary><div><p>Da 186 kW in su, cioè circa 253 CV. Fino a 185 kW, circa 251 CV, non si paga.</p></div></details>
+<details><summary>Il superbollo è stato abolito?</summary><div><p>No. Nel 2026 il superbollo è in vigore con 20 € per ogni kW oltre 185. Se cambia, aggiorno subito questa pagina.</p></div></details>
+<details><summary>Dopo quanti anni non si paga più il superbollo?</summary><div><p>Dopo 20 anni dalla costruzione dell’auto, contati dal 1° gennaio dell’anno successivo a quello di costruzione.</p></div></details>
+<details><summary>Come si paga il superbollo?</summary><div><p>Con il modello F24 Elide e il codice tributo 3364, in banca, alla posta o con l’home banking.</p></div></details>
+</div>
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2011-07-06;98" rel="noopener"><span><b>DL 6 luglio 2011, n. 98</b><span>art. 23, comma 21, addizionale erariale sulla tassa automobilistica</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2011-12-06;201" rel="noopener"><span><b>DL 6 dicembre 2011, n. 201</b><span>art. 16, comma 1, soglia di 185 kW e 20 € per kW</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/portale/schede/pagamenti/addizionale-erariale-sulle-tasse-automobilistiche-c.d.-superbollo-/come-quando-e-quanto-versare" rel="noopener"><span><b>Agenzia delle Entrate</b><span>addizionale erariale della tassa automobilistica</span></span></a></li>
+</ul>
+<p class="small muted">Calcolo controllato il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
