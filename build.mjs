@@ -183,6 +183,21 @@ function homecats() {
       k.live ? `<li><a href="${k.url}">${k.name}</a></li>` : `<li><span>${k.name}</span></li>`).join('')}</ul></div>`;
   }).join('')}</div>`;
 }
+/* Box promozionale verso i miei servizi (nessun cookie: solo link con UTM, clic tracciato con Umami) */
+const PROMO = {
+  piva: {
+    k: 'Da chi ha fatto questo sito',
+    t: 'Hai una partita IVA? Il tuo sito dovrebbe portarti clienti.',
+    d: 'Sono Fabio Fregoni, web designer da 18 anni. Creo siti e landing page per professionisti e piccole aziende che vogliono più richieste, non solo una vetrina. Il check-up della tua comunicazione è gratuito.',
+    cta: 'Richiedi il check-up gratuito', u: 'https://fabiofregoni.com/analisi-gratuita/',
+    alt: 'Scopri i servizi', au: 'https://fabiofregoni.com/servizi/'
+  }
+};
+function promo(key, p) {
+  const x = PROMO[key]; if (!x) throw new Error('Promo sconosciuta ' + key);
+  const utm = u => `${u}?utm_source=creditrix&utm_medium=box&utm_campaign=${key}&utm_content=${encodeURIComponent(p.url.replace(/\//g, '') || 'home')}`;
+  return `<aside class="promo noprint" data-promo="${key}" aria-label="Servizi di ${site.owner}"><div class="promo-m" aria-hidden="true">FF</div><div class="promo-b"><span class="promo-k">${x.k}</span><p class="promo-t">${x.t}</p><p class="promo-d">${x.d}</p><div class="promo-a"><a class="promo-cta" href="${utm(x.u)}" rel="noopener" target="_blank">${x.cta}<i aria-hidden="true">→</i></a><a class="promo-alt" href="${utm(x.au)}" rel="noopener" target="_blank">${x.alt}</a></div></div></aside>`;
+}
 function render(body, p) {
   body = body
     .replace(/\{\{homecats\}\}/g, homecats)
@@ -191,6 +206,7 @@ function render(body, p) {
     .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
     .replace(/\{\{feat:([\w,-]+)\}\}/g, (_, k) => { const a = k.split(','); return feat(a, a[0]); })
     .replace(/\{\{category:([\w-]+)\}\}/g, (_, k) => catList(k))
+    .replace(/\{\{promo:([\w-]+)\}\}/g, (_, k) => promo(k, p))
     .replace(/\{\{trust\}\}/g, TRUST)
     .replace(/\{\{copy\}\}/g, COPY)
     .replace(/\{\{bigfind\}\}/g, FIND('find bigfind', 'Cerca: IVA, TFR, interessi…'))
