@@ -265,27 +265,13 @@ function catItems(key) {
   const ord = g ? g.k : [];
   return live.sort((x, y) => (ord.indexOf(x.key) + 1 || 99) - (ord.indexOf(y.key) + 1 || 99));
 }
-/* Griglia "bento" a 4 colonne: card uguali, la più usata larga in alto a sinistra,
-   la seconda larga in basso a destra, la terza (se serve) larga al centro. */
-function toolGrid(items) {
-  const n = items.length, w = Math.min((4 - n % 4) % 4, n), R = Math.ceil((n + w) / 4);
-  const cells = Array.from({ length: R }, () => Array(4).fill(null));
-  const put = (j, r, c) => { cells[r][c] = { j, wide: true }; cells[r][c + 1] = 'x'; };
-  if (w >= 1) put(0, 0, 0);
-  if (w >= 2) put(1, R - 1, 2);
-  if (w >= 3) R > 2 ? put(2, 1, 1) : put(2, R - 1, 0);
-  let next = w;
-  const order = [];
-  for (const row of cells) for (let c = 0; c < 4; c++) {
-    if (row[c] === 'x') continue;
-    if (row[c]) order.push(row[c]); else if (next < n) order.push({ j: next++, wide: false });
-  }
-  if (!w) order.unshift(...[]); // nessuna card larga: ordine naturale
-  const card = ({ j, wide }) => {
-    const c = items[j], top = j === 0;
-    return `<li class="tli${wide ? ' wide' : ''}${top ? ' top' : ''}"><a class="tcard${top ? ' top' : ''}${wide ? ' wide' : ''}" href="${c.url}">${top ? '<span class="badge">Il più usato</span>' : ''}<span class="tmain"><span class="tic">${IC[c.key] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex">${wide ? '<span class="tex-k">Esempio</span>' : ''}<span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta || 'Calcola ora'}<i aria-hidden="true">→</i></span></a></li>`;
-  };
-  return `<ul class="band-g">${order.map(card).join('')}</ul>`;
+/* Card strumento (home, pagine archivio, tutti gli strumenti, 404): la prima di una griglia è "la più usata" */
+function toolCard(c, top) {
+  return `<li class="tli"><a class="tcard${top ? ' top' : ''}" href="${c.url}">${top ? '<span class="badge">Il più usato</span>' : ''}<span class="tmain"><span class="tic">${IC[c.key] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex"><span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta || 'Calcola ora'}<i aria-hidden="true">→</i></span></a></li>`;
+}
+/* Griglia a 4 colonne, card tutte uguali */
+function toolGrid(items, hot = true) {
+  return `<ul class="band-g band-row">${items.map((c, j) => toolCard(c, hot && j === 0)).join('')}</ul>`;
 }
 /* Mappa delle aree (desktop): bollo al centro, 9 card collegate da raggi curvi. Su mobile lista. */
 const HUB_POS = { fisco: [600, 62], lavoro: [945, 140], risparmio: [1065, 330], auto: [1040, 530], date: [870, 700], matematica: [330, 700], pdf: [150, 525], testo: [130, 325], sorteggi: [255, 140] };
@@ -315,7 +301,7 @@ function homejump() {
 function homesections() {
   return HOME.map((g, i) => {
     const C = site.categories.find(c => c.key === g.id), items = catItems(g.id);
-    const row = items.slice(0, 4).map((c, j) => `<li class="tli"><a class="tcard${j === 0 ? ' top' : ''}" href="${c.url}">${j === 0 ? '<span class="badge">Il più usato</span>' : ''}<span class="tmain"><span class="tic">${IC[c.key] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex"><span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta || 'Calcola ora'}<i aria-hidden="true">→</i></span></a></li>`).join('');
+    const row = items.slice(0, 4).map((c, j) => toolCard(c, j === 0)).join('');
     const more = items.length - 4;
     return `<section class="band${i % 2 === 0 ? ' band-b' : ''}" id="${g.id}" aria-labelledby="h-${g.id}"><div class="band-in">
 <div class="band-h"><span class="band-ic">${g.ic}</span><div class="band-t"><h2 id="h-${g.id}">${C.long}</h2><p>${g.d}</p></div></div>
@@ -351,10 +337,10 @@ function render(body, p) {
     .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homehub\}\}/g, homehub)
     .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
     .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
-    .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
+    .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => toolGrid(k.split(',').map(x => site.calculators.find(c => c.key === x)), false))
     .replace(/\{\{feat:([\w,-]+)\}\}/g, (_, k) => { const a = k.split(','); return feat(a, a[0]); })
     .replace(/\{\{category:([\w-]+)\}\}/g, (_, k) => catList(k))
-    .replace(/\{\{allcats\}\}/g, () => site.categories.map(c => `<h2 id="${c.key}"><a href="${c.url}">${c.long}</a></h2>\n${catList(c.key)}`).join('\n'))
+    .replace(/\{\{allcats\}\}/g, () => site.categories.map(c => { const g = catOf(c.key), n = catItems(c.key).length; return `<section class="allcat" id="${c.key}"><div class="band-h"><span class="band-ic">${g ? g.ic : ''}</span><div class="band-t"><h2><a href="${c.url}">${c.long}</a></h2><p>${n} strumenti gratuiti${g ? '. ' + g.d : ''}</p></div></div>\n${catList(c.key)}</section>`; }).join('\n'))
     .replace(/\{\{promo:([\w-]+)\}\}/g, (_, k) => promo(k, p))
     .replace(/\{\{trust\}\}/g, TRUST)
     .replace(/\{\{copy\}\}/g, COPY)

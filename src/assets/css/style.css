@@ -1151,3 +1151,11 @@ a.promo-alt{font-size:15px;font-weight:600}
 @media (max-width:520px){.hero-v{min-height:440px}.hero-v .demo{width:min(76%,300px)}.ring.r3{display:none}.orb.o2,.ring.r2{width:100%}}
 .m2{right:-6%;top:22%}
 @media (max-width:520px){.m2{right:-2%;top:auto;bottom:20%}}
+/* pagina tutti gli strumenti */
+.allcat{margin-top:88px;scroll-margin-top:90px}
+.allcat .band-h{margin-bottom:28px}
+.is-hub .allcat h2{margin:0 0 6px;font-size:clamp(26px,3vw,36px);font-weight:800;background:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
+.allcat h2 a{color:inherit;text-decoration:none}
+.allcat h2 a:hover{color:var(--blue)}
+.allcat .band-g{margin-top:0}
+.phead+.allcat{margin-top:40px}
