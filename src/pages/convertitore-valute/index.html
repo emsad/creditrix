@@ -1,0 +1,62 @@
+<!--meta {
+  "title": "Convertitore valute: cambio euro con i tassi BCE di oggi",
+  "description": "Converti euro, dollari, sterline, franchi svizzeri, yen e altre 25 valute con i tassi di riferimento ufficiali della BCE di oggi.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Convertitore valute", "/convertitore-valute/"]],
+  "app": "Convertitore valute",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/valute.js"],
+  "related": ["eurusd", "lire", "percentuale"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Convertitore valute</h1>
+<p class="lead">Scegli le due valute e scrivi l’importo. Lo converto con i tassi ufficiali della Banca centrale europea aggiornati a oggi.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+<section class="calc" id="calc-valute" data-from="EUR" data-to="GBP" aria-label="Convertitore valute">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="amt">Importo</label>
+      <div class="fld"><input id="amt" inputmode="decimal" value="100"></div>
+    </div>
+    <div>
+      <label class="lbl" for="from">Da</label>
+      <div class="fld"><select id="from"><option value="EUR">EUR</option></select></div>
+    </div>
+    <button type="button" class="btn" id="swap" style="justify-self:start" aria-label="Inverti le valute">⇅ Inverti</button>
+    <div>
+      <label class="lbl" for="to">A</label>
+      <div class="fld"><select id="to"><option value="GBP">GBP</option></select></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Controvalore</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il convertitore usa i tassi di riferimento della Banca centrale europea, aggiornati ogni giorno lavorativo. Puoi convertire tra euro e circa 30 valute, anche tra due valute diverse dall’euro: il calcolo passa dall’euro.</p></div>
+<h2 id="come">Come funziona</h2>
+<p>La BCE pubblica quante unità di ogni valuta vale un euro. Per cambiare da una valuta all’altra divido per il tasso della valuta di partenza e moltiplico per quello della valuta di arrivo. Per esempio da sterline a franchi svizzeri il tasso è CHF/EUR diviso GBP/EUR.</p>
+<h2 id="valute">Le valute disponibili</h2>
+<p>Dollaro USA, sterlina, franco svizzero, yen, yuan, dollaro canadese e australiano, corone svedese, norvegese, danese e ceca, zloty, fiorino, leu, lira turca, real, peso messicano, rupia indiana, won e altre. Il rublo non c’è perché la BCE ha sospeso il tasso nel 2022.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Che cambio applica la banca?</summary><div><p>Un tasso meno favorevole di quello BCE più eventuali commissioni. Con le carte la differenza è di solito tra l’1% e il 3%, nei cambiavalute di aeroporti e stazioni può essere molto più alta.</p></div></details>
+<details><summary>Quando si aggiorna il cambio?</summary><div><p>La BCE pubblica i tassi di riferimento nei giorni lavorativi intorno alle 16. Nel fine settimana e nei festivi resta valido l’ultimo tasso pubblicato.</p></div></details>
+<details><summary>I miei dati escono dal browser?</summary><div><p>No. Il server di creditrix.it scarica i tassi dalla BCE e li passa alla pagina. L’importo che scrivi resta nel tuo browser.</p></div></details>
+</div>
+<h2 id="fonti">Fonti</h2>
+<ul class="src">
+<li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.it.html" rel="noopener"><span><b>Banca centrale europea</b><span>tassi di cambio di riferimento dell’euro</span></span></a></li>
+<li><a href="https://tassidicambio.bancaditalia.it/" rel="noopener"><span><b>Banca d’Italia</b><span>tassi di cambio ufficiali e storici</span></span></a></li>
+</ul>
+</article>
+{{side}}
+</div>

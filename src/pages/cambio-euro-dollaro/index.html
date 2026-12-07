@@ -1,0 +1,63 @@
+<!--meta {
+  "title": "Cambio euro dollaro oggi: convertitore EUR USD con tasso BCE",
+  "description": "Cambio euro dollaro di oggi con il tasso di riferimento della BCE. Converti euro in dollari e dollari in euro, con le tabelle per 10, 100 e 1000 euro.",
+  "section": "utility",
+  "crumbs": [["Utility", "/utility/"], ["Cambio euro dollaro", "/cambio-euro-dollaro/"]],
+  "app": "Convertitore euro dollaro",
+  "updated": "2026-12-07",
+  "scripts": ["/assets/js/valute.js"],
+  "related": ["valute", "percentuale", "interessi"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Cambio euro dollaro oggi</h1>
+<p class="lead">Scrivi un importo in euro o in dollari e lo converto con il tasso di cambio ufficiale della Banca centrale europea di oggi.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+<section class="calc" id="calc-valute" data-from="EUR" data-to="USD" aria-label="Convertitore valute">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="amt">Importo</label>
+      <div class="fld"><input id="amt" inputmode="decimal" value="100"></div>
+    </div>
+    <div>
+      <label class="lbl" for="from">Da</label>
+      <div class="fld"><select id="from"><option value="EUR">EUR</option></select></div>
+    </div>
+    <button type="button" class="btn" id="swap" style="justify-self:start" aria-label="Inverti le valute">⇅ Inverti</button>
+    <div>
+      <label class="lbl" for="to">A</label>
+      <div class="fld"><select id="to"><option value="USD">USD</option></select></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Controvalore</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Oggi 1 euro vale <b id="live-rate">…</b> dollari USA secondo il tasso di riferimento della BCE del <span id="live-date">…</span>. Per passare dagli euro ai dollari moltiplica per il cambio, per passare dai dollari agli euro dividi.</p></div>
+<h2 id="come">Come si calcola il cambio euro dollaro</h2>
+<p class="formula">dollari = euro × cambio · euro = dollari / cambio</p>
+<p>Il cambio EUR/USD dice quanti dollari servono per comprare un euro. Se il cambio è 1,08, 100 € diventano 108 $ e 100 $ diventano 92,59 €. Il calcolatore usa sempre l’ultimo tasso pubblicato dalla Banca centrale europea.</p>
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto vale 1 euro in dollari oggi?</summary><div><p>Lo vedi in alto, nel riquadro del risultato, con la data del tasso BCE. Cambia ogni giorno lavorativo.</p></div></details>
+<details><summary>Conviene cambiare euro in dollari prima di partire?</summary><div><p>Di solito conviene pagare con carta o prelevare sul posto con una carta senza commissioni sull’estero. I cambiavalute in contanti hanno spesso il tasso peggiore.</p></div></details>
+<details><summary>Che cambio applica la banca?</summary><div><p>Un tasso meno favorevole di quello BCE più eventuali commissioni. Con le carte la differenza è di solito tra l’1% e il 3%, nei cambiavalute di aeroporti e stazioni può essere molto più alta.</p></div></details>
+<details><summary>Quando si aggiorna il cambio?</summary><div><p>La BCE pubblica i tassi di riferimento nei giorni lavorativi intorno alle 16. Nel fine settimana e nei festivi resta valido l’ultimo tasso pubblicato.</p></div></details>
+<details><summary>I miei dati escono dal browser?</summary><div><p>No. Il server di creditrix.it scarica i tassi dalla BCE e li passa alla pagina. L’importo che scrivi resta nel tuo browser.</p></div></details>
+</div>
+<h2 id="fonti">Fonti</h2>
+<ul class="src">
+<li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.it.html" rel="noopener"><span><b>Banca centrale europea</b><span>tassi di cambio di riferimento dell’euro</span></span></a></li>
+<li><a href="https://tassidicambio.bancaditalia.it/" rel="noopener"><span><b>Banca d’Italia</b><span>tassi di cambio ufficiali e storici</span></span></a></li>
+</ul>
+</article>
+{{side}}
+</div>

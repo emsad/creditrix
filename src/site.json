@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "34",
+  "version": "35",
   "adsense": {
     "client": "ca-pub-5122799554857615",
     "ads": false,
@@ -455,6 +455,30 @@
       "desc": "Cavalli vapore e kilowatt, anche hp",
       "ex": "100 CV → <em>73,5 kW</em>",
       "kw": "cv kw cavalli kilowatt convertitore potenza auto hp libretto"
+    },
+    {
+      "key": "eurusd",
+      "cta": "Converti",
+      "cat": "utility",
+      "live": true,
+      "url": "/cambio-euro-dollaro/",
+      "name": "Cambio euro dollaro",
+      "short": "Euro dollaro",
+      "desc": "Euro in dollari e viceversa, tasso BCE di oggi",
+      "ex": "100 € → <em>dollari al cambio di oggi</em>",
+      "kw": "cambio euro dollaro eur usd oggi convertitore dollari euro tasso bce quotazione"
+    },
+    {
+      "key": "valute",
+      "cta": "Converti",
+      "cat": "utility",
+      "live": true,
+      "url": "/convertitore-valute/",
+      "name": "Convertitore valute",
+      "short": "Convertitore valute",
+      "desc": "30 valute con i tassi BCE di oggi",
+      "ex": "100 € → <em>sterline, franchi, yen</em>",
+      "kw": "convertitore valute cambio valuta sterlina franco svizzero yen yuan corona zloty tasso bce oggi"
     },
     {
       "key": "tombola",
