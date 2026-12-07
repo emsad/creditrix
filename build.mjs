@@ -63,8 +63,7 @@ ${groups}
 }
 
 function footer() {
-  const cats = `<div><h2>Calcolatori</h2><ul>${site.calculators.filter(k => k.live).map(k =>
-    `<li><a href="${k.url}">${k.short}</a></li>`).join('')}</ul></div>`;
+  const cats = `<div><h2>Aree</h2><ul>${HOME.map(g => `<li><a href="${g.u}">${g.t}</a></li>`).join('')}</ul></div>`;
   return `<footer class="ftr"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="logo" href="/">${LOGO}creditrix</a><p>Calcolatori gratuiti per fisco, lavoro e risparmio, con formule verificate su fonti ufficiali.</p></div>
@@ -176,6 +175,51 @@ function partial(name, args) {
   for (const kv of args) { const [k, v] = kv.split('='); h = h.replaceAll('{{' + k + '}}', v); }
   return h;
 }
+/* Home per categorie: sezioni a tutta larghezza alternate bianco / blu */
+const S = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const HOME = [
+  { id: 'fisco', t: 'Fisco e partita IVA', d: 'IVA, fatture, forfettario, IRPEF, IMU e ravvedimento. Le regole del 2026 verificate su norme e circolari.', u: '/fisco/',
+    ic: S('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>'),
+    k: ['iva', 'scorporo', 'forfettario', 'piva', 'fattura', 'irpef', 'ravvedimento', 'imu', 'mora', 'pivacheck'] },
+  { id: 'lavoro', t: 'Lavoro e pensione', d: 'Dalla busta paga al TFR, fino a NASpI e pensione. Per capire quanto entra davvero.', u: '/lavoro/',
+    ic: S('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 13h18"/>'),
+    k: ['stipendio', 'tfr', 'tredicesima', 'pensione', 'naspi', 'ore'] },
+  { id: 'soldi', t: 'Soldi, banca e valute', d: 'Interessi, rivalutazioni ISTAT, cambi aggiornati con i tassi BCE e controllo dell’IBAN.', u: '/risparmio/',
+    ic: S('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-5.5 1.5v2a3 3 0 0 0 5.5 1.5M8 11h5M8 13h5"/>'),
+    k: ['interessi', 'legali', 'istat', 'valute', 'eurusd', 'lire', 'iban'] },
+  { id: 'auto', t: 'Auto', d: 'Bollo, superbollo e passaggio di proprietà, con l’esenzione bollo 2027.', u: '/auto/',
+    ic: S('<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>'),
+    k: ['bollo', 'superbollo', 'passaggio', 'cvkw'] },
+  { id: 'date', t: 'Date e calendari', d: 'Giorni tra due date, giorni lavorativi, festività, ponti e conti alla rovescia.', u: '/date/',
+    ic: S('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+    k: ['giorni', 'lavorativi', 'calendario', 'cal2026', 'festivi', 'eta', 'mancano', 'natale', 'capodanno'] },
+  { id: 'calcoli', t: 'Percentuali e matematica', d: 'Percentuali, proporzioni, medie e unità di misura, senza formule da ricordare.', u: '/matematica/',
+    ic: S('<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>'),
+    k: ['percentuale', 'proporzioni', 'media', 'radice', 'romani', 'pollici'] },
+  { id: 'pdf', t: 'PDF e immagini', d: 'Unisci, dividi e comprimi PDF, converti e riduci immagini. I file non lasciano il tuo computer.', u: '/pdf-immagini/',
+    ic: S('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9 17 2.5-3 2 2 1.5-2 2 3"/>'),
+    k: ['pdfmerge', 'pdfsplit', 'pdfcompress', 'jpgpdf', 'imgcompress', 'imgresize', 'webp2jpg', 'png2jpg'] },
+  { id: 'testo', t: 'Testo e password', d: 'Conta caratteri e parole, copia simboli speciali, genera password sicure.', u: '/testo/',
+    ic: S('<path d="M5 6h14M12 6v13M9 19h6"/>'),
+    k: ['contatore', 'speciali', 'password', 'lorem', 'morse'] },
+  { id: 'sorteggi', t: 'Sorteggi e giochi', d: 'Tombola, ruota della fortuna, dadi e Secret Santa. Estrazioni casuali vere, fatte nel browser.', u: '/sorteggi/',
+    ic: S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'),
+    k: ['tombola', 'ruota', 'santa', 'sorteggio', 'moneta', 'dado', 'numero', 'sino'] }
+];
+function homejump() {
+  return `<nav class="hjump" aria-label="Categorie">${HOME.map(g =>
+    `<a href="#${g.id}"><span class="hj-ic">${g.ic}</span><b>${g.t}</b><small>${g.k.length} strumenti</small></a>`).join('')}</nav>`;
+}
+function homesections() {
+  return HOME.map((g, i) => {
+    const items = g.k.map(k => site.calculators.find(c => c.key === k && c.live)).filter(Boolean);
+    return `<section class="band${i % 2 === 0 ? ' band-b' : ''}" id="${g.id}" aria-labelledby="h-${g.id}"><div class="wrap band-in">
+<div class="band-h"><span class="band-n">${String(i + 1).padStart(2, '0')}</span><span class="band-ic">${g.ic}</span><h2 id="h-${g.id}">${g.t}</h2><p>${g.d}</p><a class="band-all" href="${g.u}">Vedi la sezione<i aria-hidden="true">→</i></a></div>
+<ul class="band-g">${items.map(c => `<li><a href="${c.url}"><b>${c.short}</b><small>${c.desc}</small><i aria-hidden="true">→</i></a></li>`).join('')}</ul>
+</div></section>`;
+  }).join('\n');
+}
+
 function homecats() {
   return `<div class="cat-cols">${site.categories.map(c => {
     const live = site.calculators.some(k => k.cat === c.key && k.live);
@@ -200,7 +244,7 @@ function promo(key, p) {
 }
 function render(body, p) {
   body = body
-    .replace(/\{\{homecats\}\}/g, homecats)
+    .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homejump\}\}/g, homejump)
     .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
     .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
     .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => feat(k.split(',')))
