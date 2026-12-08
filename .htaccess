@@ -20,6 +20,10 @@ RewriteRule ^(.*)$ https://creditrix.it/$1/ [L,R=301]
 # RewriteRule ^vecchia-pagina/?$ /calcolatori/ [L,R=301]
 # Categoria Utility divisa in sei nuove aree (7/12/2026)
 RewriteRule ^utility/?$ /calcolatori/ [L,R=301]
+# Link brevi per i profili social, con UTM per Umami (8/12/2026)
+RewriteRule ^tiktok/?$ /?utm_source=tiktok&utm_medium=social&utm_campaign=profilo [L,R=302]
+RewriteRule ^instagram/?$ /?utm_source=instagram&utm_medium=social&utm_campaign=profilo [L,R=302]
+RewriteRule ^youtube/?$ /?utm_source=youtube&utm_medium=social&utm_campaign=profilo [L,R=302]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
