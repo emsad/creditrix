@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo acconto IVA | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-acconto-iva/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=51">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-acc" aria-label="Calcolatore acconto IVA">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="tipo" role="group" aria-label="Liquidazione IVA">
+      <button type="button" data-v="m" aria-pressed="true">Mensile</button>
+      <button type="button" data-v="t" aria-pressed="false">Trimestrale</button>
+      <button type="button" data-v="x" aria-pressed="false">Trimestrale speciale</button>
+    </div>
+    <p class="lbl"><b>1. Metodo storico</b></p>
+    <div>
+      <label class="lbl" for="s-deb" id="s-deb-l">IVA dovuta per dicembre 2025</label>
+      <div class="fld sm" id="s-deb-f"><input id="s-deb" inputmode="decimal" autocomplete="off" value="2.000"><span>€</span></div>
+      <p class="hint" id="s-hint" hidden>Senza l’1% di interessi dei trimestrali. Se hai chiuso il 2025 a credito, lascia 0.</p>
+    </div>
+    <div>
+      <label class="lbl" for="s-acc">Acconto versato a dicembre 2025</label>
+      <div class="fld sm" id="s-acc-f"><input id="s-acc" inputmode="decimal" autocomplete="off" value="3.000"><span>€</span></div>
+      <p class="hint">Lo riaggiungo, perché lo storico si calcola al lordo dell’acconto dell’anno scorso.</p>
+    </div>
+    <p class="lbl"><b>2. Metodo previsionale</b></p>
+    <div>
+      <label class="lbl" for="p-deb" id="p-deb-l">IVA che prevedi per dicembre 2026</label>
+      <div class="fld sm" id="p-deb-f"><input id="p-deb" inputmode="decimal" autocomplete="off" value="4.000"><span>€</span></div>
+      <p class="hint">Senza togliere l’acconto, al netto del credito che ti porti dal periodo prima.</p>
+    </div>
+    <p class="lbl"><b>3. Metodo analitico</b>, operazioni <span id="a-per">dal 1° al 20 dicembre</span></p>
+    <div>
+      <label class="lbl" for="a-ven">IVA sulle vendite</label>
+      <div class="fld sm" id="a-ven-f"><input id="a-ven" inputmode="decimal" autocomplete="off" value="6.000"><span>€</span></div>
+      <p class="hint">Fatture emesse <span id="a-per2">dal 1° al 20 dicembre</span>, più le operazioni fatte dal 1° novembre e non ancora fatturate.</p>
+    </div>
+    <div>
+      <label class="lbl" for="a-acq">IVA sugli acquisti</label>
+      <div class="fld sm" id="a-acq-f"><input id="a-acq" inputmode="decimal" autocomplete="off" value="3.000"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="a-cre">Credito IVA dal periodo precedente</label>
+      <div class="fld sm" id="a-cre-f"><input id="a-cre" inputmode="decimal" autocomplete="off" value="0"><span>€</span></div>
+    </div>
+    <p class="hint">Lascia vuoti i campi del metodo che non ti interessa.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Acconto IVA da versare</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-acconto-iva/" rel="noopener">Calcolo acconto IVA</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=51" defer></script>
+<script src="/assets/js/acconto-iva.js?v=51" defer></script>
+</body>
+</html>
