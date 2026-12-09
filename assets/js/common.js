@@ -2,26 +2,35 @@
 (function () {
   'use strict';
 
-  /* Formattazione italiana con separatore delle migliaia sempre presente */
+  /* Lingua della pagina: italiano (1.234,56 €) o inglese (data-cur sull'html, es. $1,234.56 o £1,234.56) */
+  var EN = /^en/.test(document.documentElement.lang || '');
+  var CUR = document.documentElement.getAttribute('data-cur') || (EN ? '$' : '€');
+  var T = function (it, en) { return EN ? en : it; };
+  /* Formattazione con separatore delle migliaia sempre presente */
+  function fmtN(n, dec) {
+    var parts = Math.abs(n).toFixed(dec).split('.');
+    var int = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, EN ? ',' : '.');
+    return int + (dec ? (EN ? '.' : ',') + parts[1] : '');
+  }
   function eur(n, dec) {
     if (dec === undefined) dec = 2;
-    var neg = n < 0;
-    var parts = Math.abs(n).toFixed(dec).split('.');
-    var int = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    return (neg ? '−' : '') + int + (dec ? ',' + parts[1] : '') + ' €';
+    var neg = n < 0 && Math.abs(n).toFixed(dec) != 0;
+    return EN ? (neg ? '−' : '') + CUR + fmtN(n, dec) : (neg ? '−' : '') + fmtN(n, dec) + ' €';
   }
   function num(n, dec) {
-    return eur(n, dec).replace(' €', '');
+    if (dec === undefined) dec = 2;
+    return (n < 0 && Math.abs(n).toFixed(dec) != 0 ? '−' : '') + fmtN(n, dec);
   }
   function pct(n, dec) {
     return num(n, dec === undefined ? 2 : dec) + '%';
   }
 
-  /* Accetta 1000, 1.000, 1000,50, 1.000,50, 1000.50 */
+  /* Accetta 1000, 1.000, 1000,50, 1.000,50, 1000.50 (in inglese 1,000.50) */
   function parse(v) {
-    v = String(v || '').replace(/[\s€%]/g, '');
+    v = String(v || '').replace(/[\s€$£%]/g, '').replace(/^−/, '-');
     if (v === '') return NaN;
-    if (v.indexOf(',') > -1) v = v.replace(/\./g, '').replace(',', '.');
+    if (EN) v = v.replace(/,/g, '');
+    else if (v.indexOf(',') > -1) v = v.replace(/\./g, '').replace(',', '.');
     else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
     return /^-?\d*\.?\d+$/.test(v) ? Number(v) : NaN;
   }
@@ -47,7 +56,7 @@
       var t = getText();
       var orig = btn.innerHTML;
       var done = function (ok) {
-        btn.textContent = ok ? 'Copiato' : 'Copia non riuscita';
+        btn.textContent = ok ? T('Copiato', 'Copied') : T('Copia non riuscita', 'Copy failed');
         setTimeout(function () { btn.innerHTML = orig; }, 1600);
       };
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
@@ -101,7 +110,7 @@
       else { mn.classList.remove('open'); setTimeout(function () { if (!mn.classList.contains('open')) mn.hidden = true; }, 260); }
       mb.classList.toggle('x', open);
       mb.setAttribute('aria-expanded', String(open));
-      mb.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+      mb.setAttribute('aria-label', open ? T('Chiudi il menu', 'Close menu') : T('Apri il menu', 'Open menu'));
       document.documentElement.classList.toggle('menu-open', open);
     };
     mb.addEventListener('click', function () { setMenu(!mn.classList.contains('open')); });
@@ -128,7 +137,7 @@
       clearTimeout(box._t);
       if (!hits.length && q.length > 2) box._t = setTimeout(function () { track('ricerca-senza-risultati', { q: q.slice(0, 60) }); }, 1500);
       if (!hits.length) {
-        var li = document.createElement('li'); li.className = 'none'; li.textContent = 'Nessun calcolatore trovato'; ul.appendChild(li);
+        var li = document.createElement('li'); li.className = 'none'; li.textContent = T('Nessun calcolatore trovato', 'No calculator found'); ul.appendChild(li);
       }
       hits.forEach(function (c, i) {
         var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span');
@@ -168,8 +177,9 @@
     o.conf = function (min, max, step) {
       o.min = min; o.max = max; o.step = step; o.d = decs(step);
       r.min = min; r.max = max; r.step = step;
-      var u = fld.querySelector('span'); u = u ? ' ' + u.textContent.trim() : '';
-      l.innerHTML = '<span>' + fmtR(min, 0, o.plain) + u + '</span><span>' + fmtR(max, 0, o.plain) + u + '</span>';
+      var u = fld.querySelector('span'); u = u ? u.textContent.trim() : '';
+      var lab = function (v) { var x = fmtR(v, 0, o.plain); if (!u) return x; var m = EN && u.match(/^([$£€])\s*(.*)$/); return m ? m[1] + x + (m[2] ? ' ' + m[2] : '') : x + ' ' + u; };
+      l.innerHTML = '<span>' + lab(min) + '</span><span>' + lab(max) + '</span>';
       sync(o);
     };
     r.addEventListener('input', function () {
@@ -228,13 +238,13 @@
     if (!box) {
       var sec = document.querySelector('section.calc, .pcs');
       if (!sec) return;
-      box = document.createElement('aside'); box.id = 'next'; box.className = 'next'; box.setAttribute('aria-label', 'E adesso?');
+      box = document.createElement('aside'); box.id = 'next'; box.className = 'next'; box.setAttribute('aria-label', T('E adesso?', 'What next?'));
       sec.parentNode.insertBefore(box, sec.nextSibling);
     }
     if (!items || !items.length) { box.hidden = true; return; }
     box.hidden = false;
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    box.innerHTML = '<div class="next-h"><b>E adesso?</b>' + (lead ? '<p>' + esc(lead) + '</p>' : '') + '</div><div class="next-l">' +
+    box.innerHTML = '<div class="next-h"><b>' + T('E adesso?', 'What next?') + '</b>' + (lead ? '<p>' + esc(lead) + '</p>' : '') + '</div><div class="next-l">' +
       items.map(function (i) { return '<a class="next-i" href="' + i.u + '"><b>' + esc(i.t) + '</b><span>' + esc(i.d) + '</span><i aria-hidden="true">→</i></a>'; }).join('') + '</div>';
   }
   /* Promo verso fabiofregoni.com: una variante a caso per visita, mostrata nel box, nella riga sotto il risultato e nell'avviso dopo "Copia" */
@@ -296,5 +306,5 @@
   document.addEventListener('click', function (e) { var a = e.target.closest('.next-i'); if (a) track('e-adesso', { verso: a.getAttribute('href').split('?')[0], da: location.pathname }); }, true);
 
   document.addEventListener('click', function (e) { var a = e.target.closest('.aff a'); if (a) track('affiliato', { box: a.closest('.aff').getAttribute('data-aff'), voce: a.querySelector('b').textContent, da: location.pathname }); }, true);
-  window.CX = { params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll, next: next, q: q };
+  window.CX = { en: EN, cur: CUR, params: params, state: state, eur: eur, num: num, pct: pct, parse: parse, round2: round2, group: group, copyBtn: copyBtn, range: range, syncRanges: syncAll, next: next, q: q };
 })();

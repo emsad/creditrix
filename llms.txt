@@ -73,3 +73,10 @@
 
 - [Metodologia e fonti](https://creditrix.it/metodologia/): come verifico formule e aliquote
 - [Tutti i calcolatori](https://creditrix.it/calcolatori/)
+
+## English
+
+- [Percentage calculator](https://creditrix.it/en/percentage-calculator/): Percent of a number, percent change, discounts and markup.
+- [Compound interest calculator](https://creditrix.it/en/compound-interest-calculator/): How your savings grow with monthly deposits.
+- [Date calculator](https://creditrix.it/en/date-calculator/): Days between two dates, add or subtract days.
+- [UK VAT calculator](https://creditrix.it/en/vat-calculator/): Add or remove VAT at 20%, 5% or any rate.
