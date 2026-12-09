@@ -1,0 +1,76 @@
+<!--meta {
+  "title": "Calcolo frazioni online: somma, sottrazione, prodotto, divisione e semplificazione",
+  "description": "Calcolatrice di frazioni con i passaggi: somma e sottrai con il minimo comune multiplo, moltiplica, dividi, semplifica ai minimi termini e trasforma decimali in frazioni.",
+  "section": "matematica",
+  "crumbs": [["Percentuali e matematica", "/matematica/"], ["Calcolo frazioni", "/calcolo-frazioni/"]],
+  "app": "Calcolo frazioni",
+  "appCat": "EducationalApplication",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/frazioni.js"],
+  "related": ["proporzioni", "percentuale", "media"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo frazioni</h1>
+<p class="lead">Scrivi due frazioni e scegli l’operazione. Ti do il risultato ridotto ai minimi termini, con tutti i passaggi, il numero decimale e il numero misto.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-fraz" aria-label="Calcolatrice di frazioni">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="fa">Prima frazione</label>
+      <div class="fld"><input id="fa" class="mono" inputmode="text" autocomplete="off" value="3/4"></div>
+    </div>
+    <div class="seg" id="op" role="group" aria-label="Operazione">
+      <button type="button" data-v="+" aria-pressed="true" aria-label="Somma">+</button>
+      <button type="button" data-v="-" aria-pressed="false" aria-label="Sottrazione">−</button>
+      <button type="button" data-v="*" aria-pressed="false" aria-label="Moltiplicazione">×</button>
+      <button type="button" data-v="/" aria-pressed="false" aria-label="Divisione">:</button>
+      <button type="button" data-v="s" aria-pressed="false" aria-label="Semplifica la prima frazione">Riduci</button>
+    </div>
+    <div id="b-w">
+      <label class="lbl" for="fb">Seconda frazione</label>
+      <div class="fld"><input id="fb" class="mono" inputmode="text" autocomplete="off" value="2/5"></div>
+    </div>
+    <p class="hint">Scrivi 3/4, un numero misto come 1 1/2, un intero o un decimale come 0,75.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risultato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <ol class="note" id="steps"></ol>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Per sommare o sottrarre frazioni porti tutto allo stesso denominatore con il minimo comune multiplo. Per moltiplicare moltiplichi numeratori e denominatori. Per dividere moltiplichi per l’inverso della seconda. Esempio: 3/4 + 2/5 = 15/20 + 8/20 = 23/20.</p></div>
+
+<h2 id="somma">Somma e sottrazione di frazioni</h2>
+<p>Trova il minimo comune multiplo dei denominatori, trasforma ogni frazione con quel denominatore e somma o sottrai i numeratori.</p>
+<p class="formula">a/b + c/d = (a × m/b + c × m/d) / m, con m = mcm(b, d)</p>
+<p>Esempio: 1/6 + 3/4. Il mcm di 6 e 4 è 12. 1/6 = 2/12 e 3/4 = 9/12. Il risultato è 11/12.</p>
+
+<h2 id="prodotto">Moltiplicazione e divisione</h2>
+<p class="formula">a/b × c/d = (a × c) / (b × d)<br>a/b : c/d = a/b × d/c</p>
+<p>Esempio: 2/3 × 9/4 = 18/12 = 3/2. Esempio: 3/5 : 6/7 = 3/5 × 7/6 = 21/30 = 7/10.</p>
+
+<h2 id="semplificare">Semplificare una frazione</h2>
+<p>Dividi numeratore e denominatore per il loro massimo comun divisore. 18/24: il MCD è 6, quindi 18/24 = 3/4. Una frazione è ridotta ai minimi termini quando numeratore e denominatore non hanno divisori in comune oltre a 1.</p>
+
+<h2 id="decimali">Da decimale a frazione</h2>
+<p>Scrivi il numero senza virgola sopra una potenza di 10 con tanti zeri quante sono le cifre decimali, poi semplifica. 0,75 = 75/100 = 3/4. 1,2 = 12/10 = 6/5.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si fa la somma di due frazioni con denominatori diversi?</summary><div><p>Si trova il minimo comune multiplo dei denominatori, si trasformano le frazioni e si sommano i numeratori. 1/2 + 1/3 = 3/6 + 2/6 = 5/6.</p></div></details>
+<details><summary>Come si trasforma una frazione in numero misto?</summary><div><p>Dividi il numeratore per il denominatore: il quoziente è la parte intera e il resto va sopra lo stesso denominatore. 23/20 = 1 e 3/20.</p></div></details>
+<details><summary>Come si trasforma una frazione in percentuale?</summary><div><p>Dividi il numeratore per il denominatore e moltiplica per 100. 3/8 = 0,375 = 37,5%.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

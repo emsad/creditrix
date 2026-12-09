@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "59",
+  "version": "60",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -876,6 +876,18 @@
       "desc": "Media degli esami con i CFU e voto di laurea",
       "ex": "Media 27 → <em>99/110</em>",
       "kw": "media ponderata calcolo esami cfu voto di laurea 110 università lode media aritmetica"
+    },
+    {
+      "key": "frazioni",
+      "cta": "Calcola",
+      "cat": "matematica",
+      "live": true,
+      "url": "/calcolo-frazioni/",
+      "name": "Calcolo frazioni",
+      "short": "Frazioni",
+      "desc": "Somma, prodotto, divisione e semplificazione con i passaggi",
+      "ex": "3/4 + 2/5 → <em>23/20</em>",
+      "kw": "frazioni somma sottrazione moltiplicazione divisione semplificare minimi termini mcm numero misto decimale in frazione calcolatrice"
     },
     {
       "key": "proporzioni",
