@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "58",
+  "version": "59",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -276,6 +276,18 @@
       "desc": "Scadenze con sospensione feriale, in avanti e a ritroso",
       "ex": "Appello notificato il 15/7/2026 → <em>14 settembre 2026</em>",
       "kw": "termini processuali scadenza sospensione feriale agosto appello cassazione decreto ingiuntivo opposizione 171-ter memorie costituzione convenuto avvocato calcolo termine a ritroso"
+    },
+    {
+      "key": "cu",
+      "cta": "Calcola il contributo",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-contributo-unificato/",
+      "name": "Calcolo contributo unificato",
+      "short": "Contributo unificato",
+      "desc": "Importo per valore, grado e tipo di causa",
+      "ex": "Causa da 15.000 € in primo grado → <em>237 € + 27 €</em>",
+      "kw": "contributo unificato iscrizione a ruolo marca 27 decreto ingiuntivo appello cassazione esecuzione tributario spese di giustizia dpr 115"
     },
     {
       "key": "irpef",

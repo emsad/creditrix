@@ -1,0 +1,135 @@
+<!--meta {
+  "title": "Calcolo contributo unificato 2026: importi per valore e grado",
+  "description": "Calcola il contributo unificato per causa ordinaria, decreto ingiuntivo, lavoro, esecuzioni, volontaria giurisdizione e processo tributario, in primo grado, appello e Cassazione. Tabelle DPR 115/2002 aggiornate.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo contributo unificato", "/calcolo-contributo-unificato/"]],
+  "app": "Calcolo contributo unificato",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/contributo.js"],
+  "related": ["termini", "avvocato", "mora"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo contributo unificato</h1>
+<p class="lead">Scegli il tipo di procedimento, il valore e il grado. Ti dico quanto versare di contributo unificato e se serve anche la marca da 27 €, con gli importi del Testo unico spese di giustizia.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-cu" aria-label="Calcolatore contributo unificato">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="tipo">Procedimento</label>
+      <div class="fld"><select id="tipo">
+        <option value="ord">Causa ordinaria (tribunale, giudice di pace)</option>
+        <option value="spec">Decreto ingiuntivo, opposizione, sfratto</option>
+        <option value="lav">Causa di lavoro o pubblico impiego</option>
+        <option value="prev">Previdenza e assistenza obbligatorie</option>
+        <option value="vol">Volontaria giurisdizione</option>
+        <option value="eimm">Esecuzione immobiliare</option>
+        <option value="emob">Esecuzione mobiliare</option>
+        <option value="opp">Opposizione agli atti esecutivi</option>
+        <option value="trib">Processo tributario</option>
+      </select></div>
+    </div>
+    <div id="val-w">
+      <label class="lbl" for="val">Valore della causa</label>
+      <div class="fld" id="val-f"><input id="val" data-range="0|600000|1000" inputmode="decimal" autocomplete="off" value="15.000"><span>€</span></div>
+    </div>
+    <label class="chk" id="ind-w"><input type="checkbox" id="ind"> Valore indeterminabile</label>
+    <label class="chk" id="gdp-w" hidden><input type="checkbox" id="gdp"> Di competenza esclusiva del giudice di pace</label>
+    <label class="chk" id="esente-w" hidden><input type="checkbox" id="esente"> Il mio reddito non supera tre volte il limite del gratuito patrocinio</label>
+    <div id="grado-w">
+      <span class="lbl" id="grado-l">Grado</span>
+      <div class="seg" id="grado" role="group" aria-labelledby="grado-l">
+        <button type="button" data-v="1" aria-pressed="true">Primo grado</button>
+        <button type="button" data-v="2" aria-pressed="false">Appello</button>
+        <button type="button" data-v="3" aria-pressed="false">Cassazione</button>
+      </div>
+    </div>
+    <label class="chk" id="spec-w"><input type="checkbox" id="spec"> Sezione specializzata in materia di impresa</label>
+    <label class="chk"><input type="checkbox" id="pec"> Manca la PEC del difensore o il codice fiscale della parte</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Contributo unificato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Per una causa ordinaria di 15.000 € il contributo unificato è 237 €, più 27 € di marca per le anticipazioni forfettarie. In appello si paga la metà in più, in Cassazione il doppio. Decreto ingiuntivo, opposizione e sfratto pagano la metà.</p></div>
+
+<h2 id="tabella">Tabella del contributo unificato</h2>
+<div class="tw"><table>
+<thead><tr><th>Valore della causa</th><th class="r">Primo grado</th><th class="r">Appello</th><th class="r">Cassazione</th><th class="r">Decreto ingiuntivo</th></tr></thead>
+<tbody>
+<tr><td>Fino a 1.100 €</td><td class="r">43 €</td><td class="r">64,50 €</td><td class="r">86 €</td><td class="r">21,50 €</td></tr>
+<tr><td>Da 1.100,01 a 5.200 €</td><td class="r">98 €</td><td class="r">147 €</td><td class="r">196 €</td><td class="r">49 €</td></tr>
+<tr><td>Da 5.200,01 a 26.000 €</td><td class="r">237 €</td><td class="r">355,50 €</td><td class="r">474 €</td><td class="r">118,50 €</td></tr>
+<tr><td>Da 26.000,01 a 52.000 €</td><td class="r">518 €</td><td class="r">777 €</td><td class="r">1.036 €</td><td class="r">259 €</td></tr>
+<tr><td>Da 52.000,01 a 260.000 €</td><td class="r">759 €</td><td class="r">1.138,50 €</td><td class="r">1.518 €</td><td class="r">379,50 €</td></tr>
+<tr><td>Da 260.000,01 a 520.000 €</td><td class="r">1.214 €</td><td class="r">1.821 €</td><td class="r">2.428 €</td><td class="r">607 €</td></tr>
+<tr><td>Oltre 520.000 €</td><td class="r">1.686 €</td><td class="r">2.529 €</td><td class="r">3.372 €</td><td class="r">843 €</td></tr>
+<tr><td>Valore indeterminabile</td><td class="r">518 €</td><td class="r">777 €</td><td class="r">1.036 €</td><td class="r">259 €</td></tr>
+</tbody></table></div>
+<p>Se la causa di valore indeterminabile è di competenza esclusiva del giudice di pace, il contributo è 237 €.</p>
+
+<h2 id="importi-fissi">Importi fissi</h2>
+<div class="tw"><table>
+<thead><tr><th>Procedimento</th><th class="r">Contributo</th></tr></thead>
+<tbody>
+<tr><td>Volontaria giurisdizione</td><td class="r">98 €</td></tr>
+<tr><td>Previdenza e assistenza obbligatorie</td><td class="r">43 €</td></tr>
+<tr><td>Esecuzione immobiliare</td><td class="r">278 €</td></tr>
+<tr><td>Esecuzione mobiliare</td><td class="r">139 €</td></tr>
+<tr><td>Esecuzione mobiliare sotto 2.500 €</td><td class="r">43 €</td></tr>
+<tr><td>Opposizione agli atti esecutivi</td><td class="r">168 €</td></tr>
+<tr><td>Procedura fallimentare</td><td class="r">851 €</td></tr>
+</tbody></table></div>
+
+<h2 id="lavoro">Cause di lavoro e previdenza</h2>
+<p>Nelle cause di lavoro e previdenza il contributo si paga solo se il reddito imponibile della parte, dall’ultima dichiarazione, supera tre volte il limite per il gratuito patrocinio. In quel caso le cause di lavoro pagano metà della tabella e quelle di previdenza 43 €. In queste cause non si paga la marca da 27 €.</p>
+
+<h2 id="tributario">Processo tributario</h2>
+<div class="tw"><table>
+<thead><tr><th>Valore della lite</th><th class="r">Contributo</th></tr></thead>
+<tbody>
+<tr><td>Fino a 2.582,28 €</td><td class="r">30 €</td></tr>
+<tr><td>Fino a 5.000 €</td><td class="r">60 €</td></tr>
+<tr><td>Fino a 25.000 € o indeterminabile</td><td class="r">120 €</td></tr>
+<tr><td>Fino a 75.000 €</td><td class="r">250 €</td></tr>
+<tr><td>Fino a 200.000 €</td><td class="r">500 €</td></tr>
+<tr><td>Oltre 200.000 €</td><td class="r">1.500 €</td></tr>
+</tbody></table></div>
+
+<h2 id="aumenti">Quando il contributo aumenta</h2>
+<ul>
+<li><b>Appello:</b> più 50%. <b>Cassazione:</b> il doppio.</li>
+<li><b>Sezioni specializzate in materia di impresa:</b> il doppio.</li>
+<li><b>PEC del difensore o codice fiscale della parte mancanti:</b> più 50%.</li>
+<li><b>Impugnazione respinta, inammissibile o improcedibile:</b> si paga di nuovo lo stesso importo.</li>
+</ul>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto costa il contributo unificato per un decreto ingiuntivo?</summary><div><p>La metà della tabella ordinaria: per un credito di 10.000 € sono 118,50 €, più 27 € di marca.</p></div></details>
+<details><summary>Cos’è la marca da 27 euro?</summary><div><p>È l’anticipazione forfettaria per le notifiche fatte dall’ufficio. La paga la parte che si costituisce per prima o deposita il ricorso.</p></div></details>
+<details><summary>Quanto si paga di contributo unificato in appello?</summary><div><p>Il 50% in più del primo grado: per una causa da 30.000 € sono 777 €.</p></div></details>
+<details><summary>Come si paga il contributo unificato?</summary><div><p>Con pagoPA, con modello F23 o con il contrassegno acquistato in tabaccheria, al momento dell’iscrizione a ruolo.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2002-05-30;115~art13" rel="noopener"><span><b>DPR 30 maggio 2002, n. 115, art. 13</b><span>importi del contributo unificato, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2002-05-30;115~art9" rel="noopener"><span><b>DPR 115/2002, artt. 9 e 30</b><span>esenzione per lavoro e previdenza, anticipazioni forfettarie</span></span></a></li>
+</ul>
+<p class="small muted">Importi controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
