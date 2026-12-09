@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo ISEE | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-isee/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=56">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-isee" aria-label="Simulazione ISEE">
+  <form class="calc-in" id="f" novalidate>
+    <div class="mini">
+      <div><label class="lbl" for="comp">Persone nel nucleo</label><div class="fld sm" id="comp-f"><input id="comp" inputmode="numeric" autocomplete="off" value="4"></div></div>
+      <div><label class="lbl" for="figli">Di cui figli</label><div class="fld sm" id="figli-f"><input id="figli" inputmode="numeric" autocomplete="off" value="2"></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="min" checked> Ci sono figli minorenni e i genitori lavorano entrambi, o c’è un solo genitore</label>
+    <label class="chk" id="small-w"><input type="checkbox" id="small"> Almeno un figlio ha meno di 3 anni</label>
+    <div class="mini">
+      <div><label class="lbl" for="dip">Redditi da lavoro dipendente</label><div class="fld" id="dip-f"><input id="dip" inputmode="decimal" autocomplete="off" value="45.000"><span>€</span></div></div>
+      <div><label class="lbl" for="ndip">Quante persone</label><div class="fld sm" id="ndip-f"><input id="ndip" inputmode="numeric" autocomplete="off" value="2"></div></div>
+    </div>
+    <p class="hint">Somma dei redditi lordi del nucleo di due anni fa: per l’ISEE 2027 quelli del 2025.</p>
+    <div>
+      <label class="lbl" for="alt">Altri redditi</label>
+      <div class="fld" id="alt-f"><input id="alt" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+      <p class="hint">Partita IVA, forfettario, affitti incassati, redditi esenti.</p>
+    </div>
+    <div>
+      <span class="lbl" id="casa-l">La casa in cui vivete è</span>
+      <div class="seg" id="casa" role="group" aria-labelledby="casa-l">
+        <button type="button" data-v="p" aria-pressed="true">Di proprietà</button>
+        <button type="button" data-v="a" aria-pressed="false">In affitto</button>
+        <button type="button" data-v="x" aria-pressed="false">Altro</button>
+      </div>
+    </div>
+    <div class="mini" data-casa="p">
+      <div><label class="lbl" for="rend">Rendita catastale</label><div class="fld" id="rend-f"><input id="rend" inputmode="decimal" autocomplete="off" value="700"><span>€</span></div></div>
+      <div><label class="lbl" for="mutuo">Mutuo residuo</label><div class="fld" id="mutuo-f"><input id="mutuo" inputmode="decimal" autocomplete="off" value="80.000"><span>€</span></div></div>
+    </div>
+    <label class="chk" data-casa="p"><input type="checkbox" id="metro"> Abitiamo in un capoluogo di città metropolitana (Roma, Milano, Napoli, Torino…)</label>
+    <div data-casa="a" hidden>
+      <label class="lbl" for="aff">Canone d’affitto annuo</label>
+      <div class="fld" id="aff-f"><input id="aff" inputmode="decimal" autocomplete="off" value="8.400"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="mob">Conti, depositi e investimenti</label>
+      <div class="fld" id="mob-f"><input id="mob" inputmode="decimal" autocomplete="off" value="15.000"><span>€</span></div>
+      <p class="hint">Per i conti conta il valore più alto tra saldo al 31 dicembre e giacenza media.</p>
+    </div>
+    <details class="more">
+      <summary>Pensioni, altri immobili, titoli di Stato, disabilità</summary>
+      <div>
+        <div class="mini">
+          <div><label class="lbl" for="pen">Pensioni</label><div class="fld" id="pen-f"><input id="pen" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+          <div><label class="lbl" for="npen">Quante persone</label><div class="fld sm" id="npen-f"><input id="npen" inputmode="numeric" autocomplete="off" placeholder="1"></div></div>
+        </div>
+        <div class="mini">
+          <div><label class="lbl" for="rend2">Rendita altri immobili</label><div class="fld" id="rend2-f"><input id="rend2" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+          <div><label class="lbl" for="mutuo2">Loro mutuo residuo</label><div class="fld" id="mutuo2-f"><input id="mutuo2" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+        </div>
+        <div>
+          <label class="lbl" for="tit">Titoli di Stato, buoni e libretti postali</label>
+          <div class="fld" id="tit-f"><input id="tit" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+          <p class="hint">Sono esclusi dall’ISEE fino a 50.000 € per nucleo.</p>
+        </div>
+        <div>
+          <label class="lbl" for="dis">Persone con disabilità media, grave o non autosufficienti</label>
+          <div class="fld sm" id="dis-f"><input id="dis" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">ISEE ordinario stimato</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-isee/" rel="noopener">Calcolo ISEE</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=56" defer></script>
+<script src="/assets/js/isee.js?v=56" defer></script>
+</body>
+</html>
