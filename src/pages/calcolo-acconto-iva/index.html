@@ -1,0 +1,141 @@
+<!--meta {
+  "title": "Calcolo acconto IVA 2026: storico, previsionale e analitico a confronto",
+  "description": "Calcola l’acconto IVA in scadenza il 28 dicembre 2026 con i tre metodi, storico, previsionale e analitico, e scopri quale ti fa versare meno. Mensili e trimestrali, codici tributo 6013 e 6035.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo acconto IVA", "/calcolo-acconto-iva/"]],
+  "app": "Calcolo acconto IVA",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/acconto-iva.js"],
+  "related": ["iva", "ravvedimento", "piva"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo acconto IVA 2026</h1>
+<p class="lead">L’acconto IVA si versa entro il 28 dicembre 2026. Si può calcolare in tre modi e la scelta è tua. Inserisci i dati che hai: ti mostro l’importo con ogni metodo e quale ti fa anticipare meno.</p>
+<p class="upd">Aggiornato il {{updated}} per la scadenza del 28 dicembre 2026</p>
+</div>
+
+<section class="calc" id="calc-acc" aria-label="Calcolatore acconto IVA">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="tipo" role="group" aria-label="Liquidazione IVA">
+      <button type="button" data-v="m" aria-pressed="true">Mensile</button>
+      <button type="button" data-v="t" aria-pressed="false">Trimestrale</button>
+      <button type="button" data-v="x" aria-pressed="false">Trimestrale speciale</button>
+    </div>
+
+    <p class="lbl"><b>1. Metodo storico</b></p>
+    <div>
+      <label class="lbl" for="s-deb" id="s-deb-l">IVA dovuta per dicembre 2025</label>
+      <div class="fld sm" id="s-deb-f"><input id="s-deb" inputmode="decimal" autocomplete="off" value="2.000"><span>€</span></div>
+      <p class="hint" id="s-hint" hidden>Senza l’1% di interessi dei trimestrali. Se hai chiuso il 2025 a credito, lascia 0.</p>
+    </div>
+    <div>
+      <label class="lbl" for="s-acc">Acconto versato a dicembre 2025</label>
+      <div class="fld sm" id="s-acc-f"><input id="s-acc" inputmode="decimal" autocomplete="off" value="3.000"><span>€</span></div>
+      <p class="hint">Lo riaggiungo, perché lo storico si calcola al lordo dell’acconto dell’anno scorso.</p>
+    </div>
+
+    <p class="lbl"><b>2. Metodo previsionale</b></p>
+    <div>
+      <label class="lbl" for="p-deb" id="p-deb-l">IVA che prevedi per dicembre 2026</label>
+      <div class="fld sm" id="p-deb-f"><input id="p-deb" inputmode="decimal" autocomplete="off" value="4.000"><span>€</span></div>
+      <p class="hint">Senza togliere l’acconto, al netto del credito che ti porti dal periodo prima.</p>
+    </div>
+
+    <p class="lbl"><b>3. Metodo analitico</b>, operazioni <span id="a-per">dal 1° al 20 dicembre</span></p>
+    <div>
+      <label class="lbl" for="a-ven">IVA sulle vendite</label>
+      <div class="fld sm" id="a-ven-f"><input id="a-ven" inputmode="decimal" autocomplete="off" value="6.000"><span>€</span></div>
+      <p class="hint">Fatture emesse <span id="a-per2">dal 1° al 20 dicembre</span>, più le operazioni fatte dal 1° novembre e non ancora fatturate.</p>
+    </div>
+    <div>
+      <label class="lbl" for="a-acq">IVA sugli acquisti</label>
+      <div class="fld sm" id="a-acq-f"><input id="a-acq" inputmode="decimal" autocomplete="off" value="3.000"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="a-cre">Credito IVA dal periodo precedente</label>
+      <div class="fld sm" id="a-cre-f"><input id="a-cre" inputmode="decimal" autocomplete="off" value="0"><span>€</span></div>
+    </div>
+    <p class="hint">Lascia vuoti i campi del metodo che non ti interessa.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Acconto IVA da versare</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nel 2026 l’acconto IVA si versa entro lunedì 28 dicembre, perché il 27 è domenica. Puoi pagare l’88% dell’IVA dello stesso periodo dell’anno scorso, l’88% di quella che prevedi per quest’anno, oppure il 100% di quella maturata fino al 20 dicembre. Scegli il metodo che ti fa versare meno. Sotto 103,29 € non si paga.</p></div>
+
+<h2 id="cos-e">Cos’è l’acconto IVA</h2>
+<p>È un anticipo dell’IVA che dovrai versare per l’ultimo periodo dell’anno. I contribuenti mensili lo scalano dalla liquidazione di dicembre, da versare a gennaio. I trimestrali lo scalano dal saldo della dichiarazione IVA annuale. Se l’acconto supera l’IVA davvero dovuta, la differenza diventa un credito.</p>
+
+<h2 id="metodi">I tre metodi di calcolo</h2>
+<div class="tw"><table>
+<thead><tr><th>Metodo</th><th class="r">Quanto</th><th class="r">Su cosa</th></tr></thead>
+<tbody>
+<tr><td>Storico</td><td class="r">88%</td><td class="r">IVA dello stesso periodo del 2025, al lordo dell’acconto versato allora</td></tr>
+<tr><td>Previsionale</td><td class="r">88%</td><td class="r">IVA che prevedi di dover versare per lo stesso periodo del 2026</td></tr>
+<tr><td>Analitico</td><td class="r">100%</td><td class="r">liquidazione delle operazioni fino al 20 dicembre 2026</td></tr>
+</tbody></table></div>
+<p class="formula">Storico = (IVA del periodo 2025 + acconto versato nel 2025) × 0,88<br>Previsionale = IVA prevista per il periodo 2026 × 0,88<br>Analitico = IVA vendite − IVA acquisti − credito precedente</p>
+
+<h3>Quale periodo conta</h3>
+<div class="tw"><table>
+<thead><tr><th>Contribuente</th><th class="r">Storico e previsionale</th><th class="r">Analitico</th></tr></thead>
+<tbody>
+<tr><td>Mensile</td><td class="r">liquidazione di dicembre</td><td class="r">dal 1° al 20 dicembre</td></tr>
+<tr><td>Trimestrale</td><td class="r">saldo della dichiarazione annuale</td><td class="r">dal 1° ottobre al 20 dicembre</td></tr>
+<tr><td>Trimestrale speciale (autotrasporto, carburanti, utenze)</td><td class="r">liquidazione del 4° trimestre</td><td class="r">dal 1° ottobre al 20 dicembre</td></tr>
+</tbody></table></div>
+
+<h3>Esempio pratico</h3>
+<p>Sei mensile. A dicembre 2025 hai versato 2.000 € di IVA dopo aver pagato 3.000 € di acconto. Con lo storico la base è 5.000 € e l’acconto è 4.400 €. Se per dicembre 2026 prevedi 4.000 € di IVA, con il previsionale versi 3.520 €. Se dal 1° al 20 dicembre hai 6.000 € di IVA sulle vendite e 3.000 € sugli acquisti, con l’analitico versi 3.000 €. Ti conviene l’analitico.</p>
+
+<h2 id="scegliere">Come scegliere il metodo</h2>
+<p>Lo storico è il più semplice e non rischia sanzioni, perché si basa su numeri già certi. Conviene quando quest’anno l’IVA cresce. Il previsionale conviene quando ti aspetti meno IVA dell’anno scorso, ma se la stima è troppo bassa e versi meno dell’88% di quanto risulterà dovuto paghi la sanzione sulla differenza. L’analitico richiede una liquidazione apposita al 20 dicembre, ma spesso è il più basso perché non tiene conto delle fatture degli ultimi giorni dell’anno.</p>
+
+<h2 id="versamento">Scadenza, codice tributo e F24</h2>
+<p>Si paga con F24 telematico in un’unica soluzione, senza rate. Il codice tributo è 6013 per i mensili e 6035 per i trimestrali, con anno di riferimento 2026. I trimestrali non aggiungono l’1% di interessi. Si può compensare con altri crediti nei limiti previsti.</p>
+<p>Se salti la scadenza puoi rimediare con il ravvedimento operoso: versi l’acconto con una sanzione ridotta e gli interessi legali, codice 1991 per gli interessi.</p>
+
+<h2 id="esonero">Chi non deve versare l’acconto</h2>
+<ul>
+<li>chi ha l’importo calcolato sotto 103,29 €</li>
+<li>chi è nel regime forfettario o nel regime di vantaggio</li>
+<li>chi ha iniziato l’attività nel 2026</li>
+<li>chi ha chiuso il 2025 a credito, se usa lo storico, o prevede di chiudere il 2026 a credito</li>
+<li>chi ha cessato l’attività entro il 30 novembre se mensile, o il 30 settembre se trimestrale</li>
+<li>chi fa solo operazioni non imponibili, esenti o non soggette a IVA</li>
+</ul>
+<p>Dal 1° gennaio 2027 la regola passa nell’art. 111 del nuovo Testo unico IVA, il D.Lgs. 10/2026. I metodi restano gli stessi.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quando scade l’acconto IVA 2026?</summary><div><p>Lunedì 28 dicembre 2026. La scadenza ordinaria è il 27 dicembre, ma quest’anno cade di domenica.</p></div></details>
+<details><summary>Qual è il codice tributo dell’acconto IVA?</summary><div><p>6013 se liquidi l’IVA ogni mese, 6035 se la liquidi ogni trimestre. L’anno di riferimento è il 2026.</p></div></details>
+<details><summary>Come si calcola l’acconto IVA con il metodo storico?</summary><div><p>Prendi l’IVA dovuta per dicembre 2025, o il saldo della dichiarazione se sei trimestrale, aggiungi l’acconto versato a dicembre 2025 e moltiplichi per 0,88.</p></div></details>
+<details><summary>Qual è l’importo minimo dell’acconto IVA?</summary><div><p>103,29 €. Se l’acconto calcolato è più basso non si versa nulla.</p></div></details>
+<details><summary>Il forfettario deve pagare l’acconto IVA?</summary><div><p>No. Chi è nel regime forfettario non applica l’IVA e non fa le liquidazioni periodiche, quindi non versa l’acconto.</p></div></details>
+<details><summary>Posso usare un metodo diverso da quello dell’anno scorso?</summary><div><p>Sì. Ogni anno scegli il metodo che preferisci, anche solo per pagare meno.</p></div></details>
+<details><summary>Quando si recupera l’acconto IVA?</summary><div><p>Nella liquidazione di dicembre, da versare entro il 16 gennaio, se sei mensile. Nella dichiarazione IVA annuale se sei trimestrale.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-12-29;405~art6" rel="noopener"><span><b>Legge 405/1990, art. 6</b><span>acconto IVA, metodi e soglia di 103,29 €, su Normattiva</span></span></a></li>
+<li><a href="https://www.agenziaentrate.gov.it/portale/web/guest/schede/pagamenti/acconto-iva" rel="noopener"><span><b>Agenzia delle Entrate</b><span>scheda sull’acconto IVA, soggetti esonerati e versamento</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026;10" rel="noopener"><span><b>D.Lgs. 10/2026, art. 111</b><span>Testo unico IVA in vigore dal 2027</span></span></a></li>
+</ul>
+<p class="small muted">Regole controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

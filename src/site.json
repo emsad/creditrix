@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "50",
+  "version": "51",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -120,6 +120,18 @@
       "desc": "Prestazione occasionale e compensi con ritenuta, dal lordo al netto e ritorno",
       "ex": "1.000 € di prestazione occasionale → <em>800,00 € netti</em>",
       "kw": "ritenuta d'acconto 20% prestazione occasionale ricevuta netto lordo scorporo provvigioni agenti diritti d'autore gestione separata inps 5000 euro codice tributo 1040 1038 certificazione unica"
+    },
+    {
+      "key": "acconto",
+      "cta": "Calcola l’acconto",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-acconto-iva/",
+      "name": "Calcolo acconto IVA",
+      "short": "Acconto IVA",
+      "desc": "Storico, previsionale e analitico a confronto: quanto versare il 28 dicembre",
+      "ex": "IVA dicembre 5.000 € → <em>4.400,00 € di acconto</em>",
+      "kw": "acconto iva 2026 scadenza 27 28 dicembre metodo storico previsionale analitico 88% codice tributo 6013 6035 minimo 103,29 trimestrali mensili f24"
     },
     {
       "key": "avvocato",
