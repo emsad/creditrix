@@ -1,0 +1,110 @@
+<!--meta {
+  "lang": "en",
+  "alt": "/calcolo-percentuale/",
+  "title": "Percentage Calculator: percent of a number, change and discounts",
+  "description": "Free percentage calculator. Find X% of a number, what percent one number is of another, percent increase or decrease, discounts, original price and markup.",
+  "crumbs": [["Percentage calculator", "/en/percentage-calculator/"]],
+  "app": "Percentage calculator",
+  "appCat": "EducationalApplication",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/en-percentage.js"],
+  "related": ["compound", "vat", "date"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Percentage calculator</h1>
+<p class="lead">Eight percentage calculators on one page. Type your numbers in the line you need and the answer appears straight away, with the working shown.</p>
+<p class="upd">Updated {{updated}}</p>
+</div>
+
+<section class="pcs" id="calc-pc" aria-label="Percentage calculators">
+  <div class="pc" data-f="of">
+    <h2 class="pc-t">What is X% of a number</h2>
+    <p class="pc-q">What is <span class="fld in"><input data-i="a" inputmode="decimal" value="20" aria-label="Percentage"><span>%</span></span> of <span class="fld in"><input data-i="b" inputmode="decimal" value="150" aria-label="Number"></span>?</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="what">
+    <h2 class="pc-t">X is what percent of Y</h2>
+    <p class="pc-q"><span class="fld in"><input data-i="a" inputmode="decimal" value="45" aria-label="Part"></span> is what percent of <span class="fld in"><input data-i="b" inputmode="decimal" value="180" aria-label="Whole"></span>?</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="chg">
+    <h2 class="pc-t">Percentage change between two values</h2>
+    <p class="pc-q">From <span class="fld in"><input data-i="a" inputmode="decimal" value="1,200" aria-label="Old value"></span> to <span class="fld in"><input data-i="b" inputmode="decimal" value="1,380" aria-label="New value"></span> the change is</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="diff">
+    <h2 class="pc-t">Percentage difference between two numbers</h2>
+    <p class="pc-q">The difference between <span class="fld in"><input data-i="a" inputmode="decimal" value="40" aria-label="First number"></span> and <span class="fld in"><input data-i="b" inputmode="decimal" value="60" aria-label="Second number"></span> is</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="up">
+    <h2 class="pc-t">Increase a number by a percentage</h2>
+    <p class="pc-q"><span class="fld in"><input data-i="b" inputmode="decimal" value="1,500" aria-label="Number"></span> increased by <span class="fld in"><input data-i="a" inputmode="decimal" value="3" aria-label="Percentage"><span>%</span></span> is</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="down">
+    <h2 class="pc-t">Discount calculator</h2>
+    <p class="pc-q">A price of <span class="fld in"><input data-i="b" inputmode="decimal" value="89.90" aria-label="Price"><span>$</span></span> with <span class="fld in"><input data-i="a" inputmode="decimal" value="30" aria-label="Discount"><span>%</span></span> off costs</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="orig">
+    <h2 class="pc-t">Original price before a discount</h2>
+    <p class="pc-q">I paid <span class="fld in"><input data-i="b" inputmode="decimal" value="63" aria-label="Price paid"><span>$</span></span> with <span class="fld in"><input data-i="a" inputmode="decimal" value="30" aria-label="Discount"><span>%</span></span> off. The full price was</p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+  <div class="pc" data-f="mark">
+    <h2 class="pc-t">Markup and profit margin</h2>
+    <p class="pc-q">Cost <span class="fld in"><input data-i="a" inputmode="decimal" value="40" aria-label="Cost"><span>$</span></span>, selling price <span class="fld in"><input data-i="b" inputmode="decimal" value="60" aria-label="Selling price"><span>$</span></span></p>
+    <p class="pc-r" aria-live="polite"></p><p class="pc-s"></p>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-short"><b>In short</b><p>To find 20% of 150, multiply 150 by 20 and divide by 100. The answer is 30. To find what percent 30 is of 150, divide 30 by 150 and multiply by 100. The answer is 20%.</p></div>
+<h2 id="how">How to calculate a percentage</h2>
+<p>A percentage is a fraction with 100 at the bottom. 20% means 20 parts out of 100, or 0.20. Almost every percentage question comes back to this idea.</p>
+<p class="formula">X% of a number = number × X ÷ 100<br>A as a percent of B = A ÷ B × 100<br>Percentage change = (new − old) ÷ old × 100</p>
+
+<h3>Worked examples</h3>
+<div class="tw"><table>
+<thead><tr><th>Question</th><th>Working</th><th class="r">Answer</th></tr></thead>
+<tbody>
+<tr><td>20% of 150</td><td>150 × 20 ÷ 100</td><td class="r">30</td></tr>
+<tr><td>45 out of 180 as a percent</td><td>45 ÷ 180 × 100</td><td class="r">25%</td></tr>
+<tr><td>From 1,200 to 1,380</td><td>180 ÷ 1,200 × 100</td><td class="r">+15%</td></tr>
+<tr><td>Difference between 40 and 60</td><td>20 ÷ 50 × 100</td><td class="r">40%</td></tr>
+<tr><td>$89.90 with 30% off</td><td>89.90 × 0.70</td><td class="r">$62.93</td></tr>
+<tr><td>$63 after 30% off</td><td>63 ÷ 0.70</td><td class="r">$90</td></tr>
+</tbody></table></div>
+
+<h2 id="change">Percentage change, increase and decrease</h2>
+<p>Percentage change always uses the starting value as the base. If rent goes from $1,200 to $1,380, the increase is $180, and $180 out of $1,200 is 15%.</p>
+<p>The same rule explains a common surprise. If a price drops by 50% and then rises by 50%, it does not get back to where it started. $100 becomes $50, and 50% of $50 is only $25, so the price ends at $75.</p>
+
+<h2 id="difference">Percentage difference versus percentage change</h2>
+<p>Use percentage change when one value clearly comes first, like last year and this year. Use percentage difference when you compare two values side by side and neither is the starting point. In that case I divide the gap by the average of the two numbers.</p>
+<p class="formula">Percentage difference = |A − B| ÷ ((A + B) ÷ 2) × 100</p>
+<p>For 40 and 60 the gap is 20 and the average is 50, so the difference is 40%. Measured as a change, 40 to 60 would be +50% and 60 to 40 would be −33.3%.</p>
+
+<h2 id="discounts">Discounts and stacked discounts</h2>
+<p>To take a discount off a price, multiply by 1 minus the discount. With 30% off the multiplier is 0.70. To find the original price from a sale price, divide instead of multiplying.</p>
+<p>Two discounts in a row do not add up. 20% off and then an extra 10% off is not 30% off. The price becomes 0.80 × 0.90 = 0.72 of the original, so the total discount is 28%.</p>
+
+<h2 id="markup">Markup versus margin</h2>
+<p>Markup is measured on cost and margin is measured on the selling price. If I buy at $40 and sell at $60, I make $20. The markup is 20 ÷ 40 = 50% and the margin is 20 ÷ 60 = 33.33%. Mixing the two up is a classic pricing mistake.</p>
+<p class="formula">Markup % = (price − cost) ÷ cost × 100<br>Margin % = (price − cost) ÷ price × 100</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How do I work out a percentage on a calculator?</summary><div><p>For 15% of 80, type 80 × 15 ÷ 100, or 80 × 0.15. The answer is 12.</p></div></details>
+<details><summary>How do I calculate the percentage of two numbers?</summary><div><p>Divide the part by the whole and multiply by 100. If 60 out of 250 students passed with honours, that is 60 ÷ 250 × 100 = 24%.</p></div></details>
+<details><summary>How do I calculate 20% off a price?</summary><div><p>Multiply the price by 0.80. On $120 the discount is $24 and you pay $96.</p></div></details>
+<details><summary>How do I find the original price after a discount?</summary><div><p>Divide the sale price by 1 minus the discount. If you paid $63 with 30% off, the full price was 63 ÷ 0.70 = $90.</p></div></details>
+<details><summary>How do I calculate a percentage increase?</summary><div><p>Subtract the old value from the new one, divide by the old value and multiply by 100. A salary going from $50,000 to $53,000 is a 6% raise.</p></div></details>
+<details><summary>What is the difference between percent and percentage points?</summary><div><p>If an interest rate moves from 2% to 3%, it rose by 1 percentage point. In relative terms it rose by 50%. Both describe the same move in different ways.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>

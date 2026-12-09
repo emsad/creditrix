@@ -1,0 +1,103 @@
+<!--meta {
+  "lang": "en",
+  "cur": "£",
+  "title": "VAT Calculator UK 2026: add or remove VAT at 20%",
+  "description": "Free UK VAT calculator. Add VAT to a net price or remove VAT from a gross price at 20%, 5% or any rate, with the working shown. Rates checked on GOV.UK.",
+  "crumbs": [["UK VAT calculator", "/en/vat-calculator/"]],
+  "app": "UK VAT calculator",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/en-vat.js"],
+  "related": ["percentage", "compound", "date"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>VAT calculator UK 2026</h1>
+<p class="lead">Add VAT to a net price or take it off a price that already includes it. Works with the 20% standard rate, the 5% reduced rate or any rate you type.</p>
+<p class="upd">Updated {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-vat" aria-label="VAT calculator">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="mode" role="group" aria-label="What do you want to do">
+      <button type="button" data-v="add" aria-pressed="true">Add VAT</button>
+      <button type="button" data-v="rem" aria-pressed="false">Remove VAT</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Price without VAT</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="0|5000|10" inputmode="decimal" autocomplete="off" value="100"><span>£</span></div>
+    </div>
+    <div>
+      <span class="lbl" id="r-l">VAT rate</span>
+      <div class="opts" id="rate" role="group" aria-labelledby="r-l">
+        <button type="button" data-v="20" aria-pressed="true">20%</button>
+        <button type="button" data-v="5" aria-pressed="false">5%</button>
+        <button type="button" data-v="0" aria-pressed="false">0%</button>
+        <button type="button" data-v="x" aria-pressed="false">Other</button>
+      </div>
+      <div class="fld sm" id="cr-w" hidden><input id="cr" inputmode="decimal" autocomplete="off" value="17.5" aria-label="Custom VAT rate"><span>%</span></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Price including VAT</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-short"><b>In short</b><p>To add 20% VAT, multiply the net price by 1.2. £100 becomes £120. To remove 20% VAT, divide the gross price by 1.2. £120 becomes £100, and the VAT inside it is £20, one sixth of the total.</p></div>
+<h2 id="how">How to calculate VAT</h2>
+<p>VAT is charged on the net price, the price before tax. To add it, I multiply the net price by 1 plus the rate. To take it off a price that already includes it, I divide by the same number. Subtracting 20% from the gross price is a common mistake and gives the wrong answer.</p>
+<p class="formula">Gross = net × (1 + rate ÷ 100)<br>Net = gross ÷ (1 + rate ÷ 100)<br>VAT = gross − net</p>
+
+<h3>Worked examples at 20%</h3>
+<div class="tw"><table>
+<thead><tr><th>Question</th><th>Working</th><th class="r">Answer</th></tr></thead>
+<tbody>
+<tr><td>Add VAT to £100</td><td>100 × 1.2</td><td class="r">£120</td></tr>
+<tr><td>Add VAT to £2,450</td><td>2,450 × 1.2</td><td class="r">£2,940</td></tr>
+<tr><td>Remove VAT from £120</td><td>120 ÷ 1.2</td><td class="r">£100</td></tr>
+<tr><td>VAT included in £59.99</td><td>59.99 ÷ 6</td><td class="r">£10.00</td></tr>
+<tr><td>Remove 5% VAT from £210</td><td>210 ÷ 1.05</td><td class="r">£200</td></tr>
+</tbody></table></div>
+
+<h2 id="rates">UK VAT rates in 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Rate</th><th>%</th><th>Applies to, for example</th></tr></thead>
+<tbody>
+<tr><td>Standard</td><td>20%</td><td>Most goods and services</td></tr>
+<tr><td>Reduced</td><td>5%</td><td>Domestic fuel and power, children’s car seats, some energy-saving materials</td></tr>
+<tr><td>Zero</td><td>0%</td><td>Most food, books and newspapers, children’s clothes</td></tr>
+</tbody></table></div>
+<p>Zero-rated goods are still VAT taxable at 0%, which is different from goods that are exempt from VAT, like most insurance and postage stamps. HMRC publishes the full list of rates by product on GOV.UK.</p>
+
+<h2 id="fraction">The VAT fraction</h2>
+<p>A quick way to find the VAT inside a gross price is the VAT fraction. At 20% it is 1/6, so the VAT in £120 is £20. At 5% it is 1/21. This is the same as dividing by 1.2 and subtracting, just in one step.</p>
+
+<h2 id="register">When do you need to register for VAT?</h2>
+<p>A UK business must register for VAT when its taxable turnover goes over £90,000 in a rolling 12-month period, or when it expects to go over that figure in the next 30 days alone. You can ask to deregister if your taxable turnover falls below £88,000. These thresholds have applied since 1 April 2024.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How do I add 20% VAT to a price?</summary><div><p>Multiply the price by 1.2. £250 plus VAT is £300.</p></div></details>
+<details><summary>How do I work out VAT from a total that includes VAT?</summary><div><p>Divide the total by 6 for the 20% rate. In £90 the VAT is £15 and the net price is £75.</p></div></details>
+<details><summary>Why can’t I just take 20% off to remove VAT?</summary><div><p>Because VAT was added on the net price, not on the total. 20% of £120 is £24, which would leave £96. The correct net price is £120 ÷ 1.2 = £100.</p></div></details>
+<details><summary>What is the current VAT rate in the UK?</summary><div><p>The standard rate is 20%, with a reduced rate of 5% and a zero rate of 0% for some goods and services.</p></div></details>
+<details><summary>Can I use this calculator for other countries?</summary><div><p>Yes. Choose “Other” and type the rate, for example 19% in Germany or 22% in Italy. The maths is the same everywhere.</p></div></details>
+</div>
+
+<h2 id="sources">Sources</h2>
+<ul class="src">
+<li><a href="https://www.gov.uk/vat-rates" rel="noopener" target="_blank">GOV.UK, VAT rates</a></li>
+<li><a href="https://www.gov.uk/guidance/rates-of-vat-on-different-goods-and-services" rel="noopener" target="_blank">HMRC, Rates of VAT on different goods and services</a></li>
+<li><a href="https://www.gov.uk/register-for-vat" rel="noopener" target="_blank">GOV.UK, Register for VAT</a></li>
+</ul>
+<p class="muted">Rates and thresholds checked on {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>

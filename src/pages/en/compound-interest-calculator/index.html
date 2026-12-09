@@ -1,0 +1,112 @@
+<!--meta {
+  "lang": "en",
+  "alt": "/calcolo-interessi/",
+  "title": "Compound Interest Calculator with monthly contributions",
+  "description": "Free compound interest calculator. See how savings grow with an initial deposit, monthly contributions and daily, monthly or annual compounding, year by year.",
+  "crumbs": [["Compound interest calculator", "/en/compound-interest-calculator/"]],
+  "app": "Compound interest calculator",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/en-compound.js"],
+  "related": ["percentage", "date", "vat"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Compound interest calculator</h1>
+<p class="lead">See how much your money grows when interest earns interest. Add an initial deposit and a monthly contribution, pick how often interest compounds and get the balance year by year.</p>
+<p class="upd">Updated {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-ci" aria-label="Compound interest calculator">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="cap">Initial deposit</label>
+      <div class="fld" id="cap-f"><input id="cap" data-range="0|200000|500" inputmode="decimal" autocomplete="off" value="10,000"><span>$</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="dep">Monthly contribution</label>
+      <div class="fld sm"><input id="dep" data-range="0|5000|25" inputmode="decimal" autocomplete="off" value="200"><span>$ a month</span></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="rate">Annual interest rate</label><div class="fld sm"><input id="rate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="5"><span>%</span></div></div>
+      <div><label class="lbl" for="yy">Years</label><div class="fld sm"><input id="yy" data-range="1|50|1" inputmode="numeric" autocomplete="off" value="10"><span>years</span></div></div>
+    </div>
+    <div>
+      <label class="lbl" for="n">Compounding</label>
+      <div class="fld sm"><select id="n"><option value="1">Annually</option><option value="2">Semiannually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div>
+    </div>
+    <details class="more">
+      <summary>Inflation and contribution timing</summary>
+      <div>
+        <label class="chk"><input type="checkbox" id="start"> I contribute at the start of each month</label>
+        <div>
+          <label class="lbl" for="infl">Expected inflation</label>
+          <div class="fld sm"><input id="infl" inputmode="decimal" autocomplete="off" value="0"><span>% a year</span></div>
+          <p class="hint">Shows what the final balance would be worth in today’s money.</p>
+        </div>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Future balance</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+
+<section class="chartbox" id="chart-w" hidden aria-labelledby="chart-t">
+  <h2 id="chart-t" class="ch-t">How your balance grows, year by year</h2>
+  <div class="legend"><span><i style="background:#a3adf5"></i>Contributions</span><span><i style="background:#2438ff"></i>Interest</span></div>
+  <div class="chart" id="chart"></div>
+  <div class="tip" id="tip" hidden></div>
+</section>
+
+<details class="yr" id="yr" hidden><summary>See the year-by-year table</summary>
+<div class="tw"><table><thead><tr><th>Year</th><th class="r">Contributions</th><th class="r">Interest</th><th class="r">Balance</th></tr></thead><tbody id="tbl"></tbody></table></div>
+</details>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-short"><b>In short</b><p>$10,000 at 5% a year compounded annually grows to $16,288.95 in 10 years. Compounded monthly it grows to $16,470.09. Adding $200 a month on top, with monthly compounding, the balance reaches $47,526.55.</p></div>
+<h2 id="how">How compound interest works</h2>
+<p>With simple interest you only earn on the money you put in. With compound interest the interest is added to your balance, and from then on it earns interest too. The longer you leave the money, the stronger the effect.</p>
+<p class="formula">A = P × (1 + r ÷ n)<sup>n × t</sup><br>P = initial deposit, r = annual rate as a decimal, n = compounding periods per year, t = years</p>
+<p>When you add a monthly contribution, I apply the same growth to each deposit from the month it goes in. The calculator works month by month, so it handles any compounding frequency and any contribution amount.</p>
+
+<h3>Worked examples</h3>
+<div class="tw"><table>
+<thead><tr><th>Scenario</th><th class="r">Balance</th></tr></thead>
+<tbody>
+<tr><td>$10,000 at 5% for 10 years, compounded annually</td><td class="r">$16,288.95</td></tr>
+<tr><td>$10,000 at 5% for 10 years, compounded monthly</td><td class="r">$16,470.09</td></tr>
+<tr><td>$10,000 at 5% for 10 years, compounded daily</td><td class="r">$16,486.65</td></tr>
+<tr><td>$0 to start, $500 a month at 7% for 30 years, monthly</td><td class="r">$609,985.50</td></tr>
+</tbody></table></div>
+
+<h2 id="frequency">Does compounding frequency matter?</h2>
+<p>It matters, but less than most people think. On $10,000 at 5% for 10 years, moving from annual to monthly compounding adds about $181. Moving from monthly to daily adds about $17. The rate and the number of years make a much bigger difference.</p>
+<p>This is why banks quote an APY, or annual percentage yield. The APY already includes the effect of compounding, so a 5% rate compounded monthly has an APY of 5.12%. When you compare savings accounts, compare the APY.</p>
+<p class="formula">APY = (1 + r ÷ n)<sup>n</sup> − 1</p>
+
+<h2 id="rule72">The rule of 72</h2>
+<p>To estimate how long it takes to double your money, divide 72 by the annual rate. At 6% your money doubles in about 12 years, at 9% in about 8. It is a quick check, and the calculator gives the exact figure.</p>
+
+<h2 id="tips">What really makes savings grow</h2>
+<p>Starting early beats almost everything else. $200 a month at 6% for 40 years ends near $400,000, while the same $200 for 20 years ends near $92,000. You only paid in twice as much, but the balance is about four times bigger.</p>
+<p>Keep in mind that real returns change every year, and that taxes and fees reduce them. This calculator assumes a steady rate, so treat the result as an estimate, not a promise.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How do I calculate compound interest?</summary><div><p>Multiply the starting amount by (1 + rate ÷ n) raised to the power n × years, where n is the number of compounding periods per year. $1,000 at 4% compounded annually for 3 years gives 1,000 × 1.04³ = $1,124.86.</p></div></details>
+<details><summary>What is the difference between simple and compound interest?</summary><div><p>Simple interest is paid only on the original amount. Compound interest is also paid on interest already earned. $10,000 at 5% for 10 years earns $5,000 simple interest, or $6,288.95 compounded annually.</p></div></details>
+<details><summary>Is daily or monthly compounding better?</summary><div><p>Daily compounding pays slightly more, but the gap is small. On $10,000 at 5% for 10 years the difference is about $17. Compare accounts by their APY.</p></div></details>
+<details><summary>How much will $10,000 be worth in 20 years?</summary><div><p>At 5% compounded monthly it grows to about $27,126. At 7% it grows to about $40,387. Use the calculator to try your own rate.</p></div></details>
+<details><summary>What is a good interest rate for savings?</summary><div><p>It depends on current central bank rates. A useful benchmark is inflation. If your savings rate is below inflation, your money loses purchasing power even while the balance grows.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>

@@ -1,0 +1,8 @@
+{
+  "tools": [
+    { "key": "percentage", "ic": "percentuale", "name": "Percentage calculator", "short": "Percentage", "desc": "Percent of a number, percent change, discounts and markup", "ex": "20% of 150 = 30", "cta": "Calculate a percentage", "url": "/en/percentage-calculator/", "kw": "percent percentage discount increase decrease change markup margin" },
+    { "key": "compound", "ic": "interessi", "name": "Compound interest calculator", "short": "Compound interest", "desc": "How your savings grow with monthly deposits", "ex": "$10,000 at 5% for 10 years", "cta": "Grow my savings", "url": "/en/compound-interest-calculator/", "kw": "compound interest savings investment growth deposit apy" },
+    { "key": "date", "ic": "giorni", "name": "Date calculator", "short": "Date calculator", "desc": "Days between two dates, add or subtract days", "ex": "Jan 1 → Dec 31 = 364 days", "cta": "Count the days", "url": "/en/date-calculator/", "kw": "date days between dates add subtract weeks months business days duration" },
+    { "key": "vat", "ic": "iva", "name": "UK VAT calculator", "short": "VAT calculator", "desc": "Add or remove VAT at 20%, 5% or any rate", "ex": "£100 + 20% VAT = £120", "cta": "Calculate VAT", "url": "/en/vat-calculator/", "kw": "vat uk add remove 20% 5% hmrc net gross reverse" }
+  ]
+}

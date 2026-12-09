@@ -7,6 +7,9 @@ const ROOT = dirname(new URL(import.meta.url).pathname);
 const SRC = join(ROOT, 'src');
 const OUT = join(ROOT, 'dist');
 const site = JSON.parse(readFileSync(join(SRC, 'site.json'), 'utf8'));
+/* Sezione inglese /en/: elenco strumenti in src/en.json, pagine in src/pages/en/ con "lang": "en" nel meta */
+const EN = JSON.parse(readFileSync(join(SRC, 'en.json'), 'utf8'));
+const isEn = p => p.lang === 'en';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -26,14 +29,39 @@ const pages = walk(join(SRC, 'pages')).filter(f => f.endsWith('.html')).map(file
   const meta = JSON.parse(m[1]);
   const rel = relative(join(SRC, 'pages'), file).replace(/\\/g, '/');
   const url = rel === 'index.html' ? '/' : rel === '404.html' ? '/404.html' : '/' + rel.replace(/index\.html$/, '');
-  return { ...meta, url, out: rel, body: raw.slice(m[0].length) };
+  return { lang: 'it', ...meta, url, out: rel, body: raw.slice(m[0].length) };
 });
+/* Coppie di lingua per hreflang: la pagina inglese indica in "alt" l'URL della pagina italiana equivalente */
+const ALT = {};
+for (const p of pages) if (p.alt) { ALT[p.url] = { it: p.alt, en: p.url }; ALT[p.alt] = { it: p.alt, en: p.url }; }
+function hreflang(p) {
+  const a = ALT[p.url]; if (!a) return '';
+  return `<link rel="alternate" hreflang="it" href="${site.url}${a.it}">\n<link rel="alternate" hreflang="en" href="${site.url}${a.en}">\n<link rel="alternate" hreflang="x-default" href="${site.url}${a.en}">`;
+}
 
 // ---------- parti comuni ----------
 const LOGO = `<svg viewBox="0 0 96 96" aria-hidden="true"><rect class="lt" width="96" height="96" rx="22" fill="#2438ff"/><path class="lm" fill="#fff" d="M51.47 34.54A24.5 24.5 0 1 0 48.32 65.32L88.14 25.5H68.35L38.42 55.42A10.5 10.5 0 1 1 41.05 44.95Z"/><path fill="#ffd23f" d="M70.45 51.05L89.9 70.5H70.1L60.55 60.95Z"/></svg>`;
 const FIND = (cls, ph) => `<div class="${cls}" data-find><input type="search" placeholder="${ph}" aria-label="Cerca un calcolatore" autocomplete="off"><ul hidden></ul></div>`;
 const MAIN_NAV = ['fisco', 'lavoro', 'risparmio', 'auto', 'date'];
+function headerEn(p) {
+  const nav = EN.tools.map(c => `<a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}>${c.short}</a>`).join('');
+  const it = ALT[p.url] ? ALT[p.url].it : '/';
+  const mob = `<div class="mnav" id="mnav" hidden><div class="mnav-in">
+${FIND('find mfind', 'What do you want to calculate?')}
+<div class="maccs"><details class="macc" open><summary><span class="mtx"><b>Calculators</b><small>${EN.tools.length} free tools</small></span><i aria-hidden="true"></i></summary><ul>${EN.tools.map(c => `<li><a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}>${c.name}</a></li>`).join('')}<li class="macc-all"><a href="/en/">All calculators →</a></li></ul></details></div>
+<p class="mfoot"><a href="${it}" hreflang="it" lang="it">Italiano</a><a href="/en/privacy/">Privacy</a></p>
+</div></div>`;
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/en/" aria-label="creditrix.it, home">${LOGO}creditrix</a>
+<nav class="nav" id="nav" aria-label="Main">${nav}<a href="${it}" hreflang="it" lang="it" title="Versione italiana">IT</a></nav>
+${p.url === '/en/' ? '' : FIND('find', 'Search a calculator')}
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div></header>
+${mob}`;
+}
 function header(p) {
+  if (isEn(p)) return headerEn(p);
   const C = k => site.categories.find(c => c.key === k);
   const nav = MAIN_NAV.map(k => C(k)).map(c =>
     `<a href="${c.url}"${p.section === c.key ? ' aria-current="page"' : ''}>${c.name}</a>`).join('');
@@ -70,7 +98,19 @@ ${FIND('find mfind', 'Cosa vuoi calcolare?')}
 </div></div>`;
 }
 
-function footer() {
+function footerEn(p) {
+  const it = ALT[p.url] ? ALT[p.url].it : '/';
+  return `<footer class="ftr"><div class="wrap">
+<div class="top">
+<div class="brand"><a class="logo" href="/en/">${LOGO}creditrix</a><p>Free calculators for money, tax and everyday maths. Every formula checked against official sources, and every calculation runs in your browser.</p></div>
+<div><h2>Calculators</h2><ul>${EN.tools.map(c => `<li><a href="${c.url}">${c.name}</a></li>`).join('')}</ul></div>
+<div><h2>About</h2><ul><li><a href="/en/">All calculators</a></li><li><a href="/en/privacy/">Privacy and cookies</a></li><li><a href="mailto:${site.email}">Contact</a></li><li><a href="${it}" hreflang="it" lang="it">Versione italiana</a></li></ul></div>
+</div>
+<div class="id"><p>© ${site.year} ${site.owner} · VAT IT${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Results are estimates for information only and are not financial, tax or legal advice.</p></div>
+</div></footer>`;
+}
+function footer(p) {
+  if (p && isEn(p)) return footerEn(p);
   const cats = `<div class="ftr-cats"><h2>Strumenti</h2><ul>${site.categories.map(c => `<li><a href="${c.url}">${c.long}</a></li>`).join('')}</ul></div>`;
   return `<footer class="ftr"><div class="wrap">
 <div class="top">
@@ -90,15 +130,15 @@ function schema(p) {
   if (p.crumbs) {
     graph.push({
       '@type': 'BreadcrumbList',
-      itemListElement: [['Home', '/'], ...p.crumbs].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) }))
+      itemListElement: [['Home', isEn(p) ? '/en/' : '/'], ...p.crumbs].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) }))
     });
   }
   if (p.app) {
     graph.push({
       '@type': 'WebApplication', name: p.app, url: abs(p.url), applicationCategory: p.appCat || 'FinanceApplication',
-      operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-      dateModified: p.updated, author: { '@type': 'Person', name: site.owner, url: site.url + '/metodologia/' }
+      operatingSystem: 'Any', inLanguage: isEn(p) ? 'en' : 'it-IT', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: isEn(p) ? 'USD' : 'EUR' },
+      dateModified: p.updated, author: { '@type': 'Person', name: site.owner, url: site.url + (isEn(p) ? '/en/' : '/metodologia/') }
     });
   }
   const faqs = [...p.body.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>\s*<\/details>/g)];
@@ -108,19 +148,20 @@ function schema(p) {
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: strip(f[1]), acceptedAnswer: { '@type': 'Answer', text: strip(f[2]) } }))
     });
   }
+  if (p.url === '/en/') graph.push({ '@type': 'WebSite', name: 'creditrix.it', url: site.url + '/en/', inLanguage: 'en' });
   if (p.url === '/') graph.push({ '@type': 'WebSite', name: 'creditrix.it', url: site.url + '/', inLanguage: 'it-IT' }, { '@type': 'Organization', name: 'creditrix.it', url: site.url + '/', logo: site.url + '/icon-512.png', email: 'info@creditrix.it', founder: { '@type': 'Person', name: site.owner } });
   return graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>` : '';
 }
 
 function crumbs(p) {
   if (!p.crumbs) return '';
-  const items = [['Home', '/'], ...p.crumbs];
-  return `<nav class="crumb" aria-label="Percorso"><ol>${items.map(([n, u], i) =>
+  const items = [['Home', isEn(p) ? '/en/' : '/'], ...p.crumbs];
+  return `<nav class="crumb" aria-label="${isEn(p) ? 'Breadcrumb' : 'Percorso'}"><ol>${items.map(([n, u], i) =>
     i === items.length - 1 ? `<li aria-current="page">${n}</li>` : `<li><a href="${u}">${n}</a></li>`).join('')}</ol></nav>`;
 }
 
 // ---------- sezioni riutilizzabili nel corpo ----------
-const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDate = (d, en) => new Date(d + 'T12:00:00').toLocaleDateString(en ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 const catName = k => site.categories.find(c => c.key === k).name;
 function tile(c) {
   const ex = c.ex ? `<div class="ex">${c.ex}</div>` : '';
@@ -217,12 +258,22 @@ function feat(keys, hot) {
 function catList(key) { return toolGrid(catItems(key)); }
 function side(p, body) {
   const toc = [...body.matchAll(/<h2 id="([\w-]+)">(.*?)<\/h2>/g)].map(m => `<li><a href="#${m[1]}">${strip(m[2])}</a></li>`).join('');
+  if (isEn(p)) {
+    const relEn = (p.related || []).map(k => EN.tools.find(x => x.key === k)).filter(Boolean).map(c => `<li><a href="${c.url}">${c.name}</a></li>`).join('');
+    return `<aside class="side">${toc ? `<h2>On this page</h2><ul class="toc">${toc}</ul>` : ''}${relEn ? `<h2>Related calculators</h2><ul>${relEn}</ul>` : ''}</aside>`;
+  }
   const rel = (p.related || []).map(k => site.calculators.find(x => x.key === k)).map(c =>
     c.live ? `<li><a href="${c.url}">${c.name}</a></li>` : `<li><span>${c.name} · in arrivo</span></li>`).join('');
   return `<aside class="side">${toc ? `<h2>In questa pagina</h2><ul class="toc">${toc}</ul>` : ''}${rel ? `<h2>Calcolatori correlati</h2><ul>${rel}</ul>` : ''}</aside>`;
 }
 const TRUST = `<ul class="trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Calcolo nel tuo browser, nessun dato salvato</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Formule da fonti ufficiali</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aggiornato ogni anno a gennaio</li></ul>`;
 const COPY = `<button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button>`;
+const TRUST_EN = TRUST.replace('Calcolo nel tuo browser, nessun dato salvato', 'Runs in your browser, nothing is stored').replace('Formule da fonti ufficiali', 'Formulas from official sources').replace('Aggiornato ogni anno a gennaio', 'Reviewed every January');
+const COPY_EN = COPY.replace('Copia risultato', 'Copy result').replace('Copia link', 'Copy link').replace('Stampa o PDF', 'Print or PDF');
+/* Schede della home inglese */
+function enCards(hot = true) {
+  return `<ul class="band-g band-row">${EN.tools.map((c, j) => `<li class="tli"><a class="tcard${hot && j === 0 ? ' top' : ''}" href="${c.url}">${hot && j === 0 ? '<span class="badge">Most used</span>' : ''}<span class="tmain"><span class="tic">${IC[c.ic] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex"><span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta}<i aria-hidden="true">→</i></span></a></li>`).join('')}</ul>`;
+}
 function partial(name, args) {
   let h = readFileSync(join(SRC, 'partials', name + '.html'), 'utf8');
   for (const kv of args) { const [k, v] = kv.split('='); h = h.replaceAll('{{' + k + '}}', v); }
@@ -398,7 +449,7 @@ function promo(key, p) {
   return '';
 }
 /* Widget incorporabili: /embed/<pagina>/ mostra solo il calcolatore, da mettere in un iframe su altri siti con link di credito */
-const canEmbed = p => p.app && p.body.includes('{{trust}}') && !p.noembed && p.index !== false;
+const canEmbed = p => !isEn(p) && p.app && p.body.includes('{{trust}}') && !p.noembed && p.index !== false;
 const slugOf = p => p.url.replace(/^\/|\/$/g, '');
 function embedCode(p) {
   const s = slugOf(p), id = 'crx-' + s;
@@ -447,17 +498,18 @@ function render(body, p) {
   body = body
     .replace(/\{\{homecats\}\}/g, homecats).replace(/\{\{homesections\}\}/g, homesections).replace(/\{\{homehub\}\}/g, homehub)
     .replace(/\{\{partial:([\w-]+)((?:\|\w+=[^|}]*)*)\}\}/g, (_, n, a) => partial(n, a.split('|').filter(Boolean)))
-    .replace(/\{\{updated\}\}/g, fmtDate(p.updated))
+    .replace(/\{\{updated\}\}/g, fmtDate(p.updated, isEn(p)))
     .replace(/\{\{grid:([\w,-]+)\}\}/g, (_, k) => toolGrid(k.split(',').map(x => site.calculators.find(c => c.key === x)), false))
     .replace(/\{\{feat:([\w,-]+)\}\}/g, (_, k) => { const a = k.split(','); return feat(a, a[0]); })
     .replace(/\{\{category:([\w-]+)\}\}/g, (_, k) => catList(k))
     .replace(/\{\{allcats\}\}/g, () => site.categories.map(c => { const g = catOf(c.key), n = catItems(c.key).length; return `<section class="allcat" id="${c.key}"><div class="band-h"><span class="band-ic">${g ? g.ic : ''}</span><div class="band-t"><h2><a href="${c.url}">${c.long}</a></h2><p>${n} strumenti gratuiti${g ? '. ' + g.d : ''}</p></div></div>\n${catList(c.key)}</section>`; }).join('\n'))
     .replace(/\{\{promo:([\w-]+)\}\}/g, (_, k) => promo(k, p))
-    .replace(/\{\{trust\}\}/g, TRUST)
+    .replace(/\{\{trust\}\}/g, isEn(p) ? TRUST_EN : TRUST)
+    .replace(/\{\{encards\}\}/g, () => enCards())
     .replace(/\{\{embedlist\}\}/g, () => embedList())
-    .replace(/\{\{copy\}\}/g, COPY)
+    .replace(/\{\{copy\}\}/g, isEn(p) ? COPY_EN : COPY)
     .replace(/\{\{bigfind\}\}/g, FIND('find bigfind', 'Cerca: IVA, TFR, interessi…'))
-    .replace(/\{\{disclaimer\}\}/g, `<p class="disc">I risultati sono indicativi e non costituiscono consulenza fiscale o legale. Per il tuo caso specifico rivolgiti a un commercialista o a un consulente del lavoro.</p>`)
+    .replace(/\{\{disclaimer\}\}/g, isEn(p) ? `<p class="disc">Results are estimates for information only and are not financial, tax or legal advice. For your own situation, check with an accountant or a qualified adviser.</p>` : `<p class="disc">I risultati sono indicativi e non costituiscono consulenza fiscale o legale. Per il tuo caso specifico rivolgiti a un commercialista o a un consulente del lavoro.</p>`)
     .replace(/\{\{owner\}\}/g, site.owner).replace(/\{\{vat\}\}/g, site.vat).replace(/\{\{email\}\}/g, site.email)
     .replace(/\{\{year\}\}/g, site.year).replace(/\{\{v\}\}/g, site.version);
   return body.replace(/\{\{side\}\}/g, () => side(p, body));
@@ -480,9 +532,9 @@ function withAds(html, p) {
 function page(p) {
   const canon = site.url + p.url;
   const robots = p.index === false ? '<meta name="robots" content="noindex,follow">' : '';
-  const calcs = site.calculators.filter(c => c.live).map(c => ({ n: c.name, d: c.desc, u: c.url, k: c.kw || '' }));
+  const calcs = (isEn(p) ? EN.tools : site.calculators.filter(c => c.live)).map(c => ({ n: c.name, d: c.desc, u: c.url, k: c.kw || '' }));
   return `<!DOCTYPE html>
-<html lang="it">
+<html lang="${isEn(p) ? 'en' : 'it'}"${p.cur ? ` data-cur="${p.cur}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -490,11 +542,12 @@ function page(p) {
 <meta name="description" content="${esc(p.description)}">
 ${p.url === '/404.html' ? '' : `<link rel="canonical" href="${canon}">`}
 ${robots}
+${hreflang(p)}
 <meta name="theme-color" content="#ffffff">
 ${AD.client ? `<meta name="google-adsense-account" content="${AD.client}">` : ''}
 ${AD.ads && AD.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD.client}" crossorigin="anonymous"></script>` : ''}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="${isEn(p) ? 'en_US' : 'it_IT'}">
 <meta property="og:site_name" content="creditrix.it">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
@@ -515,9 +568,9 @@ ${schema(p)}
 ${header(p)}
 <main id="main"><div class="wrap">
 ${withAds(render(p.body, p).replace('{{crumbs}}', crumbs(p)), p)}
-${p.app ? `<p class="psign">Calcolo fatto su creditrix.it · Siti e landing page per professionisti: fabiofregoni.com</p>` : ''}
+${p.app ? (isEn(p) ? `<p class="psign">Calculated on creditrix.it</p>` : `<p class="psign">Calcolo fatto su creditrix.it · Siti e landing page per professionisti: fabiofregoni.com</p>`) : ''}
 </div></main>
-${footer()}
+${footer(p)}
 <script type="application/json" id="calcs">${JSON.stringify(calcs)}</script>
 <script src="/assets/js/common.js?v=${site.version}" defer></script>
 ${(p.scripts || []).map(s => `<script src="${s}?v=${site.version}" defer></script>`).join('\n')}
@@ -576,5 +629,9 @@ ${lines.join('\n')}
 
 - [Metodologia e fonti](${site.url}/metodologia/): come verifico formule e aliquote
 - [Tutti i calcolatori](${site.url}/calcolatori/)
+
+## English
+
+${EN.tools.map(c => `- [${c.name}](${site.url}${c.url}): ${c.desc}.`).join('\n')}
 `);
 }

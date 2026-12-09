@@ -1,0 +1,102 @@
+<!--meta {
+  "lang": "en",
+  "alt": "/calcolo-giorni-tra-date/",
+  "title": "Date Calculator: days between dates, add or subtract days",
+  "description": "Free date calculator. Count the days, weeks and business days between two dates, or add and subtract days, weeks, months or years to find a date.",
+  "crumbs": [["Date calculator", "/en/date-calculator/"]],
+  "app": "Date calculator",
+  "appCat": "UtilitiesApplication",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/en-date.js"],
+  "related": ["percentage", "compound", "vat"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Date calculator</h1>
+<p class="lead">Count the days between two dates, including business days without weekends and US federal holidays. Or start from a date and add or subtract days, weeks, months or years.</p>
+<p class="upd">Updated {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-dt" aria-label="Date calculator">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="kind" role="group" aria-label="What do you want to calculate">
+      <button type="button" data-v="diff" aria-pressed="true">Days between dates</button>
+      <button type="button" data-v="add" aria-pressed="false">Add or subtract</button>
+    </div>
+    <div class="grp" data-k="diff">
+      <div class="mini">
+        <div><label class="lbl" for="d1">Start date</label><div class="fld sm"><input id="d1" type="date" value="2026-01-01" min="1900-01-01" max="2200-12-31"></div></div>
+        <div><label class="lbl" for="d2">End date</label><div class="fld sm"><input id="d2" type="date" value="2026-12-31" min="1900-01-01" max="2200-12-31"></div></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="incl"> Include the end date (add 1 day)</label>
+    </div>
+    <div class="grp" data-k="add" hidden>
+      <div><label class="lbl" for="d0">Start date</label><div class="fld sm"><input id="d0" type="date" value="2026-12-09" min="1900-01-01" max="2200-12-31"></div></div>
+      <div class="mini">
+        <div><label class="lbl" for="sign">Operation</label><div class="fld sm"><select id="sign"><option value="1">Add</option><option value="-1">Subtract</option></select></div></div>
+        <div><label class="lbl" for="nn">Amount</label><div class="fld sm"><input id="nn" data-range="1|365|1" inputmode="numeric" value="90"></div></div>
+      </div>
+      <div class="seg sm" id="unit" role="group" aria-label="Unit">
+        <button type="button" data-v="d" aria-pressed="true">Days</button>
+        <button type="button" data-v="b" aria-pressed="false">Business days</button>
+        <button type="button" data-v="w" aria-pressed="false">Weeks</button>
+        <button type="button" data-v="m" aria-pressed="false">Months</button>
+        <button type="button" data-v="y" aria-pressed="false">Years</button>
+      </div>
+    </div>
+    <details class="more">
+      <summary>Business days and holidays</summary>
+      <div>
+        <label class="chk"><input type="checkbox" id="hol" checked> Exclude US federal holidays from business days</label>
+        <p class="hint">Weekends are always excluded. When a holiday falls on a Saturday I use the Friday before, and on a Sunday the Monday after, as federal offices do.</p>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Days</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-short"><b>In short</b><p>To count the days between two dates, subtract the start date from the end date. From January 1 to December 31, 2026 there are 364 days, or 365 if you include the end date. 90 days after December 9, 2026 is Tuesday, March 9, 2027.</p></div>
+<h2 id="how">How to count the days between two dates</h2>
+<p>The usual convention counts the gap between the two dates without the first day. From March 1 to March 10 there are 9 days. If you need to count both ends, like the length of a hotel stay in nights plus one or the duration of a contract, tick “Include the end date” and the answer becomes 10.</p>
+<p>The calculator also shows the same span in weeks, in years, months and days, and in hours. It handles leap years for you. 2028 is the next leap year, with February 29.</p>
+
+<h2 id="business">How business days are counted</h2>
+<p>Business days are Monday to Friday. I take out weekends and, if you leave the box ticked, the 11 US federal holidays. These are New Year’s Day, Martin Luther King Jr. Day, Washington’s Birthday, Memorial Day, Juneteenth, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving and Christmas.</p>
+<p>Many private employers and banks follow a similar list, but not all of them. If you work in the UK or elsewhere, untick the box to count weekdays only.</p>
+
+<h3>Worked examples</h3>
+<div class="tw"><table>
+<thead><tr><th>Question</th><th class="r">Answer</th></tr></thead>
+<tbody>
+<tr><td>Days from January 1 to December 31, 2026</td><td class="r">364</td></tr>
+<tr><td>Same, including the end date</td><td class="r">365</td></tr>
+<tr><td>Weekdays in 2026 (Mon–Fri)</td><td class="r">261</td></tr>
+<tr><td>Business days in 2026, without federal holidays</td><td class="r">250</td></tr>
+<tr><td>90 days after December 9, 2026</td><td class="r">March 9, 2027</td></tr>
+<tr><td>6 months after August 31, 2026</td><td class="r">February 28, 2027</td></tr>
+</tbody></table></div>
+
+<h2 id="months">Adding months and years</h2>
+<p>Months have different lengths, so adding months is not the same as adding 30 days. I move the calendar month forward and keep the same day number. When that day does not exist, like adding one month to January 31, I use the last day of the month, which gives February 28.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How many days are there between two dates?</summary><div><p>Subtract the earlier date from the later one. Enter both dates above and the calculator gives days, weeks, months and business days in one go.</p></div></details>
+<details><summary>Does the day count include the start and end date?</summary><div><p>By default it counts the start date but not the end date, which is the standard way to measure a duration. Tick “Include the end date” to add one day.</p></div></details>
+<details><summary>How many business days are in a year?</summary><div><p>2026 has 261 weekdays. Without the 11 US federal holidays that fall on weekdays or are moved to them, there are 250 business days.</p></div></details>
+<details><summary>What date is 90 days from today?</summary><div><p>Choose “Add or subtract”, keep today’s date, type 90 and pick Days. From December 9, 2026 the answer is March 9, 2027.</p></div></details>
+<details><summary>How do I calculate a deadline in business days?</summary><div><p>Choose “Add or subtract” and then “Business days”. The calculator skips weekends and, if selected, federal holidays.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
