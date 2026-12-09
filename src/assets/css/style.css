@@ -1225,3 +1225,13 @@ body.is-embed{background:transparent}
 .is-embed .promo,.is-embed .aff,.is-embed .adx{display:none!important}
 .embf{margin:10px 2px 0;font-size:13px;color:var(--mut);text-align:right}
 .embf a{color:var(--blue);font-weight:600}
+
+/* Cambio lingua (sezione inglese): bandierina a destra dell'header su desktop, nel menu su mobile */
+.lsw{display:inline-flex;align-items:center;gap:8px;margin-left:-14px;height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;font-weight:600;font-size:14px;color:var(--ink2);text-decoration:none;flex:none;transition:border-color .2s,color .2s}
+.lsw:hover{border-color:var(--blue);color:var(--blue)}
+.nav+.lsw{margin-left:auto}
+.lsw svg,.lsw-m svg{width:20px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(16,19,28,.12);flex:none}
+.lsw-m{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:900px){.lsw{display:none}}
+.band-row.b2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.band-row.b2{grid-template-columns:minmax(0,1fr)}}

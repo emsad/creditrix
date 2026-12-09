@@ -46,16 +46,24 @@ const MAIN_NAV = ['fisco', 'lavoro', 'risparmio', 'auto', 'date'];
 function headerEn(p) {
   const nav = EN.tools.map(c => `<a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}>${c.short}</a>`).join('');
   const it = ALT[p.url] ? ALT[p.url].it : '/';
+  const hot = EN.tools[0];
+  const groups = EN_GROUPS().map(g => {
+    const items = g.k.map(k => EN.tools.find(c => c.key === k)), open = items.some(c => c.url === p.url);
+    return `<details class="macc"${open ? ' open' : ''}><summary><span class="mic">${g.ic}</span><span class="mtx"><b>${g.t}</b><small>${items.length} calculators</small></span><i aria-hidden="true"></i></summary><ul>${items.map(c => `<li><a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}>${c.short}</a></li>`).join('')}</ul></details>`;
+  }).join('');
   const mob = `<div class="mnav" id="mnav" hidden><div class="mnav-in">
 ${FIND('find mfind', 'What do you want to calculate?')}
-<div class="maccs"><details class="macc" open><summary><span class="mtx"><b>Calculators</b><small>${EN.tools.length} free tools</small></span><i aria-hidden="true"></i></summary><ul>${EN.tools.map(c => `<li><a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}>${c.name}</a></li>`).join('')}<li class="macc-all"><a href="/en/">All calculators →</a></li></ul></details></div>
-<p class="mfoot"><a href="${it}" hreflang="it" lang="it">Italiano</a><a href="/en/privacy/">Privacy</a></p>
+<a class="mhot" href="${hot.url}"><span class="badge">Most used</span><b>${hot.name}</b><small>${hot.desc}</small><span class="go">${hot.cta}<i aria-hidden="true">→</i></span></a>
+<div class="maccs">${groups}</div>
+<a class="mall" href="/en/">All calculators<i aria-hidden="true">→</i></a>
+<p class="mfoot"><a class="lsw-m" href="${it}" hreflang="it" lang="it"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>Italiano</a><a href="/en/privacy/">Privacy</a></p>
 </div></div>`;
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/en/" aria-label="creditrix.it, home">${LOGO}creditrix</a>
-<nav class="nav" id="nav" aria-label="Main">${nav}<a href="${it}" hreflang="it" lang="it" title="Versione italiana">IT</a></nav>
+<nav class="nav" id="nav" aria-label="Main">${nav}</nav>
 ${p.url === '/en/' ? '' : FIND('find', 'Search a calculator')}
+<a class="lsw" href="${it}" hreflang="it" lang="it" title="Versione italiana"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>IT</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div></header>
 ${mob}`;
@@ -273,6 +281,40 @@ const COPY_EN = COPY.replace('Copia risultato', 'Copy result').replace('Copia li
 /* Schede della home inglese */
 function enCards(hot = true) {
   return `<ul class="band-g band-row">${EN.tools.map((c, j) => `<li class="tli"><a class="tcard${hot && j === 0 ? ' top' : ''}" href="${c.url}">${hot && j === 0 ? '<span class="badge">Most used</span>' : ''}<span class="tmain"><span class="tic">${IC[c.ic] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex"><span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta}<i aria-hidden="true">→</i></span></a></li>`).join('')}</ul>`;
+}
+/* Home inglese: mappa a raggi con gli strumenti (non le aree) e fasce per gruppo, stesso stile della home italiana */
+const EN_GROUPS = () => [
+  { id: 'money', t: 'Money and tax', d: 'Grow your savings with compound interest and add or remove UK VAT in one click.', k: ['compound', 'vat'],
+    ic: S('<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.7 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6M12 6.5V8M12 16v1.5"/>') },
+  { id: 'everyday', t: 'Maths and dates', d: 'Percentages, discounts, days between dates and business days, with the working shown.', k: ['percentage', 'date'],
+    ic: S('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>') }
+];
+const EN_POS = [[250, 150], [950, 150], [980, 610], [220, 610]];
+function enhub() {
+  const W = 1200, H = 760, cx = 600, cy = 380;
+  const list = EN.tools.map((c, i) => {
+    const [x, y] = EN_POS[i], mx = (cx + x) / 2, my = (cy + y) / 2, dx = x - cx, dy = y - cy, k = (i % 2 ? .22 : -.22);
+    return { c, i, x, y, d: `M${cx} ${cy}Q${Math.round(mx - dy * k)} ${Math.round(my + dx * k)} ${x} ${y}` };
+  });
+  const lines = list.map(o => `<path id="hp${o.i}" class="hub-p hp${o.i}" d="${o.d}"/><circle class="hub-dot hd${o.i}" r="3.5"><animateMotion dur="${(5.5 + (o.i % 4) * .9).toFixed(1)}s" begin="${(-o.i * .7).toFixed(1)}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#hp${o.i}"/></animateMotion></circle>`).join('');
+  const cards = list.map(o => `<a class="hub-k hk${o.i}" href="${o.c.url}" style="left:${(o.x / W * 100).toFixed(2)}%;top:${(o.y / H * 100).toFixed(2)}%"><span class="hub-ic">${IC[o.c.ic] || ''}</span><span><b>${o.c.name}</b><small>${o.c.short === 'VAT calculator' ? 'UK rates 2026' : o.c.ex}</small></span></a>`).join('');
+  const hov = list.map(o => `.hub:has(.hk${o.i}:hover) .hp${o.i},.hub:has(.hk${o.i}:focus-visible) .hp${o.i}{stroke:var(--blue);stroke-opacity:1;stroke-width:2}`).join('');
+  return `<style>${hov}</style><div class="hub"><svg class="hub-l" viewBox="0 0 ${W} ${H}" aria-hidden="true"><circle class="hub-ring" cx="${cx}" cy="${cy}" r="150"/><circle class="hub-ring r2" cx="${cx}" cy="${cy}" r="205"/>${lines}</svg>
+<div class="hub-c"><span class="hub-c-in"><b>What do you need today?</b><small>${EN.tools.length} free calculators, more coming</small></span></div>
+${cards}</div>
+<div class="hjump-m"><h2>What do you need today?</h2><p class="muted">${EN.tools.length} free calculators. Pick one and start typing.</p><nav class="hjump" aria-label="Calculators">${EN.tools.map(c => `<a href="${c.url}"><span class="hj-ic">${IC[c.ic] || ''}</span><b>${c.name}</b><small>${c.desc}</small><i aria-hidden="true">→</i></a>`).join('')}</nav></div>`;
+}
+function enCard(c, top) {
+  return `<li class="tli"><a class="tcard${top ? ' top' : ''}" href="${c.url}">${top ? '<span class="badge">Most used</span>' : ''}<span class="tmain"><span class="tic">${IC[c.ic] || ''}</span><b>${c.name}</b><small>${c.desc}</small></span>${c.ex ? `<span class="tex"><span class="tex-v">${c.ex}</span></span>` : ''}<span class="tgo">${c.cta}<i aria-hidden="true">→</i></span></a></li>`;
+}
+function enbands() {
+  return EN_GROUPS().map((g, i) => {
+    const items = g.k.map(k => EN.tools.find(c => c.key === k));
+    return `<section class="band${i % 2 === 0 ? ' band-b' : ''}" id="${g.id}" aria-labelledby="h-${g.id}"><div class="band-in">
+<div class="band-h"><span class="band-ic">${g.ic}</span><div class="band-t"><h2 id="h-${g.id}">${g.t}</h2><p>${g.d}</p></div></div>
+<ul class="band-g band-row b2">${items.map((c, j) => enCard(c, i === 0 && j === 0)).join('')}</ul>
+</div></section>`;
+  }).join('\n');
 }
 function partial(name, args) {
   let h = readFileSync(join(SRC, 'partials', name + '.html'), 'utf8');
@@ -506,6 +548,7 @@ function render(body, p) {
     .replace(/\{\{promo:([\w-]+)\}\}/g, (_, k) => promo(k, p))
     .replace(/\{\{trust\}\}/g, isEn(p) ? TRUST_EN : TRUST)
     .replace(/\{\{encards\}\}/g, () => enCards())
+    .replace(/\{\{enbigfind\}\}/g, () => FIND('find bigfind', 'Search: percentage, VAT, interest…')).replace(/\{\{enhub\}\}/g, () => enhub()).replace(/\{\{enbands\}\}/g, () => enbands())
     .replace(/\{\{embedlist\}\}/g, () => embedList())
     .replace(/\{\{copy\}\}/g, isEn(p) ? COPY_EN : COPY)
     .replace(/\{\{bigfind\}\}/g, FIND('find bigfind', 'Cerca: IVA, TFR, interessi…'))
