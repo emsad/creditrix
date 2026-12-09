@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "55",
+  "version": "56",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -252,6 +252,18 @@
       "desc": "Sanzione ridotta e interessi per un F24 pagato in ritardo",
       "ex": "1.000 € pagati con 10 giorni di ritardo → <em>1.008,77 €</em>",
       "kw": "ravvedimento operoso sprint f24 ritardo omesso versamento sanzione ridotta interessi tasso legale codice tributo"
+    },
+    {
+      "key": "isee",
+      "cta": "Calcola l’ISEE",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-isee/",
+      "name": "Calcolo ISEE 2026",
+      "short": "Calcolo ISEE",
+      "desc": "ISEE ordinario e nuovo ISEE per assegno unico e bonus",
+      "ex": "Famiglia di 4, 45.000 € di redditi → <em>15.037,59 €</em>",
+      "kw": "isee simulazione calcolo dsu assegno unico adi bonus nido scala equivalenza franchigia prima casa 91500 patrimonio reddito"
     },
     {
       "key": "irpef",

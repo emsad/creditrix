@@ -1,0 +1,164 @@
+<!--meta {
+  "title": "Calcolo ISEE 2026: simulazione online con le nuove regole per l’assegno unico",
+  "description": "Simula il tuo ISEE 2026: ISEE ordinario e nuovo ISEE per assegno unico, ADI e bonus nido con la franchigia casa a 91.500 € e le maggiorazioni per i figli. Redditi, casa, affitto e risparmi.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo ISEE", "/calcolo-isee/"]],
+  "app": "Calcolo ISEE",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/isee.js"],
+  "related": ["stipendio", "imu", "colf"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo ISEE 2026</h1>
+<p class="lead">Scrivi chi c’è nella tua famiglia, i redditi, la casa e i risparmi. Ti mostro una stima dell’ISEE ordinario e del nuovo ISEE 2026 per assegno unico, assegno di inclusione e bonus nido, che con le regole della manovra è più basso.</p>
+<p class="upd">Aggiornato il {{updated}} con la legge di bilancio 2026</p>
+</div>
+
+<section class="calc" id="calc-isee" aria-label="Simulazione ISEE">
+  <form class="calc-in" id="f" novalidate>
+    <div class="mini">
+      <div><label class="lbl" for="comp">Persone nel nucleo</label><div class="fld sm" id="comp-f"><input id="comp" inputmode="numeric" autocomplete="off" value="4"></div></div>
+      <div><label class="lbl" for="figli">Di cui figli</label><div class="fld sm" id="figli-f"><input id="figli" inputmode="numeric" autocomplete="off" value="2"></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="min" checked> Ci sono figli minorenni e i genitori lavorano entrambi, o c’è un solo genitore</label>
+    <label class="chk" id="small-w"><input type="checkbox" id="small"> Almeno un figlio ha meno di 3 anni</label>
+    <div class="mini">
+      <div><label class="lbl" for="dip">Redditi da lavoro dipendente</label><div class="fld" id="dip-f"><input id="dip" inputmode="decimal" autocomplete="off" value="45.000"><span>€</span></div></div>
+      <div><label class="lbl" for="ndip">Quante persone</label><div class="fld sm" id="ndip-f"><input id="ndip" inputmode="numeric" autocomplete="off" value="2"></div></div>
+    </div>
+    <p class="hint">Somma dei redditi lordi del nucleo di due anni fa: per l’ISEE 2027 quelli del 2025.</p>
+    <div>
+      <label class="lbl" for="alt">Altri redditi</label>
+      <div class="fld" id="alt-f"><input id="alt" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+      <p class="hint">Partita IVA, forfettario, affitti incassati, redditi esenti.</p>
+    </div>
+    <div>
+      <span class="lbl" id="casa-l">La casa in cui vivete è</span>
+      <div class="seg" id="casa" role="group" aria-labelledby="casa-l">
+        <button type="button" data-v="p" aria-pressed="true">Di proprietà</button>
+        <button type="button" data-v="a" aria-pressed="false">In affitto</button>
+        <button type="button" data-v="x" aria-pressed="false">Altro</button>
+      </div>
+    </div>
+    <div class="mini" data-casa="p">
+      <div><label class="lbl" for="rend">Rendita catastale</label><div class="fld" id="rend-f"><input id="rend" inputmode="decimal" autocomplete="off" value="700"><span>€</span></div></div>
+      <div><label class="lbl" for="mutuo">Mutuo residuo</label><div class="fld" id="mutuo-f"><input id="mutuo" inputmode="decimal" autocomplete="off" value="80.000"><span>€</span></div></div>
+    </div>
+    <label class="chk" data-casa="p"><input type="checkbox" id="metro"> Abitiamo in un capoluogo di città metropolitana (Roma, Milano, Napoli, Torino…)</label>
+    <div data-casa="a" hidden>
+      <label class="lbl" for="aff">Canone d’affitto annuo</label>
+      <div class="fld" id="aff-f"><input id="aff" inputmode="decimal" autocomplete="off" value="8.400"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="mob">Conti, depositi e investimenti</label>
+      <div class="fld" id="mob-f"><input id="mob" inputmode="decimal" autocomplete="off" value="15.000"><span>€</span></div>
+      <p class="hint">Per i conti conta il valore più alto tra saldo al 31 dicembre e giacenza media.</p>
+    </div>
+    <details class="more">
+      <summary>Pensioni, altri immobili, titoli di Stato, disabilità</summary>
+      <div>
+        <div class="mini">
+          <div><label class="lbl" for="pen">Pensioni</label><div class="fld" id="pen-f"><input id="pen" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+          <div><label class="lbl" for="npen">Quante persone</label><div class="fld sm" id="npen-f"><input id="npen" inputmode="numeric" autocomplete="off" placeholder="1"></div></div>
+        </div>
+        <div class="mini">
+          <div><label class="lbl" for="rend2">Rendita altri immobili</label><div class="fld" id="rend2-f"><input id="rend2" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+          <div><label class="lbl" for="mutuo2">Loro mutuo residuo</label><div class="fld" id="mutuo2-f"><input id="mutuo2" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+        </div>
+        <div>
+          <label class="lbl" for="tit">Titoli di Stato, buoni e libretti postali</label>
+          <div class="fld" id="tit-f"><input id="tit" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+          <p class="hint">Sono esclusi dall’ISEE fino a 50.000 € per nucleo.</p>
+        </div>
+        <div>
+          <label class="lbl" for="dis">Persone con disabilità media, grave o non autosufficienti</label>
+          <div class="fld sm" id="dis-f"><input id="dis" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        </div>
+      </div>
+    </details>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">ISEE ordinario stimato</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>L’ISEE è la somma dei redditi e del 20% del patrimonio, divisa per la scala di equivalenza. Dal 2026 esistono due valori: quello ordinario e uno più basso per assegno unico, assegno di inclusione, SFL, bonus nido e bonus nuovi nati. Una famiglia di 4 persone con 45.000 € di redditi da lavoro dipendente ha un ISEE ordinario di circa 15.000 € e uno per l’assegno unico di circa 14.500 €.</p></div>
+
+<h2 id="formula">Come si calcola l’ISEE</h2>
+<p class="formula">ISEE = (ISR + 20% × ISP) ÷ scala di equivalenza<br>ISR = redditi − franchigie · ISP = patrimonio immobiliare e mobiliare − franchigie</p>
+<p>I redditi sono quelli di due anni prima rispetto alla DSU. Per un ISEE chiesto nel 2027 contano i redditi del 2025. I patrimoni sono quelli al 31 dicembre del secondo anno precedente.</p>
+
+<h2 id="franchigie">Le franchigie sui redditi</h2>
+<div class="tw"><table>
+<thead><tr><th>Voce</th><th class="r">Quanto si toglie</th></tr></thead>
+<tbody>
+<tr><td>Lavoro dipendente</td><td class="r">20%, fino a 3.000 € a persona</td></tr>
+<tr><td>Pensione</td><td class="r">20%, fino a 1.000 € a persona</td></tr>
+<tr><td>Affitto della casa</td><td class="r">fino a 7.000 € + 500 € per figlio dal terzo</td></tr>
+<tr><td>Spese sanitarie per disabili</td><td class="r">fino a 5.000 €</td></tr>
+</tbody></table></div>
+
+<h2 id="patrimonio">Casa e risparmi: cosa conta</h2>
+<p>Gli immobili valgono quanto la base IMU, cioè la rendita catastale × 1,05 × 160 per le abitazioni, meno il mutuo residuo. La casa in cui vivi non conta fino a una soglia. Sopra la soglia conta per due terzi della parte che eccede.</p>
+<p>Dai risparmi si toglie una franchigia di 6.000 €, più 2.000 € per ogni componente dopo il primo, fino a 10.000 €. Si aggiungono 1.000 € per ogni figlio dal terzo. Titoli di Stato, buoni fruttiferi e libretti postali sono esclusi fino a 50.000 €.</p>
+
+<h2 id="novita-2026">Le novità 2026 per assegno unico e bonus</h2>
+<p>La legge di bilancio 2026 ha creato un ISEE più favorevole che vale solo per assegno unico, assegno di inclusione, supporto per la formazione e il lavoro, bonus asilo nido e bonus nuovi nati. Per tutte le altre prestazioni resta l’ISEE ordinario.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th class="r">ISEE ordinario</th><th class="r">Assegno unico e bonus</th></tr></thead>
+<tbody>
+<tr><td>Soglia casa di abitazione</td><td class="r">52.500 €</td><td class="r">91.500 € (120.000 € nei capoluoghi di città metropolitana)</td></tr>
+<tr><td>Aumento per figlio</td><td class="r">2.500 € dal terzo</td><td class="r">2.500 € dal secondo</td></tr>
+<tr><td>Maggiorazione 2 figli</td><td class="r">–</td><td class="r">0,10</td></tr>
+<tr><td>Maggiorazione 3 figli</td><td class="r">0,20</td><td class="r">0,25</td></tr>
+<tr><td>Maggiorazione 4 figli</td><td class="r">0,35</td><td class="r">0,40</td></tr>
+<tr><td>Maggiorazione 5 o più figli</td><td class="r">0,50</td><td class="r">0,55</td></tr>
+</tbody></table></div>
+<p>Le città metropolitane sono Bari, Bologna, Cagliari, Catania, Firenze, Genova, Messina, Milano, Napoli, Palermo, Reggio Calabria, Roma, Sassari, Torino e Venezia. Non serve una nuova DSU: l’INPS calcola il secondo valore da sola.</p>
+
+<h2 id="scala">Scala di equivalenza</h2>
+<div class="tw"><table>
+<thead><tr><th>Persone nel nucleo</th><th class="r">Parametro</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="r">1,00</td></tr>
+<tr><td>2</td><td class="r">1,57</td></tr>
+<tr><td>3</td><td class="r">2,04</td></tr>
+<tr><td>4</td><td class="r">2,46</td></tr>
+<tr><td>5</td><td class="r">2,85</td></tr>
+<tr><td>Ogni persona in più</td><td class="r">+0,35</td></tr>
+</tbody></table></div>
+<p>Si aggiungono 0,2 se ci sono figli minorenni e i genitori lavorano entrambi, o c’è un solo genitore. Diventa 0,3 con un figlio sotto i 3 anni. Si aggiungono 0,5 per ogni persona con disabilità media, grave o non autosufficiente.</p>
+
+<h2 id="dove">Dove si fa l’ISEE ufficiale</h2>
+<p>L’ISEE vero si ottiene presentando la DSU, la Dichiarazione sostitutiva unica. Puoi farla da solo sul sito dell’INPS, anche in versione precompilata con SPID o CIE, oppure gratis a un CAF. Vale fino al 31 dicembre dell’anno in cui la presenti.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcola l’ISEE da soli?</summary><div><p>Somma i redditi del nucleo, togli le franchigie, aggiungi il 20% del patrimonio che supera le soglie e dividi per la scala di equivalenza. Il calcolatore qui sopra lo fa per te.</p></div></details>
+<details><summary>Quali redditi contano per l’ISEE 2027?</summary><div><p>Quelli del 2025, cioè del secondo anno prima della DSU. I patrimoni sono quelli al 31 dicembre 2025.</p></div></details>
+<details><summary>La prima casa conta nell’ISEE?</summary><div><p>Solo per la parte sopra 52.500 €, al netto del mutuo, e per due terzi. Per assegno unico e bonus la soglia sale a 91.500 €, o 120.000 € nei capoluoghi di città metropolitana.</p></div></details>
+<details><summary>Il conto corrente entra nell’ISEE?</summary><div><p>Sì, con il valore più alto tra il saldo al 31 dicembre e la giacenza media annua. Dal totale dei risparmi si toglie una franchigia da 6.000 a 10.000 € in base al nucleo.</p></div></details>
+<details><summary>Perché ho due valori ISEE nel 2026?</summary><div><p>Per la legge di bilancio 2026: assegno unico, assegno di inclusione, SFL, bonus nido e bonus nuovi nati usano un ISEE più basso, con più franchigia sulla casa e più peso ai figli.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.consiglio.ministri:decreto:2013-12-05;159" rel="noopener"><span><b>DPCM 5 dicembre 2013, n. 159</b><span>regolamento ISEE: articoli 4 e 5 e allegato 1, su Normattiva</span></span></a></li>
+<li><a href="https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.01.messaggio-numero-102-del-12-01-2026_15133.html" rel="noopener"><span><b>Messaggio INPS n. 102 del 12 gennaio 2026</b><span>ISEE per specifiche prestazioni familiari e per l’inclusione</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199" rel="noopener"><span><b>Legge 30 dicembre 2025, n. 199, art. 1, comma 208</b><span>legge di bilancio 2026, su Normattiva</span></span></a></li>
+</ul>
+<p class="small muted">Regole controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
