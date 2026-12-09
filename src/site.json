@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "53",
+  "version": "54",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -180,6 +180,30 @@
       "desc": "Controlla se un IBAN è corretto, con ABI, CAB e CIN",
       "ex": "IT60 X054 2811 1010 0000 0123 456 → <em>valido</em>",
       "kw": "iban verifica controllo corretto valido abi cab cin conto corrente bonifico calcolo iban codice"
+    },
+    {
+      "key": "cf",
+      "cta": "Calcola il codice",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-codice-fiscale/",
+      "name": "Calcolo codice fiscale",
+      "short": "Codice fiscale",
+      "desc": "Il codice fiscale da nome, data e luogo di nascita, anche per nati all’estero",
+      "ex": "Maria Rossi, Roma 10/12/1985 → <em>RSSMRA85T50H501S</em>",
+      "kw": "calcolo codice fiscale online gratis come si calcola nati all'estero stranieri comuni soppressi codice catastale belfiore omocodia tessera sanitaria"
+    },
+    {
+      "key": "cfinv",
+      "cta": "Verifica il codice",
+      "cat": "fisco",
+      "live": true,
+      "url": "/codice-fiscale-inverso/",
+      "name": "Codice fiscale inverso",
+      "short": "CF inverso",
+      "desc": "Controlla un codice fiscale e ricava sesso, data e luogo di nascita",
+      "ex": "RSSMRA85T50H501S → <em>donna, 10/12/1985, Roma</em>",
+      "kw": "codice fiscale inverso calcolo contrario verifica controllo codice fiscale corretto valido data di nascita luogo di nascita carattere di controllo"
     },
     {
       "key": "pivacheck",

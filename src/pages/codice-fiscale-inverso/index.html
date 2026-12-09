@@ -1,0 +1,78 @@
+<!--meta {
+  "title": "Codice fiscale inverso: verifica e ricava data e luogo di nascita",
+  "description": "Incolla un codice fiscale: controllo se è corretto e ricavo sesso, data e comune o Stato di nascita. Calcolo inverso gratuito, senza inviare i dati a nessun server.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Codice fiscale inverso", "/codice-fiscale-inverso/"]],
+  "app": "Codice fiscale inverso",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/cf-data.js", "/assets/js/cf.js"],
+  "related": ["cf", "pivacheck", "iban"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Codice fiscale inverso</h1>
+<p class="lead">Hai un codice fiscale e vuoi sapere se è giusto? Incollalo qui. Controllo il carattere finale e ricavo sesso, data e luogo di nascita.</p>
+<p class="upd">Aggiornato il {{updated}} con i codici dei comuni 2026</p>
+</div>
+
+<section class="calc" id="calc-cf" data-mode="inv" aria-label="Verifica codice fiscale">
+  <form class="calc-in" id="f" novalidate autocomplete="off">
+    <div>
+      <label class="lbl" for="cfin">Codice fiscale</label>
+      <div class="fld" id="cfin-f"><input id="cfin" class="mono" maxlength="20" autocomplete="off" spellcheck="false" autocapitalize="characters" value="RSSMRA85T50H501S"></div>
+      <p class="hint">16 caratteri, maiuscole o minuscole. Gli spazi li tolgo io.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Esito della verifica</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Dal codice fiscale si ricavano sesso, data e luogo di nascita: il giorno sopra 40 indica una donna, la nona lettera il mese e i caratteri dal 12° al 15° il comune o lo Stato estero. L’ultimo carattere serve a controllare che il codice sia scritto bene. Non si possono ricavare nome e cognome completi.</p></div>
+
+<h2 id="leggere">Come leggere un codice fiscale</h2>
+<div class="tw"><table>
+<thead><tr><th>Caratteri</th><th>Cosa indicano</th><th class="r">In RSSMRA85T50H501S</th></tr></thead>
+<tbody>
+<tr><td>1-3</td><td>Consonanti e vocali del cognome</td><td class="r">RSS</td></tr>
+<tr><td>4-6</td><td>Consonanti e vocali del nome</td><td class="r">MRA</td></tr>
+<tr><td>7-8</td><td>Anno di nascita</td><td class="r">85</td></tr>
+<tr><td>9</td><td>Mese di nascita</td><td class="r">T, dicembre</td></tr>
+<tr><td>10-11</td><td>Giorno, più 40 se donna</td><td class="r">50, donna nata il 10</td></tr>
+<tr><td>12-15</td><td>Comune o Stato di nascita</td><td class="r">H501, Roma</td></tr>
+<tr><td>16</td><td>Carattere di controllo</td><td class="r">S</td></tr>
+</tbody></table></div>
+
+<h2 id="controllo">Come funziona il carattere di controllo</h2>
+<p>Ai 15 caratteri si assegna un valore, diverso per le posizioni pari e dispari. Si sommano, si divide per 26 e il resto diventa una lettera: 0 è A, 1 è B, fino a 25 che è Z. Se cambi anche un solo carattere, quasi sempre la lettera finale non torna più. Per questo il controllo trova gli errori di battitura.</p>
+
+<h2 id="limiti">Cosa non si può sapere</h2>
+<p>Il controllo è formale: dice se il codice è costruito bene, non se è stato davvero assegnato a qualcuno. Per verificarlo c’è il servizio di verifica del codice fiscale dell’Agenzia delle Entrate. L’anno ha solo due cifre, quindi 25 può essere il 1925 o il 2025: scelgo il più probabile.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Dal codice fiscale si risale al nome?</summary><div><p>No. Si vedono solo le 3 lettere del cognome e le 3 del nome, che corrispondono a molte persone diverse.</p></div></details>
+<details><summary>Come capisco se il codice fiscale è di un uomo o di una donna?</summary><div><p>Guarda il 10° e l’11° carattere: se il numero è sopra 40 è una donna, altrimenti un uomo.</p></div></details>
+<details><summary>Cosa significa una lettera al posto di un numero?</summary><div><p>È un caso di omocodia: l’Agenzia ha sostituito una cifra con una lettera per distinguere due persone con lo stesso codice. Il calcolo inverso ne tiene conto.</p></div></details>
+<details><summary>Il codice fiscale che inserisco viene salvato?</summary><div><p>No. La verifica avviene nel tuo browser e il codice non viene inviato né inserito nel link della pagina.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;605" rel="noopener"><span><b>DPR 605/1973</b><span>istituzione del codice fiscale, su Normattiva</span></span></a></li>
+<li><a href="https://telematici.agenziaentrate.gov.it/VerificaCF/Scegli.do?parameter=verificaCf" rel="noopener"><span><b>Agenzia delle Entrate</b><span>verifica ufficiale dell’esistenza di un codice fiscale</span></span></a></li>
+<li><a href="https://www.anagrafenazionale.interno.it/area-tecnica/tabelle-di-decodifica/" rel="noopener"><span><b>ANPR, Ministero dell’Interno</b><span>archivio storico dei comuni e codici degli Stati esteri</span></span></a></li>
+</ul>
+<p class="small muted">Elenchi controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
