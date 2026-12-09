@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo termini processuali | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-termini-processuali/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=58">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-termini" aria-label="Calcolatore termini processuali">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="pre">Termine</label>
+      <div class="fld"><select id="pre">
+        <option value="">Scelgo io la durata</option>
+        <option value="app">Appello: 30 giorni dalla notifica (art. 325)</option>
+        <option value="cass">Ricorso per cassazione: 60 giorni dalla notifica (art. 325)</option>
+        <option value="lungo">Termine lungo: 6 mesi dalla pubblicazione (art. 327)</option>
+        <option value="di">Opposizione a decreto ingiuntivo: 40 giorni (art. 641)</option>
+        <option value="cost">Costituzione del convenuto: 70 giorni prima dell’udienza (art. 166)</option>
+        <option value="m1">Prima memoria: 40 giorni prima dell’udienza (art. 171-ter)</option>
+        <option value="m2">Seconda memoria: 20 giorni prima dell’udienza (art. 171-ter)</option>
+        <option value="m3">Terza memoria: 10 giorni prima dell’udienza (art. 171-ter)</option>
+      </select></div>
+    </div>
+    <div class="seg" id="dir" role="group" aria-label="Direzione del calcolo">
+      <button type="button" data-v="f" aria-pressed="true">In avanti</button>
+      <button type="button" data-v="b" aria-pressed="false">A ritroso</button>
+    </div>
+    <div>
+      <label class="lbl" for="d0" id="d0-l">Data di partenza</label>
+      <div class="fld sm"><input id="d0" type="date" min="1990-01-01" max="2100-12-31"></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="nn">Durata</label><div class="fld sm"><input id="nn" inputmode="numeric" autocomplete="off" value="30"></div></div>
+      <div class="seg sm" id="unit" role="group" aria-label="Unità">
+        <button type="button" data-v="g" aria-pressed="true">Giorni</button>
+        <button type="button" data-v="m" aria-pressed="false">Mesi</button>
+        <button type="button" data-v="a" aria-pressed="false">Anni</button>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="susp" checked> Applico la sospensione feriale dal 1° al 31 agosto</label>
+    <label class="chk"><input type="checkbox" id="sat" checked> Sposto la scadenza anche se cade di sabato</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Scadenza del termine</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-termini-processuali/" rel="noopener">Calcolo termini processuali</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=58" defer></script>
+<script src="/assets/js/termini.js?v=58" defer></script>
+</body>
+</html>
