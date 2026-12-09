@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo danno biologico | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-danno-biologico/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=61">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-danno" aria-label="Calcolatore danno biologico">
+  <form class="calc-in" id="f" novalidate>
+    <div class="mini">
+      <div><label class="lbl" for="punti">Invalidità permanente</label><div class="fld sm" id="punti-f"><input id="punti" inputmode="numeric" autocomplete="off" value="3"><span>punti</span></div></div>
+      <div><label class="lbl" for="eta">Età</label><div class="fld sm" id="eta-f"><input id="eta" inputmode="numeric" autocomplete="off" value="35"><span>anni</span></div></div>
+    </div>
+    <p class="hint">Punti e giorni li trovi nella perizia del medico legale. L’età è quella al momento del sinistro.</p>
+    <span class="lbl">Giorni di inabilità temporanea</span>
+    <div class="mini">
+      <div><label class="lbl" for="t100">Totale (100%)</label><div class="fld sm" id="t100-f"><input id="t100" inputmode="numeric" autocomplete="off" value="10"><span>giorni</span></div></div>
+      <div><label class="lbl" for="t75">Parziale al 75%</label><div class="fld sm" id="t75-f"><input id="t75" inputmode="numeric" autocomplete="off" placeholder="0"><span>giorni</span></div></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="t50">Parziale al 50%</label><div class="fld sm" id="t50-f"><input id="t50" inputmode="numeric" autocomplete="off" value="20"><span>giorni</span></div></div>
+      <div><label class="lbl" for="t25">Parziale al 25%</label><div class="fld sm" id="t25-f"><input id="t25" inputmode="numeric" autocomplete="off" value="20"><span>giorni</span></div></div>
+    </div>
+    <div>
+      <label class="lbl" for="pers">Personalizzazione <small>(facoltativo, fino al 20%)</small></label>
+      <div class="fld sm" id="pers-f"><input id="pers" inputmode="decimal" autocomplete="off" placeholder="0"><span>%</span></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risarcimento stimato</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-danno-biologico/" rel="noopener">Calcolo danno biologico</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=61" defer></script>
+<script src="/assets/js/danno.js?v=61" defer></script>
+</body>
+</html>
