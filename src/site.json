@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "49",
+  "version": "50",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -120,6 +120,18 @@
       "desc": "Prestazione occasionale e compensi con ritenuta, dal lordo al netto e ritorno",
       "ex": "1.000 € di prestazione occasionale → <em>800,00 € netti</em>",
       "kw": "ritenuta d'acconto 20% prestazione occasionale ricevuta netto lordo scorporo provvigioni agenti diritti d'autore gestione separata inps 5000 euro codice tributo 1040 1038 certificazione unica"
+    },
+    {
+      "key": "avvocato",
+      "cta": "Calcola la parcella",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-compenso-avvocato/",
+      "name": "Calcolo compenso avvocato",
+      "short": "Compenso avvocato",
+      "desc": "Parcella con i parametri forensi per cause, decreti ingiuntivi e lettere",
+      "ex": "Causa in tribunale da 15.000 € → <em>5.077 € di compenso</em>",
+      "kw": "compenso avvocato avvocati parcella parametri forensi dm 55/2014 dm 147/2022 preventivo causa civile tribunale giudice di pace appello cassazione decreto ingiuntivo precetto stragiudiziale lettera spese legali liquidazione"
     },
     {
       "key": "mora",

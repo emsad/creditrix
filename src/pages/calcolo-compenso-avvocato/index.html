@@ -1,0 +1,121 @@
+<!--meta {
+  "title": "Calcolo compenso avvocato 2026: parcella con i parametri forensi",
+  "description": "Calcola la parcella dell’avvocato con i parametri del DM 55/2014 aggiornati dal DM 147/2022: tribunale, giudice di pace, appello, decreto ingiuntivo, precetto e stragiudiziale, con spese generali, CPA e IVA.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo compenso avvocato", "/calcolo-compenso-avvocato/"]],
+  "app": "Calcolo compenso avvocato",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/avvocato.js"],
+  "related": ["fattura", "mora", "ritenuta"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo compenso avvocato 2026</h1>
+<p class="lead">Quanto costa un avvocato per una causa o per una lettera? Scegli il tipo di procedimento e il valore. Ti mostro la parcella con i parametri ministeriali in vigore, fase per fase, con spese generali, cassa e IVA.</p>
+<p class="upd">Aggiornato il {{updated}} con i parametri del DM 147/2022</p>
+</div>
+
+<section class="calc" id="calc-avv" aria-label="Calcolatore compenso avvocato">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="tab">Tipo di attività</label>
+      <div class="fld sm"><select id="tab">
+        <option value="trib">Causa civile in tribunale</option>
+        <option value="gdp">Causa davanti al giudice di pace</option>
+        <option value="lav">Causa di lavoro</option>
+        <option value="app">Appello</option>
+        <option value="cass">Ricorso in Cassazione</option>
+        <option value="di">Decreto ingiuntivo</option>
+        <option value="prec">Atto di precetto</option>
+        <option value="stra">Assistenza stragiudiziale, per esempio lettere e trattative</option>
+      </select></div>
+    </div>
+    <div id="val-w">
+      <label class="lbl" for="val">Valore della causa o della pratica</label>
+      <div class="fld" id="val-f"><input id="val" data-range="1000|520000|1000" inputmode="decimal" autocomplete="off" value="15.000"><span>€</span></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="ind"> Valore indeterminabile</label>
+    <div id="ph" role="group" aria-label="Fasi svolte"></div>
+    <div>
+      <label class="lbl" for="adj">Aumento o riduzione rispetto ai valori medi: <b id="adj-o">0%</b></label>
+      <input id="adj" type="range" min="-50" max="50" step="5" value="0" style="width:100%">
+      <p class="hint">Il giudice può ridurre fino al 50% le cause semplici e aumentare fino al 50% quelle complesse o di grande valore.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="sg" checked> Spese generali 15%</label>
+    <label class="chk"><input type="checkbox" id="cpa" checked> Cassa avvocati 4%</label>
+    <label class="chk"><input type="checkbox" id="iva" checked> IVA 22%</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Totale parcella</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Per una causa civile in tribunale da 15.000 € il compenso medio dell’avvocato è 5.077 €, tra un minimo di 2.538,50 € e un massimo di 7.615,50 €. Con spese generali, cassa e IVA la parcella media arriva a 7.407,95 €. Sono i parametri del DM 55/2014 aggiornati nel 2022, che valgono se non c’è un accordo scritto.</p></div>
+
+<h2 id="come">Come si calcola il compenso dell’avvocato</h2>
+<p>Se avvocato e cliente non hanno firmato un accordo sul compenso, si usano i parametri del Ministero della Giustizia. Sono gli stessi che il giudice applica quando condanna chi perde a pagare le spese legali.</p>
+<p>Il compenso dipende da due cose: il tipo di procedimento e il valore della causa, diviso in scaglioni. Nelle cause il compenso si somma fase per fase: studio della controversia, fase introduttiva, istruzione e trattazione, decisione. Si paga solo per le fasi davvero svolte. Una causa che si chiude con un accordo dopo il primo atto, per esempio, non arriva alla fase decisionale.</p>
+<p class="formula">Compenso = somma delle fasi svolte, ai valori medi ± fino al 50%<br>Parcella = compenso + 15% spese generali + 4% cassa + 22% IVA</p>
+
+<h3>Esempi pratici, ai valori medi</h3>
+<div class="tw"><table>
+<thead><tr><th>Caso</th><th class="r">Compenso</th><th class="r">Parcella con SG, CPA e IVA</th></tr></thead>
+<tbody>
+<tr><td>Causa in tribunale da 15.000 €, tutte le fasi</td><td class="r">5.077,00 €</td><td class="r">7.407,95 €</td></tr>
+<tr><td>Causa dal giudice di pace da 3.000 €</td><td class="r">1.265,00 €</td><td class="r">1.845,79 €</td></tr>
+<tr><td>Decreto ingiuntivo per 10.000 €</td><td class="r">567,00 €</td><td class="r">827,32 €</td></tr>
+<tr><td>Lettera e trattativa stragiudiziale per 8.000 €</td><td class="r">1.985,00 €</td><td class="r">2.896,35 €</td></tr>
+</tbody></table></div>
+
+<h2 id="tabelle">Tabelle dei parametri forensi 2026</h2>
+<p>Valori medi in euro del DM 55/2014, come aggiornato dal DM 147/2022 in vigore dal 23 ottobre 2022. Sono ancora quelli in vigore nel 2026.</p>
+<h3>Causa civile in tribunale</h3>
+<div class="tw"><table><thead><tr><th>Valore</th><th class="r">Studio</th><th class="r">Introduttiva</th><th class="r">Istruttoria</th><th class="r">Decisionale</th><th class="r">Totale</th></tr></thead><tbody><tr><td>fino a 1.100</td><td class="r">131 €</td><td class="r">131 €</td><td class="r">200 €</td><td class="r">200 €</td><td class="r">662 €</td></tr><tr><td>1.101 – 5.200</td><td class="r">425 €</td><td class="r">425 €</td><td class="r">851 €</td><td class="r">851 €</td><td class="r">2.552 €</td></tr><tr><td>5.201 – 26.000</td><td class="r">919 €</td><td class="r">777 €</td><td class="r">1.680 €</td><td class="r">1.701 €</td><td class="r">5.077 €</td></tr><tr><td>26.001 – 52.000</td><td class="r">1.701 €</td><td class="r">1.204 €</td><td class="r">1.806 €</td><td class="r">2.905 €</td><td class="r">7.616 €</td></tr><tr><td>52.001 – 260.000</td><td class="r">2.552 €</td><td class="r">1.628 €</td><td class="r">5.670 €</td><td class="r">4.253 €</td><td class="r">14.103 €</td></tr><tr><td>260.001 – 520.000</td><td class="r">3.544 €</td><td class="r">2.338 €</td><td class="r">10.411 €</td><td class="r">6.164 €</td><td class="r">22.457 €</td></tr></tbody></table></div>
+<h3>Giudice di pace</h3>
+<div class="tw"><table><thead><tr><th>Valore</th><th class="r">Studio</th><th class="r">Introduttiva</th><th class="r">Istruttoria</th><th class="r">Decisionale</th><th class="r">Totale</th></tr></thead><tbody><tr><td>fino a 1.100</td><td class="r">68 €</td><td class="r">68 €</td><td class="r">68 €</td><td class="r">142 €</td><td class="r">346 €</td></tr><tr><td>1.101 – 5.200</td><td class="r">236 €</td><td class="r">252 €</td><td class="r">352 €</td><td class="r">425 €</td><td class="r">1.265 €</td></tr><tr><td>5.201 – 26.000</td><td class="r">425 €</td><td class="r">352 €</td><td class="r">567 €</td><td class="r">746 €</td><td class="r">2.090 €</td></tr></tbody></table></div>
+<h3>Corte d’appello</h3>
+<div class="tw"><table><thead><tr><th>Valore</th><th class="r">Studio</th><th class="r">Introduttiva</th><th class="r">Istruttoria</th><th class="r">Decisionale</th><th class="r">Totale</th></tr></thead><tbody><tr><td>fino a 1.100</td><td class="r">142 €</td><td class="r">142 €</td><td class="r">179 €</td><td class="r">210 €</td><td class="r">673 €</td></tr><tr><td>1.101 – 5.200</td><td class="r">536 €</td><td class="r">536 €</td><td class="r">992 €</td><td class="r">851 €</td><td class="r">2.915 €</td></tr><tr><td>5.201 – 26.000</td><td class="r">1.134 €</td><td class="r">921 €</td><td class="r">1.843 €</td><td class="r">1.911 €</td><td class="r">5.809 €</td></tr><tr><td>26.001 – 52.000</td><td class="r">2.058 €</td><td class="r">1.418 €</td><td class="r">3.045 €</td><td class="r">3.470 €</td><td class="r">9.991 €</td></tr><tr><td>52.001 – 260.000</td><td class="r">2.977 €</td><td class="r">1.911 €</td><td class="r">4.326 €</td><td class="r">5.103 €</td><td class="r">14.317 €</td></tr><tr><td>260.001 – 520.000</td><td class="r">4.389 €</td><td class="r">2.552 €</td><td class="r">5.880 €</td><td class="r">7.298 €</td><td class="r">20.119 €</td></tr></tbody></table></div>
+<details class="yr"><summary>Cause di lavoro, Cassazione, decreto ingiuntivo, precetto e stragiudiziale</summary>
+<h3>Cause di lavoro</h3>
+<div class="tw"><table><thead><tr><th>Valore</th><th class="r">Studio</th><th class="r">Introduttiva</th><th class="r">Istruttoria</th><th class="r">Decisionale</th><th class="r">Totale</th></tr></thead><tbody><tr><td>fino a 1.100</td><td class="r">210 €</td><td class="r">126 €</td><td class="r">126 €</td><td class="r">179 €</td><td class="r">641 €</td></tr><tr><td>1.101 – 5.200</td><td class="r">888 €</td><td class="r">425 €</td><td class="r">567 €</td><td class="r">746 €</td><td class="r">2.626 €</td></tr><tr><td>5.201 – 26.000</td><td class="r">1.822 €</td><td class="r">777 €</td><td class="r">1.172 €</td><td class="r">1.617 €</td><td class="r">5.388 €</td></tr><tr><td>26.001 – 52.000</td><td class="r">3.245 €</td><td class="r">1.202 €</td><td class="r">1.880 €</td><td class="r">2.930 €</td><td class="r">9.257 €</td></tr><tr><td>52.001 – 260.000</td><td class="r">4.763 €</td><td class="r">1.701 €</td><td class="r">2.678 €</td><td class="r">4.253 €</td><td class="r">13.395 €</td></tr><tr><td>260.001 – 520.000</td><td class="r">6.668 €</td><td class="r">2.336 €</td><td class="r">3.623 €</td><td class="r">6.290 €</td><td class="r">18.917 €</td></tr></tbody></table></div>
+<h3>Corte di cassazione</h3>
+<div class="tw"><table><thead><tr><th>Valore</th><th class="r">Studio</th><th class="r">Introduttiva</th><th class="r">Decisionale</th><th class="r">Totale</th></tr></thead><tbody><tr><td>fino a 1.100</td><td class="r">252 €</td><td class="r">284 €</td><td class="r">142 €</td><td class="r">678 €</td></tr><tr><td>1.101 – 5.200</td><td class="r">709 €</td><td class="r">777 €</td><td class="r">389 €</td><td class="r">1.875 €</td></tr><tr><td>5.201 – 26.000</td><td class="r">1.276 €</td><td class="r">1.134 €</td><td class="r">672 €</td><td class="r">3.082 €</td></tr><tr><td>26.001 – 52.000</td><td class="r">2.336 €</td><td class="r">1.969 €</td><td class="r">1.208 €</td><td class="r">5.513 €</td></tr><tr><td>52.001 – 260.000</td><td class="r">3.402 €</td><td class="r">2.478 €</td><td class="r">1.775 €</td><td class="r">7.655 €</td></tr><tr><td>260.001 – 520.000</td><td class="r">4.961 €</td><td class="r">3.260 €</td><td class="r">2.552 €</td><td class="r">10.773 €</td></tr></tbody></table></div>
+<h3>Decreto ingiuntivo, precetto e assistenza stragiudiziale</h3>
+<div class="tw"><table><thead><tr><th>Valore</th><th class="r">Decreto ingiuntivo</th><th class="r">Precetto</th><th class="r">Stragiudiziale</th></tr></thead><tbody><tr><td>fino a 1.100</td><td class="r">473 €</td><td class="r">142 €</td><td class="r">284 €</td></tr><tr><td>1.101 – 5.200</td><td class="r">473 €</td><td class="r">142 €</td><td class="r">1.276 €</td></tr><tr><td>5.201 – 26.000</td><td class="r">567 €</td><td class="r">236 €</td><td class="r">1.985 €</td></tr><tr><td>26.001 – 52.000</td><td class="r">1.370 €</td><td class="r">331 €</td><td class="r">2.410 €</td></tr><tr><td>52.001 – 260.000</td><td class="r">2.242 €</td><td class="r">425 €</td><td class="r">4.536 €</td></tr><tr><td>260.001 – 520.000</td><td class="r">4.394 €</td><td class="r">567 €</td><td class="r">6.164 €</td></tr></tbody></table></div><p class="small muted">Per decreto ingiuntivo e precetto il primo scaglione arriva fino a 5.200 €.</p>
+</details>
+
+<h2 id="indeterminabile">Cause di valore indeterminabile</h2>
+<p>Quando il valore non si può stabilire, per esempio in molte cause di famiglia o di stato delle persone, si usa lo scaglione da 26.001 a 52.000 €. Se la causa è di particolare importanza per l’oggetto, la complessità o il numero delle questioni, il giudice può arrivare allo scaglione fino a 260.000 €.</p>
+
+<h2 id="accordo">Preventivo scritto e accordo sul compenso</h2>
+<p>L’avvocato deve far conoscere al cliente la complessità dell’incarico e, se il cliente lo chiede, dargli un preventivo scritto. Le parti possono concordare un compenso diverso dai parametri, a ore, a forfait o in percentuale sul risultato, ma sempre per iscritto. Il patto che dà all’avvocato una quota del bene in causa resta vietato.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto costa un avvocato per una causa civile?</summary><div><p>Dipende dal valore. In tribunale, ai valori medi, si va da 662 € per cause fino a 1.100 € a 22.457 € per cause tra 260.001 e 520.000 €, prima di spese generali, cassa e IVA.</p></div></details>
+<details><summary>Quanto costa un decreto ingiuntivo?</summary><div><p>Il compenso medio è 473 € fino a 5.200 €, 567 € fino a 26.000 € e 1.370 € fino a 52.000 €. A questo si aggiungono spese generali, cassa, IVA e il contributo unificato.</p></div></details>
+<details><summary>Quanto costa una lettera dell’avvocato?</summary><div><p>Per l’assistenza stragiudiziale il compenso medio va da 284 € per pratiche fino a 1.100 € a 1.985 € tra 5.201 e 26.000 €. Una semplice lettera di messa in mora spesso costa meno, perché il compenso si può ridurre fino alla metà.</p></div></details>
+<details><summary>Le spese generali del 15% si pagano sempre?</summary><div><p>Sì, spettano sempre all’avvocato come rimborso forfettario, in aggiunta al compenso.</p></div></details>
+<details><summary>Cosa succede se perdo la causa?</summary><div><p>Di solito il giudice condanna chi perde a rimborsare le spese legali dell’altra parte, liquidate con questi parametri. Paghi quindi il tuo avvocato e, in più, le spese di quello avversario.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.gazzettaufficiale.it/eli/gu/2022/10/08/236/sg/pdf" rel="noopener"><span><b>DM 13 agosto 2022, n. 147</b><span>aggiornamento dei parametri forensi, Gazzetta Ufficiale n. 236 dell’8 ottobre 2022</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.giustizia:decreto:2014-03-10;55" rel="noopener"><span><b>DM 10 marzo 2014, n. 55</b><span>regolamento sui parametri dei compensi degli avvocati</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2012-12-31;247~art13" rel="noopener"><span><b>Legge 247/2012, art. 13</b><span>conferimento dell’incarico, compenso e preventivo</span></span></a></li>
+</ul>
+<p class="small muted">Parametri controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
