@@ -1,0 +1,104 @@
+<!--meta {
+  "title": "Calcolo danno biologico 2026: micropermanenti da 1 a 9 punti",
+  "description": "Calcola il risarcimento del danno biologico per lesioni lievi da 1 a 9 punti con i valori 2026 (988,45 € il primo punto, 57,64 € al giorno): invalidità permanente, temporanea totale e parziale, personalizzazione.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo danno biologico", "/calcolo-danno-biologico/"]],
+  "app": "Calcolo danno biologico",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/danno.js"],
+  "related": ["cu", "legali", "avvocato"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo danno biologico 2026</h1>
+<p class="lead">Scrivi i punti di invalidità permanente, l’età e i giorni di inabilità temporanea. Ti mostro il risarcimento del danno biologico per le lesioni lievi, da 1 a 9 punti, con i valori aggiornati del 2026.</p>
+<p class="upd">Aggiornato il {{updated}} con il DM 20 luglio 2026</p>
+</div>
+
+<section class="calc" id="calc-danno" aria-label="Calcolatore danno biologico">
+  <form class="calc-in" id="f" novalidate>
+    <div class="mini">
+      <div><label class="lbl" for="punti">Invalidità permanente</label><div class="fld sm" id="punti-f"><input id="punti" inputmode="numeric" autocomplete="off" value="3"><span>punti</span></div></div>
+      <div><label class="lbl" for="eta">Età</label><div class="fld sm" id="eta-f"><input id="eta" inputmode="numeric" autocomplete="off" value="35"><span>anni</span></div></div>
+    </div>
+    <p class="hint">Punti e giorni li trovi nella perizia del medico legale. L’età è quella al momento del sinistro.</p>
+    <span class="lbl">Giorni di inabilità temporanea</span>
+    <div class="mini">
+      <div><label class="lbl" for="t100">Totale (100%)</label><div class="fld sm" id="t100-f"><input id="t100" inputmode="numeric" autocomplete="off" value="10"><span>giorni</span></div></div>
+      <div><label class="lbl" for="t75">Parziale al 75%</label><div class="fld sm" id="t75-f"><input id="t75" inputmode="numeric" autocomplete="off" placeholder="0"><span>giorni</span></div></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="t50">Parziale al 50%</label><div class="fld sm" id="t50-f"><input id="t50" inputmode="numeric" autocomplete="off" value="20"><span>giorni</span></div></div>
+      <div><label class="lbl" for="t25">Parziale al 25%</label><div class="fld sm" id="t25-f"><input id="t25" inputmode="numeric" autocomplete="off" value="20"><span>giorni</span></div></div>
+    </div>
+    <div>
+      <label class="lbl" for="pers">Personalizzazione <small>(facoltativo, fino al 20%)</small></label>
+      <div class="fld sm" id="pers-f"><input id="pers" inputmode="decimal" autocomplete="off" placeholder="0"><span>%</span></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Risarcimento stimato</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Da aprile 2026 il primo punto di invalidità per le lesioni lievi vale 988,45 € e ogni giorno di inabilità totale 57,64 €. Il valore cresce più che in proporzione con i punti e cala dello 0,5% per ogni anno di età dopo i 10. Con 3 punti a 35 anni, 10 giorni di inabilità totale, 20 al 50% e 20 al 25%, il danno biologico è circa 4.554,62 €.</p></div>
+
+<h2 id="formula">Come si calcola il danno biologico per lesioni lievi</h2>
+<p class="formula">Danno permanente = punti × 988,45 € × coefficiente × (1 − 0,5% × (età − 10))<br>Danno temporaneo = giorni × 57,64 € × percentuale di inabilità</p>
+<div class="tw"><table>
+<thead><tr><th>Punti</th><th class="r">1</th><th class="r">2</th><th class="r">3</th><th class="r">4</th><th class="r">5</th><th class="r">6</th><th class="r">7</th><th class="r">8</th><th class="r">9</th></tr></thead>
+<tbody><tr><td>Coefficiente</td><td class="r">1</td><td class="r">1,1</td><td class="r">1,2</td><td class="r">1,3</td><td class="r">1,5</td><td class="r">1,7</td><td class="r">1,9</td><td class="r">2,1</td><td class="r">2,3</td></tr></tbody>
+</table></div>
+
+<h2 id="tabella">Tabella micropermanenti 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Punti</th><th class="r">20 anni</th><th class="r">40 anni</th><th class="r">60 anni</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="r">939,03 €</td><td class="r">840,18 €</td><td class="r">741,34 €</td></tr>
+<tr><td>2</td><td class="r">2.065,86 €</td><td class="r">1.848,40 €</td><td class="r">1.630,94 €</td></tr>
+<tr><td>3</td><td class="r">3.380,50 €</td><td class="r">3.024,66 €</td><td class="r">2.668,82 €</td></tr>
+<tr><td>4</td><td class="r">4.882,94 €</td><td class="r">4.368,95 €</td><td class="r">3.854,96 €</td></tr>
+<tr><td>5</td><td class="r">7.042,71 €</td><td class="r">6.301,37 €</td><td class="r">5.560,03 €</td></tr>
+<tr><td>6</td><td class="r">9.578,08 €</td><td class="r">8.569,86 €</td><td class="r">7.561,64 €</td></tr>
+<tr><td>7</td><td class="r">12.489,07 €</td><td class="r">11.174,43 €</td><td class="r">9.859,79 €</td></tr>
+<tr><td>8</td><td class="r">15.775,66 €</td><td class="r">14.115,07 €</td><td class="r">12.454,47 €</td></tr>
+<tr><td>9</td><td class="r">19.437,87 €</td><td class="r">17.391,78 €</td><td class="r">15.345,69 €</td></tr>
+</tbody></table></div>
+<p class="small muted">Solo danno permanente, senza inabilità temporanea e personalizzazione.</p>
+
+<h2 id="temporanea">Inabilità temporanea</h2>
+<p>Per ogni giorno di inabilità totale spettano 57,64 €. Per i giorni di inabilità parziale si paga la stessa percentuale: al 50% sono 28,82 € al giorno, al 25% sono 14,41 €.</p>
+
+<h2 id="personalizzazione">La personalizzazione</h2>
+<p>Se la lesione incide in modo rilevante su aspetti specifici della vita, documentati e accertati, o causa una sofferenza particolarmente intensa, il giudice può aumentare il risarcimento fino al 20%.</p>
+
+<h2 id="quando">Quando si usano queste tabelle</h2>
+<p>Le regole dell’articolo 139 del Codice delle assicurazioni valgono per le lesioni fino al 9% causate dalla circolazione di veicoli e natanti. Si applicano anche alla responsabilità sanitaria. Sopra il 9% si usa la Tabella unica nazionale delle lesioni di non lieve entità. Per il danno permanente serve un accertamento clinico strumentale o, per le cicatrici, visivo.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto vale un punto di invalidità nel 2026?</summary><div><p>Per le lesioni lievi il primo punto vale 988,45 €. A 40 anni un punto vale 840,18 €, perché l’importo cala dello 0,5% per ogni anno dopo i 10.</p></div></details>
+<details><summary>Quanto si prende per un colpo di frusta?</summary><div><p>Dipende dai punti riconosciuti dal medico legale. Con 1 o 2 punti a 40 anni il danno permanente è 840,18 € o 1.848,40 €, a cui si aggiungono i giorni di inabilità temporanea.</p></div></details>
+<details><summary>Quanto vale un giorno di inabilità temporanea?</summary><div><p>57,64 € al giorno se l’inabilità è totale. Al 75% 43,23 €, al 50% 28,82 €, al 25% 14,41 €.</p></div></details>
+<details><summary>Ogni quanto cambiano gli importi?</summary><div><p>Ogni anno, con un decreto del Ministero delle imprese che li adegua all’inflazione. Gli importi attuali valgono da aprile 2026.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art139" rel="noopener"><span><b>D.Lgs. 209/2005, art. 139</b><span>danno per lesioni di lieve entità, coefficienti e personalizzazione, su Normattiva</span></span></a></li>
+<li><a href="https://www.mimit.gov.it/it/normativa/decreti-ministeriali/decreto-ministeriale-20-luglio-2026-danno-biologico-di-lieve-entita-aggiornamento-importi" rel="noopener"><span><b>DM 20 luglio 2026, Ministero delle imprese e del made in Italy</b><span>importi 2026, GU n. 173 del 28 luglio 2026</span></span></a></li>
+</ul>
+<p class="small muted">Importi controllati il {{updated}}. È una stima: il risarcimento lo stabiliscono l’assicurazione o il giudice.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

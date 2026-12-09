@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "60",
+  "version": "61",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -288,6 +288,18 @@
       "desc": "Importo per valore, grado e tipo di causa",
       "ex": "Causa da 15.000 € in primo grado → <em>237 € + 27 €</em>",
       "kw": "contributo unificato iscrizione a ruolo marca 27 decreto ingiuntivo appello cassazione esecuzione tributario spese di giustizia dpr 115"
+    },
+    {
+      "key": "danno",
+      "cta": "Calcola il risarcimento",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-danno-biologico/",
+      "name": "Calcolo danno biologico",
+      "short": "Danno biologico",
+      "desc": "Micropermanenti 1-9 punti con i valori 2026",
+      "ex": "3 punti a 35 anni + 50 giorni → <em>4.554,62 €</em>",
+      "kw": "danno biologico micropermanenti risarcimento punti invalidità colpo di frusta incidente stradale inabilità temporanea art 139 tabella 2026 sinistro"
     },
     {
       "key": "irpef",
