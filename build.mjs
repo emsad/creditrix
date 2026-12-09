@@ -49,7 +49,7 @@ function headerEn(p) {
   const hot = EN.tools[0];
   const groups = EN_GROUPS().map(g => {
     const items = g.k.map(k => EN.tools.find(c => c.key === k)), open = items.some(c => c.url === p.url);
-    return `<details class="macc"${open ? ' open' : ''}><summary><span class="mic">${g.ic}</span><span class="mtx"><b>${g.t}</b><small>${items.length} calculators</small></span><i aria-hidden="true"></i></summary><ul>${items.map(c => `<li><a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}>${c.short}</a></li>`).join('')}</ul></details>`;
+    return `<details class="macc"${open ? ' open' : ''}><summary><span class="mic">${g.ic}</span><span class="mtx"><b>${g.t}</b><small>${items.length} calculators</small></span><i aria-hidden="true"></i></summary><ul class="mrich">${items.map(c => `<li><a href="${c.url}"${p.url === c.url ? ' aria-current="page"' : ''}><span class="mri">${IC[c.ic] || ''}</span><span><b>${c.name}</b><small>${c.desc}</small></span><i aria-hidden="true">→</i></a></li>`).join('')}</ul></details>`;
   }).join('');
   const mob = `<div class="mnav" id="mnav" hidden><div class="mnav-in">
 ${FIND('find mfind', 'What do you want to calculate?')}
