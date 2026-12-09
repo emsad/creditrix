@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "52",
+  "version": "53",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -240,6 +240,18 @@
       "desc": "Aliquote 23, 33 e 43%, detrazioni e calcolo dell’IRPEF",
       "ex": "35.000 € da dipendente → <em>IRPEF lorda 8.750 €</em>",
       "kw": "irpef scaglioni aliquote 2026 33% detrazioni lavoro dipendente pensione autonomo aliquota media marginale tasse reddito"
+    },
+    {
+      "key": "colf",
+      "cta": "Calcola i contributi",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-contributi-colf/",
+      "name": "Calcolo contributi colf e badanti",
+      "short": "Contributi colf",
+      "desc": "Contributi INPS del trimestre, trattenuta in busta e costo annuo di colf e badanti",
+      "ex": "Colf 20 ore a 9 €/ora → <em>499,20 € a trimestre</em>",
+      "kw": "contributi colf badanti baby sitter 2026 inps lavoratori domestici tabella contributo orario trimestre pagopa costo colf deduzione 1549,37 tempo determinato convivente"
     },
     {
       "key": "tfr",

@@ -200,6 +200,7 @@ const IC = {
   lavorativi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 6v8M32 6v8"/><path class="a-write" d="m16 30 5 5 11-11"/></svg>`,
   acconto: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path class="a-pop" d="M17 33l14-9M18 25h.01M30 33h.01"/></svg>`,
   contributi: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 8 13v10c0 9 7 16 16 19 9-3 16-10 16-19V13z"/><path class="a-pop" d="M17 24l5 5 9-10"/></svg>`,
+  colf: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22 24 8l18 14"/><path d="M11 19v21h26V19"/><path class="a-pop" d="M24 36s-7-4.5-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 4.5-7 9-7 9z"/></svg>`,
   avvocato: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v34M14 40h20M10 12h28"/><path class="a-pop" d="M10 12 5 24a5 5 0 0 0 10 0z"/><path class="a-pop a-d2" d="M38 12l-5 12a5 5 0 0 0 10 0z"/></svg>`,
   ritenuta: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="28" rx="5"/><path d="M16 20h16"/><path class="a-pop" d="M20 30h8"/><path d="M24 4v6"/></svg>`,
   ravvedimento: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="16"/><path class="a-write" d="M24 18v8l6 4"/><path d="M18 4h12M24 4v6"/></svg>`,
@@ -332,7 +333,7 @@ const HOME = [
     k: ['iva', 'scorporo', 'forfettario', 'piva', 'fattura', 'ritenuta', 'avvocato', 'acconto', 'contributi', 'irpef', 'ravvedimento', 'imu', 'mora', 'pivacheck'] },
   { id: 'lavoro', t: 'Lavoro e pensione', d: 'Dalla busta paga al TFR, fino a NASpI e pensione. Per capire quanto entra davvero.', u: '/lavoro/',
     ic: S('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 13h18"/>'),
-    k: ['stipendio', 'tfr', 'tredicesima', 'pensione', 'naspi', 'ore'] },
+    k: ['stipendio', 'tfr', 'tredicesima', 'colf', 'pensione', 'naspi', 'ore'] },
   { id: 'risparmio', t: 'Soldi, banca e valute', d: 'Interessi, rivalutazioni ISTAT, cambi aggiornati con i tassi BCE e controllo dell’IBAN.', u: '/risparmio/',
     ic: S('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-5.5 1.5v2a3 3 0 0 0 5.5 1.5M8 11h5M8 13h5"/>'),
     k: ['eurusd', 'valute', 'interessi', 'legali', 'istat', 'lire', 'iban'] },
@@ -446,7 +447,7 @@ PROMO.tool = [{ ...PROMO_TXT, id: 'checkup',
 /* Su quali pagine compare il box (chiavi di site.json). Esclusi giochi, sorteggi, conti alla rovescia, auto e matematica scolastica. */
 const PROMO_ON = {
   piva: ['iva', 'scorporo', 'fattura', 'ritenuta', 'avvocato', 'acconto', 'contributi', 'mora', 'forfettario', 'piva', 'ravvedimento', 'pivacheck', 'irpef', 'legali'],
-  lavoro: ['stipendio', 'tfr', 'tredicesima', 'naspi', 'pensione'],
+  lavoro: ['stipendio', 'tfr', 'tredicesima', 'colf', 'naspi', 'pensione'],
   tool: ['iban', 'ore', 'lavorativi', 'percentuale', 'contatore', 'lorem', 'pdfmerge', 'pdfsplit', 'pdfcompress', 'jpgpdf', 'imgcompress', 'imgresize', 'webp2jpg', 'png2jpg']
 };
 function promoGroup(p) {

@@ -1,0 +1,105 @@
+<!--meta {
+  "title": "Calcolo contributi colf e badanti 2026: quanto versare all’INPS ogni trimestre",
+  "description": "Calcola i contributi INPS 2026 di colf, badanti e baby sitter con le tabelle ufficiali: importo del trimestre, quota da trattenere al lavoratore, costo totale annuo e deduzione fino a 1.549,37 €.",
+  "section": "lavoro",
+  "crumbs": [["Lavoro e pensione", "/lavoro/"], ["Calcolo contributi colf e badanti", "/calcolo-contributi-colf/"]],
+  "app": "Calcolo contributi colf e badanti",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/colf.js"],
+  "related": ["tfr", "tredicesima", "ore"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo contributi colf e badanti 2026</h1>
+<p class="lead">Hai una colf, una badante o una baby sitter in regola? Scrivi le ore a settimana e la paga. Ti mostro quanto versare all’INPS ogni trimestre, quanto trattenere dalla busta paga e quanto ti costa in tutto in un anno.</p>
+<p class="upd">Aggiornato il {{updated}} con le tabelle INPS 2026</p>
+</div>
+
+<section class="calc" id="calc-colf" aria-label="Calcolatore contributi colf e badanti">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="tipo" role="group" aria-label="Tipo di contratto">
+      <button type="button" data-v="ind" aria-pressed="true">Tempo indeterminato</button>
+      <button type="button" data-v="det" aria-pressed="false">Tempo determinato</button>
+    </div>
+    <div>
+      <label class="lbl" for="ore">Ore di lavoro a settimana</label>
+      <div class="fld sm" id="ore-f"><input id="ore" inputmode="decimal" autocomplete="off" value="20"><span>ore</span></div>
+      <p class="hint">Sopra 24 ore a settimana il contributo orario è fisso e più basso.</p>
+    </div>
+    <div class="seg sm" id="paga" role="group" aria-label="Come è indicata la paga">
+      <button type="button" data-v="h" aria-pressed="true">Paga oraria</button>
+      <button type="button" data-v="m" aria-pressed="false">Paga mensile</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Paga oraria lorda</label>
+      <div class="fld" id="amt-f"><input id="amt" inputmode="decimal" autocomplete="off" value="9,00"><span>€</span></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="nocuaf"> Il lavoratore è il mio coniuge o un parente convivente</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Contributi INPS ogni trimestre</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nel 2026 per una colf a tempo indeterminato paghi da 1,70 € a 2,34 € per ogni ora retribuita, in base alla paga. Sopra 24 ore a settimana il contributo è 1,24 € l’ora. Una colf a 20 ore settimanali pagata 9 € l’ora costa 499,20 € di contributi a trimestre, di cui 124,80 € li trattieni al lavoratore.</p></div>
+
+<h2 id="tabelle">Tabella contributi colf e badanti 2026</h2>
+<h3>Contratto a tempo indeterminato</h3>
+<div class="tw"><table>
+<thead><tr><th>Paga oraria effettiva</th><th class="r">Contributo orario</th><th class="r">Di cui lavoratore</th></tr></thead>
+<tbody>
+<tr><td>Fino a 9,61 €</td><td class="r">1,70 €</td><td class="r">0,43 €</td></tr>
+<tr><td>Da 9,62 a 11,70 €</td><td class="r">1,92 €</td><td class="r">0,48 €</td></tr>
+<tr><td>Oltre 11,70 €</td><td class="r">2,34 €</td><td class="r">0,59 €</td></tr>
+<tr><td>Più di 24 ore a settimana</td><td class="r">1,24 €</td><td class="r">0,31 €</td></tr>
+</tbody></table></div>
+<h3>Contratto a tempo determinato</h3>
+<div class="tw"><table>
+<thead><tr><th>Paga oraria effettiva</th><th class="r">Contributo orario</th><th class="r">Di cui lavoratore</th></tr></thead>
+<tbody>
+<tr><td>Fino a 9,61 €</td><td class="r">1,82 €</td><td class="r">0,43 €</td></tr>
+<tr><td>Da 9,62 a 11,70 €</td><td class="r">2,05 €</td><td class="r">0,48 €</td></tr>
+<tr><td>Oltre 11,70 €</td><td class="r">2,50 €</td><td class="r">0,59 €</td></tr>
+<tr><td>Più di 24 ore a settimana</td><td class="r">1,32 €</td><td class="r">0,31 €</td></tr>
+</tbody></table></div>
+<p>Il tempo determinato costa di più per il contributo addizionale dell’1,4%, che non si paga quando il lavoratore sostituisce un collega assente. Se il lavoratore è il coniuge o un parente convivente, nei casi in cui il rapporto è ammesso, non si paga la quota CUAF e il contributo sale di 1 centesimo.</p>
+<p class="formula">Contributi del trimestre = ore pagate nel trimestre × contributo orario<br>Paga oraria effettiva = paga oraria × 13 ÷ 12, cioè con il rateo di tredicesima</p>
+
+<h2 id="pagare">Come e quando si pagano</h2>
+<p>I contributi si versano ogni tre mesi con l’avviso pagoPA che generi dal sito dell’INPS, nella sezione dei lavoratori domestici. Le scadenze sono il 10 aprile, il 10 luglio, il 10 ottobre e il 10 gennaio, per il trimestre appena finito. Se il rapporto finisce, i contributi si pagano entro 10 giorni.</p>
+<p>Le ore da contare sono tutte quelle retribuite, comprese ferie, festività e malattia pagata. La quota del lavoratore la trattieni dalla busta paga.</p>
+
+<h2 id="costo">Quanto costa in tutto una colf</h2>
+<p>Oltre allo stipendio e ai contributi ci sono la tredicesima, pari a una mensilità in più, e il TFR, circa una mensilità ogni anno da pagare alla fine del rapporto. Per una colf a 20 ore pagata 9 € l’ora il costo totale annuo stimato è circa 12.390 €.</p>
+
+<h2 id="deduzione">La deduzione dei contributi</h2>
+<p>I contributi a carico del datore di lavoro si deducono dal reddito fino a 1.549,37 € l’anno, nella dichiarazione dei redditi. La parte trattenuta al lavoratore non si deduce.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto si paga di contributi per una colf nel 2026?</summary><div><p>Da 1,70 € a 2,34 € per ogni ora pagata con il tempo indeterminato, in base alla paga. Sopra 24 ore a settimana 1,24 € l’ora.</p></div></details>
+<details><summary>Quanto costa una badante convivente di contributi?</summary><div><p>Una badante convivente lavora di solito più di 24 ore a settimana, quindi paghi 1,24 € per ogni ora. Con 54 ore a settimana sono circa 870 € a trimestre.</p></div></details>
+<details><summary>Quando si pagano i contributi della colf?</summary><div><p>Entro il 10 aprile, 10 luglio, 10 ottobre e 10 gennaio, per il trimestre precedente.</p></div></details>
+<details><summary>Quanto si trattiene alla colf in busta paga?</summary><div><p>La quota indicata nella tabella: da 0,43 € a 0,59 € per ogni ora, o 0,31 € sopra le 24 ore settimanali.</p></div></details>
+<details><summary>I contributi della colf si possono detrarre?</summary><div><p>Si deducono dal reddito, fino a 1.549,37 € l’anno, solo per la parte a carico del datore di lavoro.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.02.circolare-numero-9-del-03-02-2026_15154.html" rel="noopener"><span><b>Circolare INPS n. 9 del 3 febbraio 2026</b><span>contributi 2026 per i lavoratori domestici</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art10" rel="noopener"><span><b>TUIR, art. 10, comma 2</b><span>deduzione dei contributi per gli addetti ai servizi domestici, su Normattiva</span></span></a></li>
+</ul>
+<p class="small muted">Tabelle controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
