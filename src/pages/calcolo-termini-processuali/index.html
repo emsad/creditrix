@@ -1,0 +1,116 @@
+<!--meta {
+  "title": "Calcolo termini processuali con sospensione feriale",
+  "description": "Calcola la scadenza dei termini processuali civili in avanti e a ritroso: sospensione feriale di agosto, proroga se cade di sabato o festivo, termini per appello, cassazione, decreto ingiuntivo e memorie 171-ter.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo termini processuali", "/calcolo-termini-processuali/"]],
+  "app": "Calcolo termini processuali",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/termini.js"],
+  "related": ["avvocato", "mora", "giorni"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo termini processuali</h1>
+<p class="lead">Scegli la data e il termine. Ti dico quando scade, saltando i giorni di sospensione feriale di agosto e spostando la scadenza se cade di sabato o in un giorno festivo. Funziona anche a ritroso, per i termini che si contano prima dell’udienza.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-termini" aria-label="Calcolatore termini processuali">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <label class="lbl" for="pre">Termine</label>
+      <div class="fld"><select id="pre">
+        <option value="">Scelgo io la durata</option>
+        <option value="app">Appello: 30 giorni dalla notifica (art. 325)</option>
+        <option value="cass">Ricorso per cassazione: 60 giorni dalla notifica (art. 325)</option>
+        <option value="lungo">Termine lungo: 6 mesi dalla pubblicazione (art. 327)</option>
+        <option value="di">Opposizione a decreto ingiuntivo: 40 giorni (art. 641)</option>
+        <option value="cost">Costituzione del convenuto: 70 giorni prima dell’udienza (art. 166)</option>
+        <option value="m1">Prima memoria: 40 giorni prima dell’udienza (art. 171-ter)</option>
+        <option value="m2">Seconda memoria: 20 giorni prima dell’udienza (art. 171-ter)</option>
+        <option value="m3">Terza memoria: 10 giorni prima dell’udienza (art. 171-ter)</option>
+      </select></div>
+    </div>
+    <div class="seg" id="dir" role="group" aria-label="Direzione del calcolo">
+      <button type="button" data-v="f" aria-pressed="true">In avanti</button>
+      <button type="button" data-v="b" aria-pressed="false">A ritroso</button>
+    </div>
+    <div>
+      <label class="lbl" for="d0" id="d0-l">Data di partenza</label>
+      <div class="fld sm"><input id="d0" type="date" min="1990-01-01" max="2100-12-31"></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="nn">Durata</label><div class="fld sm"><input id="nn" inputmode="numeric" autocomplete="off" value="30"></div></div>
+      <div class="seg sm" id="unit" role="group" aria-label="Unità">
+        <button type="button" data-v="g" aria-pressed="true">Giorni</button>
+        <button type="button" data-v="m" aria-pressed="false">Mesi</button>
+        <button type="button" data-v="a" aria-pressed="false">Anni</button>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="susp" checked> Applico la sospensione feriale dal 1° al 31 agosto</label>
+    <label class="chk"><input type="checkbox" id="sat" checked> Sposto la scadenza anche se cade di sabato</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Scadenza del termine</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nei termini a giorni non si conta il giorno iniziale. I festivi si contano, ma se la scadenza cade di sabato, domenica o in un festivo slitta al primo giorno lavorativo. Dal 1° al 31 agosto i termini sono sospesi. Un appello notificato il 15 luglio 2026 scade il 14 settembre 2026.</p></div>
+
+<h2 id="regole">Le regole per contare i termini</h2>
+<p>L’articolo 155 del codice di procedura civile dice come si calcolano i termini.</p>
+<ul>
+<li><b>Giorno iniziale escluso.</b> Se ricevi la notifica il 10, il primo giorno del termine è l’11.</li>
+<li><b>Mesi e anni.</b> Si segue il calendario: 6 mesi dal 10 marzo scadono il 10 settembre.</li>
+<li><b>Festivi.</b> Si contano dentro il termine. Se l’ultimo giorno è festivo, la scadenza passa al primo giorno non festivo.</li>
+<li><b>Sabato.</b> Per gli atti da compiere fuori udienza, come i depositi, la scadenza di sabato passa al lunedì.</li>
+</ul>
+
+<h2 id="sospensione">La sospensione feriale</h2>
+<p>Dal 1° al 31 agosto di ogni anno i termini processuali si fermano e riprendono il 1° settembre. Se il termine dovrebbe iniziare ad agosto, inizia il 1° settembre. Lo prevede la legge 742 del 1969.</p>
+<p>La sospensione non vale per le cause di lavoro e previdenza, per i procedimenti cautelari e per le altre materie urgenti dell’articolo 92 dell’ordinamento giudiziario. In quei casi togli la spunta nel calcolatore.</p>
+
+<h2 id="ritroso">I termini a ritroso</h2>
+<p>Alcuni termini si contano all’indietro dall’udienza: la costituzione del convenuto almeno 70 giorni prima e le tre memorie integrative 40, 20 e 10 giorni prima. Qui la proroga non può spostare la scadenza in avanti, perché accorcerebbe il tempo dell’altra parte. Se il giorno cade di sabato o in un festivo, il calcolatore lo anticipa al giorno lavorativo precedente.</p>
+
+<h2 id="tabella">Termini più usati nel processo civile</h2>
+<div class="tw"><table>
+<thead><tr><th>Atto</th><th class="r">Termine</th><th>Da quando</th></tr></thead>
+<tbody>
+<tr><td>Appello</td><td class="r">30 giorni</td><td>notifica della sentenza</td></tr>
+<tr><td>Ricorso per cassazione</td><td class="r">60 giorni</td><td>notifica della sentenza</td></tr>
+<tr><td>Appello o cassazione senza notifica</td><td class="r">6 mesi</td><td>pubblicazione della sentenza</td></tr>
+<tr><td>Opposizione a decreto ingiuntivo</td><td class="r">40 giorni</td><td>notifica del decreto</td></tr>
+<tr><td>Termine a comparire</td><td class="r">120 giorni liberi</td><td>notifica della citazione, 150 se all’estero</td></tr>
+<tr><td>Costituzione del convenuto</td><td class="r">70 giorni prima</td><td>udienza di comparizione</td></tr>
+<tr><td>Memorie integrative</td><td class="r">40, 20 e 10 giorni prima</td><td>udienza dell’articolo 183</td></tr>
+</tbody></table></div>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Il giorno della notifica si conta nel termine?</summary><div><p>No. Nei termini a giorni il giorno iniziale si esclude: il conteggio parte dal giorno dopo.</p></div></details>
+<details><summary>Se il termine scade di sabato?</summary><div><p>Per gli atti fuori udienza, come i depositi, scade il primo giorno non festivo seguente, di solito il lunedì.</p></div></details>
+<details><summary>Come funziona la sospensione feriale nei termini a mesi?</summary><div><p>Si calcola la scadenza col calendario e si aggiungono i giorni di agosto compresi nel periodo, cioè 31 giorni.</p></div></details>
+<details><summary>La sospensione feriale vale per il rito del lavoro?</summary><div><p>No. Per lavoro, previdenza e procedimenti urgenti i termini corrono anche ad agosto.</p></div></details>
+<details><summary>Il santo patrono conta come festivo?</summary><div><p>Il calcolatore usa le festività nazionali. Se l’ufficio giudiziario è chiuso per il patrono, controlla la scadenza a parte.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1940-10-28;1443~art155" rel="noopener"><span><b>Codice di procedura civile, art. 155</b><span>computo dei termini, su Normattiva</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-10-07;742" rel="noopener"><span><b>Legge 7 ottobre 1969, n. 742</b><span>sospensione dei termini nel periodo feriale</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1940-10-28;1443~art325" rel="noopener"><span><b>Codice di procedura civile, artt. 166, 171-ter, 325, 327, 641</b><span>termini per costituzione, memorie, impugnazioni e opposizione</span></span></a></li>
+</ul>
+<p class="small muted">Norme controllate il {{updated}}. Il calcolo è un aiuto: la responsabilità della scadenza resta di chi deposita l’atto.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

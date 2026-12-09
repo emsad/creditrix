@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "57",
+  "version": "58",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -264,6 +264,18 @@
       "desc": "ISEE ordinario e nuovo ISEE per assegno unico e bonus",
       "ex": "Famiglia di 4, 45.000 € di redditi → <em>15.037,59 €</em>",
       "kw": "isee simulazione calcolo dsu assegno unico adi bonus nido scala equivalenza franchigia prima casa 91500 patrimonio reddito"
+    },
+    {
+      "key": "termini",
+      "cta": "Calcola la scadenza",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-termini-processuali/",
+      "name": "Calcolo termini processuali",
+      "short": "Termini processuali",
+      "desc": "Scadenze con sospensione feriale, in avanti e a ritroso",
+      "ex": "Appello notificato il 15/7/2026 → <em>14 settembre 2026</em>",
+      "kw": "termini processuali scadenza sospensione feriale agosto appello cassazione decreto ingiuntivo opposizione 171-ter memorie costituzione convenuto avvocato calcolo termine a ritroso"
     },
     {
       "key": "irpef",
