@@ -1,0 +1,106 @@
+<!--meta {
+  "title": "Calcolo rata mutuo: quanto pago al mese e piano di ammortamento",
+  "description": "Calcola la rata mensile del mutuo da importo, tasso e durata, oppure quanto puoi chiedere partendo dalla rata. Interessi totali, piano di ammortamento anno per anno, rata sul reddito e LTV.",
+  "section": "risparmio",
+  "crumbs": [["Soldi, banca e valute", "/risparmio/"], ["Calcolo rata mutuo", "/calcolo-mutuo/"]],
+  "app": "Calcolo rata mutuo",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/mutuo.js"],
+  "related": ["interessi", "stipendio", "imu"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo rata mutuo</h1>
+<p class="lead">Scrivi quanto ti serve, il tasso e gli anni. Ti mostro la rata mensile, quanto paghi di interessi e il piano di ammortamento anno per anno. Puoi anche partire dalla rata che riesci a pagare e scoprire quanto puoi chiedere.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-mutuo" aria-label="Calcolatore rata mutuo">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="from" role="group" aria-label="Da cosa parti">
+      <button type="button" data-v="c" aria-pressed="true">Dall’importo</button>
+      <button type="button" data-v="r" aria-pressed="false">Dalla rata</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Importo del mutuo</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="10000|1000000|5000" inputmode="decimal" autocomplete="off" value="150.000"><span>€</span></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="tan">Tasso annuo (TAN)</label><div class="fld sm" id="tan-f"><input id="tan" inputmode="decimal" autocomplete="off" value="3,2"><span>%</span></div></div>
+      <div><label class="lbl" for="anni">Durata</label><div class="fld sm" id="anni-f"><input id="anni" inputmode="numeric" autocomplete="off" value="25"><span>anni</span></div></div>
+    </div>
+    <div>
+      <label class="lbl" for="red">Reddito netto mensile <small>(facoltativo)</small></label>
+      <div class="fld" id="red-f"><input id="red" inputmode="decimal" autocomplete="off" placeholder="es. 2.200"><span>€</span></div>
+    </div>
+    <div>
+      <label class="lbl" for="val">Valore della casa <small>(facoltativo)</small></label>
+      <div class="fld" id="val-f"><input id="val" inputmode="decimal" autocomplete="off" placeholder="es. 200.000"><span>€</span></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Rata mensile</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Un mutuo di 150.000 € al 3,2% per 25 anni ha una rata di 727,02 € al mese. In tutto restituisci circa 218.100 €, di cui 68.100 € di interessi. Allungando a 30 anni la rata scende a 648,70 €, ma gli interessi salgono a 83.500 €.</p></div>
+
+<h2 id="piano-amm">Piano di ammortamento</h2>
+<p id="piano-c"></p>
+<div class="tw"><table id="piano"></table></div>
+<p>Con l’ammortamento alla francese, il più usato in Italia, la rata resta uguale ma cambia la sua composizione. All’inizio paghi soprattutto interessi, perché il debito è alto. Con gli anni la quota capitale cresce e gli interessi calano.</p>
+
+<h2 id="formula">Come si calcola la rata del mutuo</h2>
+<p>La rata dipende da tre numeri: quanto chiedi, il tasso e il numero di rate. Il tasso mensile è il TAN diviso 12.</p>
+<p class="formula">Rata = C × i ÷ (1 − (1 + i)<sup>−n</sup>)<br>C = importo del mutuo, i = TAN ÷ 12, n = numero di rate mensili</p>
+<p>Per esempio, con 150.000 € al 3,2% per 25 anni: i = 0,032 ÷ 12 = 0,002667 e n = 300. La rata è 727,02 €.</p>
+
+<h2 id="esempi">Esempi di rata</h2>
+<div class="tw"><table>
+<thead><tr><th>Mutuo</th><th class="r">Tasso</th><th class="r">Durata</th><th class="r">Rata</th><th class="r">Interessi totali</th></tr></thead>
+<tbody>
+<tr><td>100.000 €</td><td class="r">3%</td><td class="r">20 anni</td><td class="r">554,60 €</td><td class="r">33.103 €</td></tr>
+<tr><td>150.000 €</td><td class="r">3,2%</td><td class="r">20 anni</td><td class="r">846,99 €</td><td class="r">53.279 €</td></tr>
+<tr><td>150.000 €</td><td class="r">3,2%</td><td class="r">25 anni</td><td class="r">727,02 €</td><td class="r">68.106 €</td></tr>
+<tr><td>150.000 €</td><td class="r">3,2%</td><td class="r">30 anni</td><td class="r">648,70 €</td><td class="r">83.532 €</td></tr>
+<tr><td>200.000 €</td><td class="r">3,5%</td><td class="r">30 anni</td><td class="r">898,09 €</td><td class="r">123.312 €</td></tr>
+</tbody></table></div>
+
+<h2 id="quanto">Quanto mutuo posso chiedere</h2>
+<p>Molte banche guardano due cose. La prima è la rata sul reddito: di solito non deve superare circa un terzo del reddito netto mensile. La seconda è il rapporto tra mutuo e valore della casa, chiamato LTV: le banche finanziano di solito fino all’80% del valore. Oltre serve in genere una garanzia in più, come quella del Fondo di garanzia per la prima casa.</p>
+<p>Se scegli “Dalla rata” nel calcolatore, scrivi la rata che riesci a sostenere e vedi l’importo massimo con quel tasso e quella durata.</p>
+
+<h2 id="tan-taeg">TAN e TAEG: quale guardare</h2>
+<p>Il TAN è il tasso che serve a calcolare gli interessi e quindi la rata. Il TAEG comprende anche le spese obbligatorie, come istruttoria, perizia e assicurazione incendio e scoppio. Per calcolare la rata usa il TAN. Per confrontare due offerte guarda il TAEG, che la banca deve indicare nel Prospetto informativo europeo standardizzato (PIES).</p>
+
+<h2 id="fisso-variabile">Tasso fisso o variabile</h2>
+<p>Con il tasso fisso la rata non cambia mai. Con il variabile la rata segue un indice, di solito l’Euribor, più uno spread: può scendere o salire nel tempo. Il calcolatore mostra la rata con il tasso che scrivi. Per un variabile, prova anche con un tasso più alto di 1 o 2 punti, per vedere se riusciresti a pagarla.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto si paga di rata per un mutuo di 100.000 euro?</summary><div><p>Al 3% per 20 anni la rata è 554,60 € al mese. Per 25 anni scende a circa 474 €, ma paghi più interessi.</p></div></details>
+<details><summary>Quanto si paga di rata per un mutuo di 150.000 euro in 25 anni?</summary><div><p>Al 3,2% la rata è 727,02 € al mese, con 68.106 € di interessi totali.</p></div></details>
+<details><summary>Con 1.500 euro di stipendio che mutuo posso chiedere?</summary><div><p>Con una rata di 500 €, un terzo dello stipendio, al 3,2% per 30 anni puoi chiedere circa 115.600 €. Il calcolo esatto lo fai scegliendo “Dalla rata”.</p></div></details>
+<details><summary>Conviene una durata più lunga?</summary><div><p>La rata è più bassa, ma paghi più interessi in totale. Per 150.000 € al 3,2%, passare da 20 a 30 anni abbassa la rata di circa 198 € e aumenta gli interessi di circa 30.000 €.</p></div></details>
+<details><summary>Posso cambiare banca se trovo un tasso migliore?</summary><div><p>Sì, con la surroga: il nuovo mutuo sostituisce il vecchio senza costi per te, come prevede l’articolo 120-quater del Testo unico bancario.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti</h2>
+<ul class="src">
+<li><a href="https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-mutuo/" rel="noopener"><span><b>Banca d’Italia, Comprare una casa: il mutuo ipotecario in parole semplici</b><span>TAN, TAEG, tipi di tasso, PIES e surroga</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385~art120quater" rel="noopener"><span><b>D.Lgs. 385/1993, art. 120-quater</b><span>surrogazione del mutuo, su Normattiva</span></span></a></li>
+</ul>
+<p class="small muted">Formule controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

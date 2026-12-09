@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "54",
+  "version": "55",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -432,6 +432,18 @@
       "desc": "Indice FOI per affitti, assegni e crediti, al 100% o al 75%",
       "ex": "Affitto 800 € a novembre 2026 → <em>832,40 €</em>",
       "kw": "rivalutazione istat foi indice affitto canone aggiornamento 75% assegno mantenimento inflazione coefficiente"
+    },
+    {
+      "key": "mutuo",
+      "cta": "Calcola la rata",
+      "cat": "risparmio",
+      "live": true,
+      "url": "/calcolo-mutuo/",
+      "name": "Calcolo rata mutuo",
+      "short": "Rata mutuo",
+      "desc": "Rata mensile, interessi totali e piano di ammortamento",
+      "ex": "150.000 € al 3,2% in 25 anni → <em>727,02 €</em>",
+      "kw": "mutuo rata mensile ammortamento francese tan taeg casa prima casa quanto posso chiedere surroga interessi"
     },
     {
       "key": "interessi",
