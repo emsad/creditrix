@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "56",
+  "version": "57",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -456,6 +456,18 @@
       "desc": "Rata mensile, interessi totali e piano di ammortamento",
       "ex": "150.000 € al 3,2% in 25 anni → <em>727,02 €</em>",
       "kw": "mutuo rata mensile ammortamento francese tan taeg casa prima casa quanto posso chiedere surroga interessi"
+    },
+    {
+      "key": "prestito",
+      "cta": "Calcola la rata",
+      "cat": "risparmio",
+      "live": true,
+      "url": "/calcolo-rata-prestito/",
+      "name": "Calcolo rata prestito",
+      "short": "Rata prestito",
+      "desc": "Rata, interessi e TAEG con le spese",
+      "ex": "10.000 € al 7,5% in 60 mesi → <em>200,38 €</em>",
+      "kw": "prestito personale finanziamento rata mensile taeg tan spese istruttoria quanto posso chiedere cessione quinto"
     },
     {
       "key": "interessi",

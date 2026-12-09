@@ -1,0 +1,93 @@
+<!--meta {
+  "title": "Calcolo rata prestito: rata mensile, interessi e TAEG",
+  "description": "Calcola la rata del prestito personale da importo, TAN e mesi, oppure quanto puoi chiedere partendo dalla rata. Interessi, spese e TAEG stimato con istruttoria e incasso rata.",
+  "section": "risparmio",
+  "crumbs": [["Soldi, banca e valute", "/risparmio/"], ["Calcolo rata prestito", "/calcolo-rata-prestito/"]],
+  "app": "Calcolo rata prestito",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/prestito.js"],
+  "related": ["mutuo", "interessi", "stipendio"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo rata prestito</h1>
+<p class="lead">Scrivi quanto ti serve, il TAN e i mesi. Ti mostro la rata, quanto paghi di interessi e il TAEG con le spese. Puoi anche partire dalla rata che riesci a pagare e vedere quanto puoi chiedere.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-prestito" aria-label="Calcolatore rata prestito">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="from" role="group" aria-label="Da cosa parti">
+      <button type="button" data-v="c" aria-pressed="true">Dall’importo</button>
+      <button type="button" data-v="r" aria-pressed="false">Dalla rata</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Importo del prestito</label>
+      <div class="fld" id="amt-f"><input id="amt" data-range="1000|80000|500" inputmode="decimal" autocomplete="off" value="10.000"><span>€</span></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="tan">TAN</label><div class="fld sm" id="tan-f"><input id="tan" inputmode="decimal" autocomplete="off" value="7,5"><span>%</span></div></div>
+      <div><label class="lbl" for="mesi">Durata</label><div class="fld sm" id="mesi-f"><input id="mesi" inputmode="numeric" autocomplete="off" value="60"><span>mesi</span></div></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="sp0">Spese iniziali <small>(facoltativo)</small></label><div class="fld sm" id="sp0-f"><input id="sp0" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+      <div><label class="lbl" for="sp1">Spesa per rata <small>(facoltativo)</small></label><div class="fld sm" id="sp1-f"><input id="sp1" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+    </div>
+    <p class="hint">Spese iniziali: istruttoria e imposta di bollo. Spesa per rata: incasso o invio comunicazioni.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Rata mensile</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Un prestito di 10.000 € al TAN 7,5% in 60 mesi ha una rata di 200,38 € e costa 2.022,80 € di interessi. Con 200 € di spese iniziali e 2 € a rata il TAEG sale dal 7,76% al 9,14%: per questo le offerte si confrontano sul TAEG.</p></div>
+
+<h2 id="formula">Come si calcola la rata</h2>
+<p>Quasi tutti i prestiti personali hanno la rata costante, con l’ammortamento alla francese. La rata dipende dall’importo, dal tasso mensile e dal numero di mesi.</p>
+<p class="formula">Rata = C × i ÷ (1 − (1 + i)<sup>−n</sup>)<br>C = importo, i = TAN ÷ 12, n = numero di rate</p>
+
+<h2 id="esempi">Esempi di rata</h2>
+<div class="tw"><table>
+<thead><tr><th>Prestito</th><th class="r">TAN</th><th class="r">Durata</th><th class="r">Rata</th><th class="r">Interessi</th></tr></thead>
+<tbody>
+<tr><td>5.000 €</td><td class="r">8%</td><td class="r">36 mesi</td><td class="r">156,68 €</td><td class="r">640,48 €</td></tr>
+<tr><td>10.000 €</td><td class="r">7,5%</td><td class="r">60 mesi</td><td class="r">200,38 €</td><td class="r">2.022,80 €</td></tr>
+<tr><td>15.000 €</td><td class="r">7%</td><td class="r">84 mesi</td><td class="r">226,39 €</td><td class="r">4.016,76 €</td></tr>
+<tr><td>20.000 €</td><td class="r">7,5%</td><td class="r">96 mesi</td><td class="r">277,68 €</td><td class="r">6.657,28 €</td></tr>
+</tbody></table></div>
+<p class="small muted">I tassi della tabella sono esempi, non offerte di mercato.</p>
+
+<h2 id="tan-taeg">TAN e TAEG</h2>
+<p>Il TAN è il tasso con cui si calcolano gli interessi. Il TAEG è il costo totale del credito in percentuale annua: comprende interessi, istruttoria, incasso rata, imposte e le assicurazioni obbligatorie. Due prestiti con lo stesso TAN possono avere TAEG molto diversi.</p>
+<p>Il calcolatore trova il TAEG come il tasso che rende uguali la somma che ricevi davvero, cioè importo meno spese iniziali, e le rate che paghi, spese comprese. È lo stesso metodo previsto dalla direttiva europea sul credito ai consumatori.</p>
+
+<h2 id="prima">Prima di firmare</h2>
+<p>La banca o la finanziaria deve darti il modulo SECCI, le Informazioni europee di base sul credito ai consumatori, con TAN, TAEG, rata e costi. Dopo la firma hai 14 giorni per recedere senza motivo, restituendo la somma e gli interessi maturati. Puoi anche estinguere il prestito prima della scadenza e hai diritto alla riduzione del costo totale del credito.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto si paga al mese per un prestito di 10.000 euro?</summary><div><p>Al TAN 7,5%: 311,06 € in 36 mesi, 200,38 € in 60 mesi, 153,38 € in 84 mesi. Più mesi vuol dire rata più bassa ma più interessi.</p></div></details>
+<details><summary>Che differenza c’è tra TAN e TAEG?</summary><div><p>Il TAN considera solo gli interessi. Il TAEG aggiunge tutte le spese obbligatorie ed è il numero giusto per confrontare le offerte.</p></div></details>
+<details><summary>Quanto posso chiedere con una rata di 200 euro?</summary><div><p>Al TAN 7,5% circa 9.981 € in 60 mesi. Scegli “Dalla rata” per il tuo caso.</p></div></details>
+<details><summary>Conviene un prestito più breve?</summary><div><p>Paghi meno interessi in totale, ma la rata è più alta. Scegli la durata più breve con una rata che regge anche nei mesi difficili.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1993-09-01;385" rel="noopener"><span><b>D.Lgs. 385/1993, Testo unico bancario</b><span>credito ai consumatori, articoli 121-126, su Normattiva</span></span></a></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32008L0048" rel="noopener"><span><b>Direttiva 2008/48/CE</b><span>formula del TAEG, allegato I, su EUR-Lex</span></span></a></li>
+</ul>
+<p class="small muted">Formule controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
