@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "51",
+  "version": "52",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -132,6 +132,18 @@
       "desc": "Storico, previsionale e analitico a confronto: quanto versare il 28 dicembre",
       "ex": "IVA dicembre 5.000 € → <em>4.400,00 € di acconto</em>",
       "kw": "acconto iva 2026 scadenza 27 28 dicembre metodo storico previsionale analitico 88% codice tributo 6013 6035 minimo 103,29 trimestrali mensili f24"
+    },
+    {
+      "key": "contributi",
+      "cta": "Calcola i contributi",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-contributi-inps/",
+      "name": "Calcolo contributi INPS",
+      "short": "Contributi INPS",
+      "desc": "Artigiani, commercianti e Gestione separata: quota fissa, quota sul reddito e rate",
+      "ex": "Artigiano con 30.000 € → <em>7.207,44 € di contributi</em>",
+      "kw": "contributi inps 2026 artigiani commercianti gestione separata minimale 18808 quota fissa 4521 4611 aliquota 24% 24,48% 26,07% riduzione 35% forfettari over 65 rate scadenze massimale"
     },
     {
       "key": "avvocato",

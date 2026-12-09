@@ -1,0 +1,117 @@
+<!--meta {
+  "title": "Calcolo contributi INPS 2026: artigiani, commercianti e Gestione separata",
+  "description": "Calcola i contributi INPS 2026 di artigiani, commercianti e professionisti in Gestione separata: quota fissa sul minimale, quota sul reddito, riduzione 35% forfettari e 50% over 65, rate e scadenze.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo contributi INPS", "/calcolo-contributi-inps/"]],
+  "app": "Calcolo contributi INPS",
+  "updated": "2026-12-09",
+  "scripts": ["/assets/js/contributi-inps.js"],
+  "related": ["forfettario", "piva", "ritenuta"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo contributi INPS 2026</h1>
+<p class="lead">Hai la partita IVA e ti chiedi quanto ti costerà l’INPS quest’anno? Scegli la tua gestione e scrivi il reddito. Ti mostro la quota fissa, quella sul reddito, le rate e quanto incidono sul totale.</p>
+<p class="upd">Aggiornato il {{updated}} con le circolari INPS 8 e 14 del 2026</p>
+</div>
+
+<section class="calc" id="calc-inps" aria-label="Calcolatore contributi INPS">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="gest" role="group" aria-label="Gestione INPS">
+      <button type="button" data-v="art" aria-pressed="true">Artigiani</button>
+      <button type="button" data-v="com" aria-pressed="false">Commercianti</button>
+      <button type="button" data-v="gs" aria-pressed="false">Gestione separata</button>
+    </div>
+    <div>
+      <label class="lbl" for="red" id="red-l">Reddito d’impresa 2026</label>
+      <div class="fld" id="red-f"><input id="red" data-range="0|130000|500" inputmode="decimal" autocomplete="off" value="30.000"><span>€</span></div>
+      <p class="hint">Nel forfettario è il fatturato per il coefficiente di redditività. Nel regime ordinario è ricavi meno costi.</p>
+    </div>
+    <div id="w-ac">
+      <label class="chk"><input type="checkbox" id="rid"> Sono nel forfettario e ho chiesto la riduzione del 35%</label>
+      <label class="chk"><input type="checkbox" id="o65"> Ho più di 65 anni e sono già pensionato INPS</label>
+      <label class="chk"><input type="checkbox" id="old"> Ho contributi versati prima del 1996</label>
+    </div>
+    <div id="w-gs" hidden>
+      <label class="chk"><input type="checkbox" id="altra"> Sono pensionato o ho già un’altra previdenza obbligatoria</label>
+      <p class="hint">Vale per i professionisti senza una cassa propria, come consulenti, formatori, grafici e sviluppatori.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Contributi INPS 2026</span>
+    <div class="big" id="r-big">–</div>
+    <div class="bar" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note" id="r-note"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Nel 2026 artigiani e commercianti pagano una quota fissa di 4.521,36 € e 4.611,64 €, anche con un reddito basso. Sul reddito oltre 18.808 € si aggiunge il 24% per gli artigiani e il 24,48% per i commercianti. I professionisti in Gestione separata pagano il 26,07% del reddito, senza quota fissa. Con 30.000 € di reddito un artigiano paga 7.207,44 €.</p></div>
+
+<h2 id="aliquote">Aliquote e soglie INPS 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Voce</th><th class="r">Artigiani</th><th class="r">Commercianti</th></tr></thead>
+<tbody>
+<tr><td>Reddito minimale</td><td class="r">18.808 €</td><td class="r">18.808 €</td></tr>
+<tr><td>Quota fissa annua, maternità compresa</td><td class="r">4.521,36 €</td><td class="r">4.611,64 €</td></tr>
+<tr><td>Aliquota fino a 56.224 €</td><td class="r">24%</td><td class="r">24,48%</td></tr>
+<tr><td>Aliquota oltre 56.224 €</td><td class="r">25%</td><td class="r">25,48%</td></tr>
+<tr><td>Massimale, iscritti dal 1996</td><td class="r">122.295 €</td><td class="r">122.295 €</td></tr>
+<tr><td>Massimale, con contributi prima del 1996</td><td class="r">93.707 €</td><td class="r">93.707 €</td></tr>
+</tbody></table></div>
+<p>Lo 0,48% in più dei commercianti finanzia l’indennizzo per chi chiude l’attività prima della pensione. La quota fissa comprende 7,44 € all’anno per la maternità.</p>
+<div class="tw"><table>
+<thead><tr><th>Gestione separata, professionisti</th><th class="r">Aliquota</th></tr></thead>
+<tbody>
+<tr><td>Senza altra previdenza obbligatoria</td><td class="r">26,07%</td></tr>
+<tr><td>Pensionati o con altra previdenza</td><td class="r">24%</td></tr>
+</tbody></table></div>
+<p class="formula">Artigiani = 4.521,36 + (reddito − 18.808) × 24%<br>Commercianti = 4.611,64 + (reddito − 18.808) × 24,48%<br>Gestione separata = reddito × 26,07%</p>
+
+<h3>Esempi pratici</h3>
+<div class="tw"><table>
+<thead><tr><th>Caso, reddito 30.000 €</th><th class="r">Contributi</th></tr></thead>
+<tbody>
+<tr><td>Artigiano</td><td class="r">7.207,44 €</td></tr>
+<tr><td>Commerciante</td><td class="r">7.351,44 €</td></tr>
+<tr><td>Artigiano forfettario con riduzione 35%</td><td class="r">4.687,44 €</td></tr>
+<tr><td>Professionista in Gestione separata</td><td class="r">7.821,00 €</td></tr>
+</tbody></table></div>
+
+<h2 id="scadenze">Quando si pagano</h2>
+<p>La quota fissa si paga in quattro rate uguali con F24: 18 maggio, 20 agosto, 16 novembre 2026 e 16 febbraio 2027. Trovi i dati già compilati nel Cassetto previdenziale INPS. La quota sul reddito oltre il minimale si paga insieme alle tasse, con il saldo dell’anno prima e due acconti, a giugno e a novembre.</p>
+<p>I contributi della Gestione separata seguono le stesse scadenze delle tasse: saldo e primo acconto a giugno, secondo acconto a novembre.</p>
+
+<h2 id="riduzioni">Le riduzioni</h2>
+<p>Se sei nel regime forfettario e sei artigiano o commerciante puoi chiedere all’INPS di pagare il 35% in meno. Paghi meno, ma ti accreditano anche meno contributi per la pensione. La domanda si fa online entro il 28 febbraio per valere dall’anno stesso.</p>
+<p>Chi ha più di 65 anni ed è già pensionato INPS paga la metà dei contributi. Le due riduzioni non si sommano.</p>
+
+<h2 id="deduzione">I contributi fanno scendere le tasse</h2>
+<p>I contributi INPS obbligatori si deducono dal reddito nell’anno in cui li versi. Nel forfettario abbassano il reddito su cui paghi l’imposta del 5% o del 15%. Nel regime ordinario abbassano l’IRPEF.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto paga di contributi un artigiano nel 2026?</summary><div><p>Almeno 4.521,36 € all’anno di quota fissa. Sul reddito oltre 18.808 € aggiunge il 24%. Con 30.000 € di reddito paga 7.207,44 €.</p></div></details>
+<details><summary>Quanto paga di contributi un commerciante nel 2026?</summary><div><p>Almeno 4.611,64 € di quota fissa, più il 24,48% sul reddito oltre 18.808 €. Con 30.000 € di reddito paga 7.351,44 €.</p></div></details>
+<details><summary>Se non guadagno nulla devo pagare l’INPS?</summary><div><p>Sì, se sei artigiano o commerciante: la quota fissa è dovuta anche con reddito zero. In Gestione separata invece paghi solo una percentuale di quello che guadagni.</p></div></details>
+<details><summary>Come funziona la riduzione del 35% per i forfettari?</summary><div><p>Si chiede all’INPS e riduce del 35% sia la quota fissa sia quella sul reddito. In cambio i mesi di pensione accreditati si riducono in proporzione.</p></div></details>
+<details><summary>Quali sono le scadenze dei contributi fissi?</summary><div><p>18 maggio, 20 agosto, 16 novembre 2026 e 16 febbraio 2027.</p></div></details>
+<details><summary>I contributi INPS si scaricano dalle tasse?</summary><div><p>Sì, si deducono dal reddito nell’anno in cui li paghi, sia nel forfettario sia nel regime ordinario.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestioni-artigiani-e-commercianti-i-contributi-per-il-2026.html" rel="noopener"><span><b>Circolare INPS n. 14 del 9 febbraio 2026</b><span>contributi 2026 di artigiani e commercianti</span></span></a></li>
+<li><a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html" rel="noopener"><span><b>Circolare INPS n. 8 del 3 febbraio 2026</b><span>aliquote 2026 della Gestione separata</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com77" rel="noopener"><span><b>Legge 190/2014, art. 1, comma 77</b><span>riduzione del 35% per i forfettari, su Normattiva</span></span></a></li>
+</ul>
+<p class="small muted">Valori controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
