@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolo metri quadri | creditrix.it</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://creditrix.it/calcolo-metri-quadri/">
+<base target="_blank">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=64">
+<script defer src="https://stats.fabiofregoni.com/script.js" data-website-id="8c14bc8b-8ae9-496f-9edb-44dfe1a4a4ea" data-domains="creditrix.it" data-tag="embed"></script>
+</head>
+<body class="is-calc is-embed">
+<main id="main">
+<section class="calc" id="calc-mq" aria-label="Calcolo metri quadri">
+  <form class="calc-in" id="f" novalidate>
+    <div class="lines-h" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 32px"><span class="lbl">Stanza</span><span class="lbl">Lungh. (m)</span><span class="lbl">Largh. (m)</span><span></span></div>
+    <div id="stanze" class="lines"></div>
+    <button type="button" class="btn" id="add" style="justify-self:start">+ Aggiungi stanza</button>
+    <p class="hint">Misure in metri: 4,20 vuol dire 4 metri e 20 centimetri.</p>
+    <div class="mini">
+      <div><label class="lbl" for="sfr">Sfrido</label><div class="fld sm"><input id="sfr" inputmode="decimal" autocomplete="off" placeholder="0"><span>%</span></div></div>
+      <div><label class="lbl" for="prezzo">Prezzo al m²</label><div class="fld sm"><input id="prezzo" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+    </div>
+    <p class="hint">Per pavimenti e piastrelle di solito si aggiunge il 10% di sfrido, il 15% per la posa in diagonale.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Superficie totale</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts"><button class="btn" type="button" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copia risultato</button><button class="btn" type="button" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copia link</button><button class="btn" type="button" id="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Stampa o PDF</button></div>
+  </div>
+</section>
+<p class="embf"><a href="https://creditrix.it/calcolo-metri-quadri/" rel="noopener">Calcolo metri quadri</a> · calcolatore gratuito di <a href="https://creditrix.it/" rel="noopener">creditrix.it</a></p>
+</main>
+<script type="application/json" id="calcs">[]</script>
+<script src="/assets/js/common.js?v=64" defer></script>
+<script src="/assets/js/metri.js?v=64" defer></script>
+</body>
+</html>
