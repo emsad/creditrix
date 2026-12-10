@@ -1,0 +1,104 @@
+<!--meta {
+  "title": "Calcolo assegno unico 2026: importo per figlio in base all’ISEE",
+  "description": "Calcola l’assegno unico 2026 con la tabella INPS: importo per ogni figlio in base all’ISEE, maggiorazioni dal terzo figlio, figli piccoli, disabilità e genitori che lavorano entrambi.",
+  "section": "lavoro",
+  "crumbs": [["Lavoro e stipendio", "/lavoro/"], ["Calcolo assegno unico", "/calcolo-assegno-unico/"]],
+  "app": "Calcolo assegno unico",
+  "updated": "2026-12-10",
+  "scripts": ["/assets/js/assegno.js"],
+  "related": ["isee", "stipendio", "tredicesima"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo assegno unico 2026</h1>
+<p class="lead">Scrivi il tuo ISEE e l’età dei tuoi figli. Ti mostro quanto vale l’assegno unico al mese, figlio per figlio, con tutte le maggiorazioni della tabella INPS 2026.</p>
+<p class="upd">Aggiornato il {{updated}} con gli importi della circolare INPS 7/2026</p>
+</div>
+
+<section class="calc" id="calc-auu" aria-label="Calcolo assegno unico">
+  <form class="calc-in" id="f" novalidate>
+    <div id="isee-w">
+      <label class="lbl" for="isee">ISEE del nucleo</label>
+      <div class="fld" id="isee-f"><input id="isee" inputmode="decimal" autocomplete="off" value="20.000"><span>€</span></div>
+      <p class="hint">Dal 2026 conta l’ISEE per le prestazioni familiari, più basso di quello ordinario.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="noisee"> Non ho l’ISEE o è sopra 46.582,71 €</label>
+    <div class="lines-h" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px"><span class="lbl">Età del figlio</span><span class="lbl">Disabilità</span><span></span></div>
+    <div id="figli" class="lines"></div>
+    <button type="button" class="btn" id="add" style="justify-self:start">+ Aggiungi figlio</button>
+    <label class="chk"><input type="checkbox" id="lav"> Entrambi i genitori hanno un reddito da lavoro</label>
+    <label class="chk"><input type="checkbox" id="madre"> La mamma ha meno di 21 anni</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Assegno unico al mese</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note">È una stima con gli importi 2026. L’importo vero lo calcola l’INPS dalla tua domanda. I figli tra 18 e 20 anni danno diritto all’assegno solo se studiano, fanno un tirocinio, lavorano con reddito basso, sono disoccupati o fanno il servizio civile.</p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>L’assegno unico 2026 va da 58,30 € a 203,80 € al mese per ogni figlio minorenne, in base all’ISEE. Con un ISEE fino a 17.468,51 € prendi l’importo massimo. Sopra 46.582,71 €, o senza ISEE, prendi il minimo. Una famiglia con 2 figli minorenni e un ISEE di 20.000 € riceve 382 € al mese.</p></div>
+
+<h2 id="formula">Come si calcola l’assegno unico</h2>
+<p class="formula">Assegno = importo base per ogni figlio + maggiorazioni</p>
+<p>L’importo base dipende dall’ISEE e scende a piccoli passi tra le due soglie. La tabella INPS ha 250 fasce larghe circa 116 €. Il calcolatore usa tutte le fasce della tabella ufficiale 2026, non una media.</p>
+
+<h2 id="importi">Importi 2026 per ISEE</h2>
+<div class="tw"><table>
+<thead><tr><th>ISEE</th><th class="r">Figlio minorenne</th><th class="r">Figlio 18-20 anni</th><th class="r">Dal terzo figlio, in più</th></tr></thead>
+<tbody>
+<tr><td>Fino a 17.468,51 €</td><td class="r">203,80 €</td><td class="r">99,10 €</td><td class="r">99,10 €</td></tr>
+<tr><td>20.000 €</td><td class="r">191,00 €</td><td class="r">92,90 €</td><td class="r">91,80 €</td></tr>
+<tr><td>25.000 €</td><td class="r">165,90 €</td><td class="r">80,80 €</td><td class="r">77,80 €</td></tr>
+<tr><td>30.000 €</td><td class="r">140,90 €</td><td class="r">68,90 €</td><td class="r">63,80 €</td></tr>
+<tr><td>35.000 €</td><td class="r">115,90 €</td><td class="r">56,90 €</td><td class="r">49,80 €</td></tr>
+<tr><td>40.000 €</td><td class="r">90,90 €</td><td class="r">44,60 €</td><td class="r">35,80 €</td></tr>
+<tr><td>Oltre 46.582,71 € o senza ISEE</td><td class="r">58,30 €</td><td class="r">29,10 €</td><td class="r">17,40 €</td></tr>
+</tbody></table></div>
+
+<h2 id="maggiorazioni">Le maggiorazioni</h2>
+<div class="tw"><table>
+<thead><tr><th>Caso</th><th class="r">Quanto in più al mese</th></tr></thead>
+<tbody>
+<tr><td>Figlio sotto 1 anno</td><td class="r">+50% dell’importo base</td></tr>
+<tr><td>Figli di 1 e 2 anni, in famiglie con almeno 3 figli e ISEE fino a 46.582,71 €</td><td class="r">+50% dell’importo base</td></tr>
+<tr><td>Entrambi i genitori lavorano, per ogni figlio minorenne</td><td class="r">da 34,90 € a 0 €</td></tr>
+<tr><td>Madre con meno di 21 anni, per ogni figlio</td><td class="r">23,30 €</td></tr>
+<tr><td>Famiglie con 4 o più figli</td><td class="r">150 € a famiglia</td></tr>
+<tr><td>Figlio con disabilità sotto i 21 anni: non autosufficiente</td><td class="r">122,30 €</td></tr>
+<tr><td>Figlio con disabilità sotto i 21 anni: grave</td><td class="r">110,60 €</td></tr>
+<tr><td>Figlio con disabilità sotto i 21 anni: media</td><td class="r">99,10 €</td></tr>
+</tbody></table></div>
+<p>Per i figli con disabilità l’assegno spetta a qualsiasi età. Dai 21 anni in su vale l’importo base del figlio minorenne, senza la maggiorazione per la disabilità.</p>
+
+<h2 id="chi">Chi ha diritto all’assegno unico</h2>
+<p>Spetta per ogni figlio a carico dal settimo mese di gravidanza fino ai 21 anni, senza limiti di età per i figli con disabilità. Tra 18 e 20 anni il figlio deve studiare, fare un tirocinio o un corso di formazione, lavorare con un reddito basso, essere iscritto come disoccupato o fare il servizio civile.</p>
+
+<h2 id="domanda">Domanda e ISEE</h2>
+<p>La domanda fatta negli anni passati resta valida: non devi rifarla ogni anno. Devi però rinnovare l’ISEE con una nuova DSU a inizio anno. Senza un ISEE valido, da marzo l’INPS paga l’importo minimo. Se presenti l’ISEE entro il 30 giugno ricevi gli arretrati da marzo.</p>
+<p>Puoi stimare il tuo ISEE con il <a href="/calcolo-isee/">calcolo ISEE 2026</a>, che mostra anche il valore più basso usato per l’assegno unico.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto è l’assegno unico 2026 per un figlio?</summary><div><p>Da 58,30 € a 203,80 € al mese per un figlio minorenne. L’importo massimo spetta con un ISEE fino a 17.468,51 €, il minimo sopra 46.582,71 € o senza ISEE.</p></div></details>
+<details><summary>Quanto prendo con un ISEE di 25.000 €?</summary><div><p>165,90 € al mese per ogni figlio minorenne e 80,80 € per ogni figlio tra 18 e 20 anni, più le maggiorazioni che ti spettano.</p></div></details>
+<details><summary>Quanto spetta senza ISEE?</summary><div><p>L’importo minimo: 58,30 € per ogni figlio minorenne e 29,10 € per i figli tra 18 e 20 anni.</p></div></details>
+<details><summary>Quando cambiano gli importi?</summary><div><p>Ogni anno a gennaio l’INPS li rivaluta in base all’inflazione. Nel 2026 l’aumento è stato dell’1,4%. Aggiorno il calcolatore appena esce la circolare con gli importi 2027.</p></div></details>
+<details><summary>L’assegno unico è tassato?</summary><div><p>No, è esentasse e non conta come reddito ai fini IRPEF.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2021-12-21;230" rel="noopener"><span><b>D.Lgs. 21 dicembre 2021, n. 230</b><span>istituzione dell’assegno unico e universale, articolo 4, su Normattiva</span></span></a></li>
+<li><a href="https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.01.circolare-numero-7-del-30-01-2026_15152.html" rel="noopener"><span><b>Circolare INPS n. 7 del 30 gennaio 2026</b><span>importi, maggiorazioni e soglie ISEE 2026, allegato 1</span></span></a></li>
+</ul>
+<p class="small muted">Importi controllati il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

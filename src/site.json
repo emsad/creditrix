@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "61",
+  "version": "62",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -312,6 +312,18 @@
       "desc": "Aliquote 23, 33 e 43%, detrazioni e calcolo dell’IRPEF",
       "ex": "35.000 € da dipendente → <em>IRPEF lorda 8.750 €</em>",
       "kw": "irpef scaglioni aliquote 2026 33% detrazioni lavoro dipendente pensione autonomo aliquota media marginale tasse reddito"
+    },
+    {
+      "key": "auu",
+      "cta": "Calcola l’assegno",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-assegno-unico/",
+      "name": "Calcolo assegno unico 2026",
+      "short": "Assegno unico",
+      "desc": "Importo per figlio in base all’ISEE, con le maggiorazioni",
+      "ex": "ISEE 20.000 €, 2 figli → <em>382,00 €</em> al mese",
+      "kw": "assegno unico universale figli importo isee 2026 tabella inps maggiorazioni terzo figlio disabilità secondo percettore auu quanto spetta"
     },
     {
       "key": "colf",
