@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "62",
+  "version": "63",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -636,6 +636,30 @@
       "desc": "Conto alla rovescia per la mezzanotte del 31 dicembre",
       "ex": "Capodanno 2027 → <em>venerdì 1 gennaio</em>",
       "kw": "capodanno quanto manca conto alla rovescia countdown mezzanotte 31 dicembre san silvestro 2027"
+    },
+    {
+      "key": "pasqua",
+      "cta": "Calcola la data",
+      "cat": "date",
+      "live": true,
+      "url": "/pasqua-2027/",
+      "name": "Quando è Pasqua 2027",
+      "short": "Pasqua 2027",
+      "desc": "Pasqua, Pasquetta e Pasqua ortodossa di ogni anno",
+      "ex": "Pasqua 2027 → <em>domenica 28 marzo</em>",
+      "kw": "pasqua 2027 quando è pasqua pasquetta 2027 pasqua ortodossa data pasqua calcolo ceneri ascensione pentecoste corpus domini"
+    },
+    {
+      "key": "carnevale",
+      "cta": "Vedi le date",
+      "cat": "date",
+      "live": true,
+      "url": "/carnevale-2027/",
+      "name": "Quando è Carnevale 2027",
+      "short": "Carnevale 2027",
+      "desc": "Giovedì grasso, martedì grasso e Ceneri di ogni anno",
+      "ex": "Martedì grasso 2027 → <em>9 febbraio</em>",
+      "kw": "carnevale 2027 giovedì grasso martedì grasso ceneri carnevale ambrosiano quando è carnevale date"
     },
     {
       "key": "festivi",
