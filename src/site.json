@@ -362,6 +362,18 @@
       "ex": "RAL 30.000 € in Lombardia → circa <em>1.670 € al mese</em>"
     },
     {
+      "key": "tabstip",
+      "cta": "Vedi la tabella",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/tabella-stipendi-netti/",
+      "name": "Tabella stipendi netti 2026",
+      "short": "Tabella stipendi netti",
+      "desc": "Netto mensile da 15.000 a 100.000 € di RAL e confronto tra regioni",
+      "kw": "tabella stipendi netti lordo netto ral 2026 quanto netto 1500 2000 euro regioni",
+      "ex": "RAL 50.000 € → circa <em>2.500 € al mese</em>"
+    },
+    {
       "key": "tredicesima",
       "cta": "Calcola la tredicesima",
       "cat": "lavoro",
