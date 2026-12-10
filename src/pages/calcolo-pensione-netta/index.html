@@ -1,0 +1,113 @@
+<!--meta {
+  "title": "Calcolo pensione netta 2026: da lorda a netta e viceversa",
+  "description": "Calcola la pensione netta 2026 dalla lorda, o la lorda dalla netta: IRPEF 23/33/43, detrazione per pensionati, no tax area 8.500 € e addizionali della tua regione e del tuo comune.",
+  "section": "lavoro",
+  "crumbs": [["Lavoro e stipendio", "/lavoro/"], ["Calcolo pensione netta", "/calcolo-pensione-netta/"]],
+  "app": "Calcolo pensione netta",
+  "updated": "2026-12-10",
+  "scripts": ["/assets/js/stipendio.js", "/assets/js/pensione-netta.js"],
+  "related": ["pensione", "stipendio", "isee"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo pensione netta 2026</h1>
+<p class="lead">Scrivi la pensione lorda al mese e la regione in cui vivi. Ti mostro quanto ricevi netto, con il dettaglio di IRPEF, detrazione per pensionati e addizionali. Funziona anche al contrario, dal netto al lordo.</p>
+<p class="upd">Aggiornato il {{updated}} con le aliquote IRPEF 2026</p>
+</div>
+
+<section class="calc" id="calc-pn" aria-label="Calcolo pensione netta">
+  <form class="calc-in" id="f" novalidate>
+    <div class="seg" id="from" role="group" aria-label="Parto da">
+      <button type="button" data-v="lordo" aria-pressed="true">Da lorda a netta</button>
+      <button type="button" data-v="netto" aria-pressed="false">Da netta a lorda</button>
+    </div>
+    <div>
+      <label class="lbl" for="amt" id="amt-l">Pensione lorda al mese</label>
+      <div class="fld" id="amt-f"><input id="amt" inputmode="decimal" autocomplete="off" value="1.500"><span>€</span></div>
+      <p class="hint">Importo di una mensilità. La pensione si paga per 13 mensilità, con la tredicesima a dicembre.</p>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="reg">Regione</label><div class="fld sm"><select id="reg"></select></div></div>
+      <div><label class="lbl" for="com">Addizionale comunale</label><div class="fld sm"><input id="com" inputmode="decimal" value="0,8"><span>%</span></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="con"> Ho il coniuge a carico</label>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Pensione netta al mese</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <p class="note">È una stima per un anno intero, con la sola pensione come reddito. Le addizionali l’INPS le trattiene in rate l’anno dopo, quindi il netto dei singoli mesi può cambiare di qualche euro.</p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>La pensione netta è la lorda meno IRPEF e addizionali: sulla pensione non si pagano contributi. Fino a 8.500 € lordi l’anno non si paga IRPEF grazie alla detrazione per pensionati. Con 1.500 € lordi al mese in Lombardia il netto è di circa 1.220 € per 13 mensilità.</p></div>
+
+<h2 id="formula">Come si calcola la pensione netta</h2>
+<p class="formula">Pensione netta = pensione lorda − (IRPEF lorda − detrazione per pensione) − addizionali</p>
+<ol>
+<li>Moltiplica la pensione mensile lorda per 13 per avere il reddito annuo.</li>
+<li>Calcola l’IRPEF lorda con gli scaglioni 2026.</li>
+<li>Togli la detrazione per redditi da pensione.</li>
+<li>Togli addizionale regionale e comunale.</li>
+<li>Dividi per 13 per avere il netto mensile.</li>
+</ol>
+
+<h2 id="irpef">Scaglioni IRPEF 2026</h2>
+<div class="tw"><table>
+<thead><tr><th>Reddito annuo</th><th class="r">Aliquota</th></tr></thead>
+<tbody>
+<tr><td>Fino a 28.000 €</td><td class="r">23%</td></tr>
+<tr><td>Da 28.000 a 50.000 €</td><td class="r">33%</td></tr>
+<tr><td>Oltre 50.000 €</td><td class="r">43%</td></tr>
+</tbody></table></div>
+
+<h2 id="detrazione">La detrazione per pensionati</h2>
+<div class="tw"><table>
+<thead><tr><th>Reddito annuo</th><th class="r">Detrazione</th></tr></thead>
+<tbody>
+<tr><td>Fino a 8.500 €</td><td class="r">1.955 €</td></tr>
+<tr><td>Da 8.500 a 28.000 €</td><td class="r">700 + 1.255 × (28.000 − reddito) ÷ 19.500</td></tr>
+<tr><td>Da 28.000 a 50.000 €</td><td class="r">700 × (50.000 − reddito) ÷ 22.000</td></tr>
+<tr><td>Oltre 50.000 €</td><td class="r">0</td></tr>
+</tbody></table></div>
+<p>Tra 25.000 e 29.000 € la detrazione aumenta di 50 €. Fino a 8.500 € l’anno la detrazione copre tutta l’imposta: è la cosiddetta no tax area dei pensionati, circa 654 € lordi al mese.</p>
+
+<h2 id="esempi">Quanto è netta una pensione: esempi</h2>
+<div class="tw"><table>
+<thead><tr><th>Lorda al mese</th><th class="r">Netta al mese</th></tr></thead>
+<tbody>
+<tr><td>500 €</td><td class="r">500,00 €</td></tr>
+<tr><td>800 €</td><td class="r">740,74 €</td></tr>
+<tr><td>1.000 €</td><td class="r">877,81 €</td></tr>
+<tr><td>1.200 €</td><td class="r">1.014,71 €</td></tr>
+<tr><td>1.500 €</td><td class="r">1.219,27 €</td></tr>
+<tr><td>2.000 €</td><td class="r">1.564,03 €</td></tr>
+<tr><td>2.500 €</td><td class="r">1.877,27 €</td></tr>
+<tr><td>3.000 €</td><td class="r">2.183,76 €</td></tr>
+<tr><td>4.000 €</td><td class="r">2.786,24 €</td></tr>
+</tbody></table></div>
+<p class="small muted">Lombardia, addizionale comunale 0,8%, senza coniuge a carico, 13 mensilità.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto è netta una pensione di 1.000 € lordi?</summary><div><p>Circa 878 € al mese in Lombardia con addizionale comunale allo 0,8%. Usa il calcolatore per la tua regione e il tuo comune.</p></div></details>
+<details><summary>Sulla pensione si pagano i contributi?</summary><div><p>No. Dalla pensione lorda si tolgono solo IRPEF e addizionali regionale e comunale.</p></div></details>
+<details><summary>Fino a quanto la pensione è esente da IRPEF?</summary><div><p>Fino a 8.500 € lordi l’anno, cioè circa 654 € al mese per 13 mensilità, se non hai altri redditi.</p></div></details>
+<details><summary>La tredicesima della pensione è tassata di più?</summary><div><p>No, è tassata con le stesse regole. A dicembre però l’INPS fa il conguaglio dell’anno, quindi il netto di quel mese può essere diverso.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2026-12-10" rel="noopener"><span><b>TUIR, DPR 917/1986, art. 13, commi 3 e 3-bis</b><span>detrazione per redditi da pensione, testo in vigore nel 2026</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199" rel="noopener"><span><b>Legge 30 dicembre 2025, n. 199</b><span>legge di bilancio 2026, aliquota del secondo scaglione al 33%</span></span></a></li>
+</ul>
+<p class="small muted">Regole controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

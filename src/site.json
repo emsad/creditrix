@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "65",
+  "version": "66",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -348,6 +348,18 @@
       "desc": "Liquidazione lorda e netta con rivalutazione ISTAT",
       "ex": "30.000 € lordi per 10 anni → circa <em>18.800 € netti</em>",
       "kw": "liquidazione trattamento fine rapporto dimissioni"
+    },
+    {
+      "key": "pnetta",
+      "cta": "Calcola il netto",
+      "cat": "lavoro",
+      "live": true,
+      "url": "/calcolo-pensione-netta/",
+      "name": "Calcolo pensione netta 2026",
+      "short": "Pensione netta",
+      "desc": "Da pensione lorda a netta, con addizionali regionali",
+      "ex": "1.500 € lordi al mese → <em>netto in Lombardia</em>",
+      "kw": "pensione netta calcolo lorda netto pensionati irpef detrazione no tax area 8500 addizionale regionale comunale tredicesima"
     },
     {
       "key": "stipendio",

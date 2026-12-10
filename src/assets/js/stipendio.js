@@ -8,7 +8,6 @@
 (function () {
   'use strict';
   var C = window.CX, $ = function (s) { return document.querySelector(s); };
-  if (!$('#calc-st')) return;
   var I = Infinity;
   /* [soglia, aliquota%] a scaglioni; special gestisce le regole particolari */
   var REG = {
@@ -101,6 +100,8 @@
     return compute(hi, o);
   }
 
+  window.CX.tax = { REG: REG, addReg: addReg, brackets: brackets, IRPEF: IRPEF, detConiuge: detConiuge, detFigli: detFigli };
+  if (!$('#calc-st')) return;
   var from = 'ral', last = '';
   function setPressed(el, v) { el.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); }); }
   function fail(m, f) { $('#err').textContent = m; $('#amt-f').classList.toggle('bad', !!f); if (m) { $('#r-big').textContent = '–'; last = ''; } }
