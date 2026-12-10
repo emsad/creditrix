@@ -1252,3 +1252,4 @@ body.is-embed{background:transparent}
 .acl li.none{cursor:default;color:var(--ink2)}
 .cfbig,input.mono{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cfbig{font-size:clamp(1.7rem,5.5vw,2.6rem)!important;word-break:break-all}
+.rows dd small{display:block;font-weight:400;font-size:12px;opacity:.8}
