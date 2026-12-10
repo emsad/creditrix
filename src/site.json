@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "66",
+  "version": "67",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -358,7 +358,7 @@
       "name": "Calcolo pensione netta 2026",
       "short": "Pensione netta",
       "desc": "Da pensione lorda a netta, con addizionali regionali",
-      "ex": "1.500 € lordi al mese → <em>netto in Lombardia</em>",
+      "ex": "1.500 € lordi al mese → <em>1.219,27 €</em> netti",
       "kw": "pensione netta calcolo lorda netto pensionati irpef detrazione no tax area 8500 addizionale regionale comunale tredicesima"
     },
     {
@@ -468,6 +468,18 @@
       "desc": "IPT per kW e Provincia, emolumenti ACI e bolli",
       "ex": "100 kW, maggiorazione 30% → <em>557,75 €</em>",
       "kw": "passaggio di proprietà auto moto costo ipt imposta provinciale trascrizione kw cv provincia aci pra bolli auto usata quanto costa"
+    },
+    {
+      "key": "bmi",
+      "cta": "Calcola il BMI",
+      "cat": "matematica",
+      "live": true,
+      "url": "/calcolo-bmi/",
+      "name": "Calcolo BMI",
+      "short": "Calcolo BMI",
+      "desc": "Indice di massa corporea, classe OMS e peso nella norma",
+      "ex": "70 kg e 175 cm → <em>BMI 22,9</em>, normopeso",
+      "kw": "bmi calcolo indice di massa corporea imc peso ideale altezza normopeso sovrappeso obesità sottopeso oms"
     },
     {
       "key": "mq",

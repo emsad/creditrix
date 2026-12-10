@@ -1,0 +1,87 @@
+<!--meta {
+  "title": "Calcolo BMI: indice di massa corporea e peso ideale",
+  "description": "Calcola il tuo BMI (indice di massa corporea) da peso e altezza, scopri la classe OMS (sottopeso, normopeso, sovrappeso, obesità) e il peso nella norma per la tua altezza.",
+  "section": "matematica",
+  "crumbs": [["Matematica", "/matematica/"], ["Calcolo BMI", "/calcolo-bmi/"]],
+  "app": "Calcolo BMI",
+  "updated": "2026-12-10",
+  "scripts": ["/assets/js/bmi.js"],
+  "related": ["eta", "percentuale", "proporzioni"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo BMI</h1>
+<p class="lead">Scrivi peso e altezza: ti dico il tuo indice di massa corporea, in quale classe OMS rientri e qual è il peso nella norma per la tua altezza.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-bmi" aria-label="Calcolo dell'indice di massa corporea">
+  <form class="calc-in" id="f" novalidate>
+    <div class="mini">
+      <div><label class="lbl" for="peso">Peso</label><div class="fld sm" id="peso-f"><input id="peso" inputmode="decimal" autocomplete="off" value="70"><span>kg</span></div></div>
+      <div><label class="lbl" for="alt">Altezza</label><div class="fld sm" id="alt-f"><input id="alt" inputmode="decimal" autocomplete="off" value="175"><span>cm</span></div></div>
+    </div>
+    <p class="hint">Vale per gli adulti dai 18 anni. Per bambini e ragazzi il BMI si legge sulle curve di crescita per età e sesso, non con queste soglie.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Il tuo BMI</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il BMI è il peso in kg diviso per l’altezza in metri al quadrato. Una persona di 70 kg alta 1,75 m ha un BMI di 22,9: normopeso. Per l’OMS il peso è nella norma con un BMI da 18,5 a 24,9, sovrappeso da 25 a 29,9, obesità da 30 in su.</p></div>
+
+<h2 id="formula">Come si calcola il BMI</h2>
+<p class="formula">BMI = peso (kg) ÷ altezza (m)²</p>
+<p>Esempio: 70 kg e 175 cm. L’altezza in metri è 1,75 e al quadrato fa 3,0625. 70 ÷ 3,0625 = 22,9.</p>
+
+<h2 id="tabella">Tabella BMI: le classi dell’OMS</h2>
+<div class="tw"><table>
+<thead><tr><th>BMI</th><th>Classe</th></tr></thead>
+<tbody>
+<tr><td>meno di 16</td><td>Grave magrezza</td></tr>
+<tr><td>16 – 16,9</td><td>Magrezza moderata</td></tr>
+<tr><td>17 – 18,4</td><td>Lieve magrezza</td></tr>
+<tr><td>18,5 – 24,9</td><td>Normopeso</td></tr>
+<tr><td>25 – 29,9</td><td>Sovrappeso</td></tr>
+<tr><td>30 – 34,9</td><td>Obesità di I grado</td></tr>
+<tr><td>35 – 39,9</td><td>Obesità di II grado</td></tr>
+<tr><td>40 e oltre</td><td>Obesità di III grado</td></tr>
+</tbody></table></div>
+<p>Le soglie sono le stesse per uomini e donne. È la classificazione dell’Organizzazione mondiale della sanità, usata anche dall’Istituto superiore di sanità nelle sorveglianze sul peso degli italiani.</p>
+
+<h2 id="peso-ideale">Peso nella norma per altezza</h2>
+<p>Il peso nella norma va da 18,5 × altezza² a 24,9 × altezza². Ecco i valori per alcune altezze.</p>
+<div class="tw"><table>
+<thead><tr><th>Altezza</th><th class="r">Peso nella norma</th></tr></thead>
+<tbody>
+<tr><td>155 cm</td><td class="r">44,4 – 60,0 kg</td></tr>
+<tr><td>160 cm</td><td class="r">47,4 – 64,0 kg</td></tr>
+<tr><td>165 cm</td><td class="r">50,4 – 68,0 kg</td></tr>
+<tr><td>170 cm</td><td class="r">53,5 – 72,2 kg</td></tr>
+<tr><td>175 cm</td><td class="r">56,7 – 76,5 kg</td></tr>
+<tr><td>180 cm</td><td class="r">59,9 – 81,0 kg</td></tr>
+<tr><td>185 cm</td><td class="r">63,3 – 85,5 kg</td></tr>
+<tr><td>190 cm</td><td class="r">66,8 – 90,2 kg</td></tr>
+</tbody></table></div>
+
+<h2 id="limiti">Quando il BMI non basta</h2>
+<p>Il BMI non distingue tra muscoli e grasso. Uno sportivo molto muscoloso può risultare in sovrappeso senza esserlo, e un anziano che ha perso massa muscolare può risultare normopeso con troppo grasso. Non vale in gravidanza. Per un quadro più completo si guarda anche la circonferenza della vita. Per qualsiasi decisione sulla salute il riferimento resta il medico.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Qual è il BMI normale?</summary><div><p>Per un adulto il BMI è nella norma tra 18,5 e 24,9.</p></div></details>
+<details><summary>Il BMI è diverso per uomini e donne?</summary><div><p>No, la formula e le soglie OMS sono le stesse. Cambia solo per bambini e ragazzi, dove si usano curve per età e sesso.</p></div></details>
+<details><summary>Che BMI deve avere una persona alta 1,70 m?</summary><div><p>Tra 18,5 e 24,9, cioè un peso tra 53,5 e 72,2 kg.</p></div></details>
+<details><summary>Con che BMI si è obesi?</summary><div><p>Da 30 in su. Da 30 a 34,9 è obesità di I grado, da 35 a 39,9 di II grado, da 40 di III grado.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
