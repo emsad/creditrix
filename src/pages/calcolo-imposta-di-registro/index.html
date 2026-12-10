@@ -1,0 +1,98 @@
+<!--meta {
+  "title": "Calcolo imposta di registro 2026 sull’acquisto della casa, prima e seconda casa",
+  "description": "Calcola imposta di registro, ipotecaria e catastale o IVA sull’acquisto della casa: prima casa al 2% con minimo 1.000 €, seconda casa al 9%, acquisto da impresa con IVA al 4% o 10%.",
+  "section": "fisco",
+  "crumbs": [["Fisco e partita IVA", "/fisco/"], ["Calcolo imposta di registro", "/calcolo-imposta-di-registro/"]],
+  "app": "Calcolo imposta di registro",
+  "updated": "2026-12-10",
+  "scripts": ["/assets/js/registro.js"],
+  "related": ["mutuo", "imu", "passaggio"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo imposta di registro sull’acquisto della casa</h1>
+<p class="lead">Scegli da chi compri, se è la tua prima casa, e scrivi la rendita catastale o il prezzo. Ti mostro tutte le imposte da pagare al rogito: registro, ipotecaria e catastale, oppure IVA se compri da un’impresa.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-reg" aria-label="Calcolo imposte acquisto casa">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl" id="vend-l">Compri da</span>
+      <div class="seg" id="vend" role="group" aria-labelledby="vend-l">
+        <button type="button" data-v="p" aria-pressed="true">Un privato</button>
+        <button type="button" data-v="i" aria-pressed="false">Impresa con IVA</button>
+      </div>
+    </div>
+    <label class="chk" id="prima-w"><input type="checkbox" id="prima" checked> È la mia prima casa, con le agevolazioni</label>
+    <label class="chk"><input type="checkbox" id="lusso"> Casa di lusso, categoria A/1, A/8 o A/9</label>
+    <div data-v-only="p">
+      <label class="lbl" for="rendita">Rendita catastale</label>
+      <div class="fld" id="rendita-f"><input id="rendita" inputmode="decimal" autocomplete="off" value="800"><span>€</span></div>
+      <p class="hint">La trovi nella visura catastale. Somma anche box e cantina se li compri insieme.</p>
+    </div>
+    <div data-v-only="i" hidden>
+      <label class="lbl" for="prezzo">Prezzo di acquisto</label>
+      <div class="fld" id="prezzo-f"><input id="prezzo" inputmode="decimal" autocomplete="off" value="250.000"><span>€</span></div>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Imposte da pagare</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Se compri casa da un privato paghi l’imposta di registro sul valore catastale: 2% per la prima casa, con un minimo di 1.000 €, e 9% per le altre, più 50 € di ipotecaria e 50 € di catastale. Se compri da un’impresa che applica l’IVA paghi l’IVA al 4% per la prima casa o al 10%, più 200 € per ciascuna delle tre imposte fisse.</p></div>
+
+<h2 id="tabella">Le imposte sull’acquisto della casa</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th class="r">Prima casa</th><th class="r">Altre case</th></tr></thead>
+<tbody>
+<tr><td colspan="3"><b>Da privato o da impresa senza IVA</b></td></tr>
+<tr><td>Imposta di registro</td><td class="r">2%, minimo 1.000 €</td><td class="r">9%, minimo 1.000 €</td></tr>
+<tr><td>Imposta ipotecaria</td><td class="r">50 €</td><td class="r">50 €</td></tr>
+<tr><td>Imposta catastale</td><td class="r">50 €</td><td class="r">50 €</td></tr>
+<tr><td colspan="3"><b>Da impresa con IVA</b></td></tr>
+<tr><td>IVA</td><td class="r">4%</td><td class="r">10%, 22% per le case di lusso</td></tr>
+<tr><td>Registro, ipotecaria e catastale</td><td class="r">200 € ciascuna</td><td class="r">200 € ciascuna</td></tr>
+</tbody></table></div>
+
+<h2 id="prezzo-valore">Il prezzo-valore: si paga sulla rendita</h2>
+<p>Se sei una persona fisica e compri un’abitazione da un privato, puoi chiedere al notaio di calcolare le imposte sul valore catastale invece che sul prezzo. È il sistema del prezzo-valore e conviene quasi sempre, perché il valore catastale è molto più basso del prezzo di mercato.</p>
+<p class="formula">Valore catastale = rendita × 1,05 × 110 (prima casa) oppure × 120 (altre abitazioni)</p>
+<p>Esempio: con una rendita di 800 € il valore catastale della prima casa è 800 × 1,05 × 110 = 92.400 €. L’imposta di registro al 2% è 1.848 €, e con ipotecaria e catastale si arriva a 1.948 €.</p>
+
+<h2 id="prima-casa">Chi ha diritto alle agevolazioni prima casa</h2>
+<ul>
+<li>La casa non deve essere di lusso, cioè di categoria A/1, A/8 o A/9.</li>
+<li>Devi avere la residenza nel comune della casa, o spostarla entro 18 mesi.</li>
+<li>Non devi avere un’altra casa nello stesso comune.</li>
+<li>Non devi avere un’altra casa comprata con le agevolazioni in tutta Italia. Se ce l’hai, devi venderla entro due anni dal nuovo acquisto.</li>
+</ul>
+<p>Se vendi la vecchia prima casa e ne ricompri un’altra entro un anno, hai un credito d’imposta pari all’imposta pagata sul primo acquisto, fino a quella dovuta sul nuovo. L’esenzione totale per gli under 36 è finita con gli atti del 2023.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Quanto si paga di imposta di registro sulla prima casa?</summary><div><p>Il 2% del valore catastale, con un minimo di 1.000 €, più 50 € di ipotecaria e 50 € di catastale. Il minimo quindi è 1.100 € in totale.</p></div></details>
+<details><summary>Quanto si paga sulla seconda casa?</summary><div><p>Il 9% del valore catastale, calcolato con il moltiplicatore 120, più 50 € di ipotecaria e 50 € di catastale.</p></div></details>
+<details><summary>Chi paga l’imposta di registro?</summary><div><p>Per legge venditore e acquirente sono obbligati insieme, ma nella pratica la paga sempre chi compra, tramite il notaio al momento del rogito.</p></div></details>
+<details><summary>Le imposte sono detraibili?</summary><div><p>No, le imposte sull’acquisto della casa non si detraggono nella dichiarazione dei redditi. Si detraggono al 19% solo gli interessi del mutuo per la prima casa e l’onorario del notaio per l’atto di mutuo.</p></div></details>
+</div>
+
+<h2 id="fonti">Fonti normative</h2>
+<ul class="src">
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-04-26;131" rel="noopener"><span><b>DPR 26 aprile 1986, n. 131</b><span>testo unico dell’imposta di registro, Tariffa parte I articolo 1 e nota II-bis</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-03-14;23" rel="noopener"><span><b>D.Lgs. 14 marzo 2011, n. 23, art. 10</b><span>aliquote 2% e 9% e minimo di 1.000 €</span></span></a></li>
+<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2005-12-23;266" rel="noopener"><span><b>Legge 23 dicembre 2005, n. 266, art. 1, comma 497</b><span>prezzo-valore</span></span></a></li>
+</ul>
+<p class="small muted">Regole controllate il {{updated}}.</p>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

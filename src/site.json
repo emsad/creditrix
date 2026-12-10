@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "64",
+  "version": "65",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -420,6 +420,18 @@
       "desc": "Disoccupazione INPS: importo, durata e riduzione mese per mese",
       "ex": "RAL 24.000 € → <em>1.228,36 € al mese</em>",
       "kw": "naspi disoccupazione inps indennità licenziamento importo durata decalage 2026 quanto prendo"
+    },
+    {
+      "key": "registro",
+      "cta": "Calcola le imposte",
+      "cat": "fisco",
+      "live": true,
+      "url": "/calcolo-imposta-di-registro/",
+      "name": "Calcolo imposta di registro",
+      "short": "Imposta di registro",
+      "desc": "Imposte sull’acquisto della casa, prima e seconda casa",
+      "ex": "Prima casa, rendita 800 € → <em>1.948,00 €</em>",
+      "kw": "imposta di registro calcolo acquisto casa prima casa seconda casa ipotecaria catastale iva 4% prezzo valore rendita catastale rogito notaio"
     },
     {
       "key": "imu",

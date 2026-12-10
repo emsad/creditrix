@@ -215,6 +215,7 @@ const IC = {
   carnevale: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18c6-2 12-2 18 2 6-4 12-4 18-2-1 10-6 16-12 16-3 0-5-2-6-4-1 2-3 4-6 4-6 0-11-6-12-16z"/><path class="a-pop" d="M15 24h4M29 24h4"/></svg>`,
   mq: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="32" height="26" rx="2"/><path d="M8 25h14v13M22 12v7"/><path class="a-write" d="M30 6h10v4"/></svg>`,
   carb: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40V10a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v30M6 40h28M14 14h12v8H14z"/><path class="a-pop" d="M30 20h4a3 3 0 0 1 3 3v9a2 2 0 0 0 4 0V18l-5-5"/></svg>`,
+  registro: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 9l16 13v17H8z"/><path d="M19 39V28h10v11"/><path class="a-pop" d="M33 6v6M30 9h6"/></svg>`,
   avvocato: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v34M14 40h20M10 12h28"/><path class="a-pop" d="M10 12 5 24a5 5 0 0 0 10 0z"/><path class="a-pop a-d2" d="M38 12l-5 12a5 5 0 0 0 10 0z"/></svg>`,
   ritenuta: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="28" rx="5"/><path d="M16 20h16"/><path class="a-pop" d="M20 30h8"/><path d="M24 4v6"/></svg>`,
   ravvedimento: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="16"/><path class="a-write" d="M24 18v8l6 4"/><path d="M18 4h12M24 4v6"/></svg>`,
@@ -344,7 +345,7 @@ const S = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const HOME = [
   { id: 'fisco', t: 'Fisco e partita IVA', d: 'IVA, fatture, forfettario, IRPEF, IMU e ravvedimento. Le regole del 2026 verificate su norme e circolari.', u: '/fisco/',
     ic: S('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>'),
-    k: ['iva', 'scorporo', 'forfettario', 'piva', 'fattura', 'ritenuta', 'avvocato', 'termini', 'cu', 'danno', 'acconto', 'contributi', 'isee', 'irpef', 'ravvedimento', 'imu', 'mora', 'pivacheck', 'cf', 'cfinv'] },
+    k: ['iva', 'scorporo', 'forfettario', 'piva', 'fattura', 'ritenuta', 'avvocato', 'termini', 'cu', 'danno', 'acconto', 'contributi', 'isee', 'irpef', 'ravvedimento', 'imu', 'registro', 'mora', 'pivacheck', 'cf', 'cfinv'] },
   { id: 'lavoro', t: 'Lavoro e pensione', d: 'Dalla busta paga al TFR, fino a NASpI e pensione. Per capire quanto entra davvero.', u: '/lavoro/',
     ic: S('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 13h18"/>'),
     k: ['stipendio', 'tfr', 'tredicesima', 'auu', 'colf', 'pensione', 'naspi', 'ore'] },
