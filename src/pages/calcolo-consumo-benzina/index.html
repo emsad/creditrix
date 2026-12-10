@@ -1,0 +1,103 @@
+<!--meta {
+  "title": "Calcolo consumo benzina e costo del viaggio in auto",
+  "description": "Calcola quanto costa un viaggio in auto dal consumo e dal prezzo della benzina o del gasolio, anche diviso tra i passeggeri. Oppure calcola il consumo reale in l/100 km e km/l dal pieno.",
+  "section": "auto",
+  "crumbs": [["Auto", "/auto/"], ["Calcolo consumo benzina", "/calcolo-consumo-benzina/"]],
+  "app": "Calcolo consumo benzina",
+  "updated": "2026-12-10",
+  "scripts": ["/assets/js/carburante.js"],
+  "related": ["bollo", "passaggio", "superbollo"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo consumo benzina</h1>
+<p class="lead">Scopri quanto spendi di carburante per un viaggio, anche diviso tra chi viaggia con te. Oppure calcola il consumo reale della tua auto dai litri messi al pieno e dai chilometri percorsi.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-carb" aria-label="Calcolo consumo e costo carburante">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl" id="mode-l">Cosa vuoi calcolare</span>
+      <div class="seg" id="mode" role="group" aria-labelledby="mode-l">
+        <button type="button" data-v="viaggio" aria-pressed="true">Costo del viaggio</button>
+        <button type="button" data-v="consumo" aria-pressed="false">Consumo reale</button>
+      </div>
+    </div>
+    <div data-m="viaggio">
+      <label class="lbl" for="km">Chilometri del viaggio</label>
+      <div class="fld" id="km-f"><input id="km" inputmode="decimal" autocomplete="off" value="300"><span>km</span></div>
+    </div>
+    <label class="chk" data-m="viaggio"><input type="checkbox" id="ar" checked> Andata e ritorno</label>
+    <div data-m="viaggio">
+      <span class="lbl" id="unit-l">Consumo dell’auto</span>
+      <div class="seg sm" id="unit" role="group" aria-labelledby="unit-l">
+        <button type="button" data-v="l100" aria-pressed="true">Litri ogni 100 km</button>
+        <button type="button" data-v="kml" aria-pressed="false">Km con un litro</button>
+      </div>
+      <div class="fld" id="cons-f" style="margin-top:8px"><input id="cons" inputmode="decimal" autocomplete="off" value="6,5" aria-labelledby="unit-l"><span id="cons-u">l/100 km</span></div>
+    </div>
+    <div class="mini" data-m="consumo" hidden>
+      <div><label class="lbl" for="litri">Litri al pieno</label><div class="fld sm" id="litri-f"><input id="litri" inputmode="decimal" autocomplete="off" value="38"><span>l</span></div></div>
+      <div><label class="lbl" for="kmp">Km dal pieno prima</label><div class="fld sm" id="kmp-f"><input id="kmp" inputmode="decimal" autocomplete="off" value="620"><span>km</span></div></div>
+    </div>
+    <div class="mini">
+      <div><label class="lbl" for="prezzo">Prezzo al litro</label><div class="fld sm" id="prezzo-f"><input id="prezzo" inputmode="decimal" autocomplete="off" value="1,75"><span>€</span></div></div>
+      <div data-m="viaggio"><label class="lbl" for="pax">Persone</label><div class="fld sm" id="pax-f"><input id="pax" inputmode="numeric" autocomplete="off" value="1"></div></div>
+    </div>
+    <p class="hint">Metti il prezzo che paghi al distributore. I prezzi medi aggiornati sono sul sito del Ministero delle imprese, Osservaprezzi carburanti.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip" id="r-k">Costo del carburante</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il costo del carburante di un viaggio è chilometri × consumo ÷ 100 × prezzo al litro. Con un’auto che consuma 6,5 litri ogni 100 km e la benzina a 1,75 €, 600 km costano circa 68 €. Per il consumo reale dividi i litri del pieno per i km percorsi e moltiplica per 100.</p></div>
+
+<h2 id="formula">Come si calcola il costo di un viaggio</h2>
+<p class="formula">Costo = km × litri ogni 100 km ÷ 100 × prezzo al litro</p>
+<p>Se conosci il consumo in km con un litro, dividi i chilometri per quel valore per avere i litri, poi moltiplica per il prezzo. Per 600 km con un’auto che fa 15 km/l servono 40 litri: a 1,75 € al litro sono 70 €.</p>
+
+<h2 id="consumo-reale">Come calcolare il consumo reale della tua auto</h2>
+<ol>
+<li>Fai il pieno fino allo scatto della pistola e azzera il contachilometri parziale.</li>
+<li>Guida normalmente fino al pieno successivo.</li>
+<li>Al pieno successivo annota i litri messi e i chilometri percorsi.</li>
+<li>Consumo = litri ÷ km × 100, in litri ogni 100 km.</li>
+</ol>
+<p>È più affidabile del dato sul cruscotto, che spesso sottostima il consumo di qualche punto percentuale. Ripeti la misura su due o tre pieni per una media più precisa.</p>
+
+<h2 id="conversione">Da km/l a l/100 km</h2>
+<p class="formula">l/100 km = 100 ÷ km/l</p>
+<div class="tw"><table>
+<thead><tr><th>Km con un litro</th><th class="r">Litri ogni 100 km</th></tr></thead>
+<tbody>
+<tr><td>10 km/l</td><td class="r">10,0</td></tr>
+<tr><td>12,5 km/l</td><td class="r">8,0</td></tr>
+<tr><td>15 km/l</td><td class="r">6,7</td></tr>
+<tr><td>18 km/l</td><td class="r">5,6</td></tr>
+<tr><td>20 km/l</td><td class="r">5,0</td></tr>
+<tr><td>25 km/l</td><td class="r">4,0</td></tr>
+</tbody></table></div>
+
+<h2 id="risparmiare">Come consumare meno</h2>
+<p>La velocità pesa più di tutto: in autostrada a 110 km/h si consuma sensibilmente meno che a 130 km/h. Aiutano anche le gomme alla pressione giusta, cambiare marcia presto, togliere il portapacchi vuoto e usare il condizionatore con moderazione.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcola il consumo di benzina per km?</summary><div><p>Dividi i litri consumati per i km percorsi. Per esempio 38 litri per 620 km fanno 0,061 litri al km, cioè 6,1 litri ogni 100 km.</p></div></details>
+<details><summary>Quanto costa fare 100 km in auto?</summary><div><p>Moltiplica il consumo in litri ogni 100 km per il prezzo al litro. Con 6,5 l/100 km e la benzina a 1,75 € sono circa 11,40 €.</p></div></details>
+<details><summary>Come si dividono le spese di benzina tra amici?</summary><div><p>Calcola il costo totale del carburante, aggiungi eventuali pedaggi e dividi per il numero di persone. Il calcolatore lo fa per il carburante se indichi quante persone viaggiano.</p></div></details>
+<details><summary>Funziona anche per gasolio e GPL?</summary><div><p>Sì, basta mettere il consumo e il prezzo al litro del tuo carburante.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

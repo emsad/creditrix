@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "63",
+  "version": "64",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -444,6 +444,30 @@
       "desc": "IPT per kW e Provincia, emolumenti ACI e bolli",
       "ex": "100 kW, maggiorazione 30% → <em>557,75 €</em>",
       "kw": "passaggio di proprietà auto moto costo ipt imposta provinciale trascrizione kw cv provincia aci pra bolli auto usata quanto costa"
+    },
+    {
+      "key": "mq",
+      "cta": "Calcola i m²",
+      "cat": "matematica",
+      "live": true,
+      "url": "/calcolo-metri-quadri/",
+      "name": "Calcolo metri quadri",
+      "short": "Metri quadri",
+      "desc": "Superficie di stanze e casa, con sfrido e costo",
+      "ex": "Soggiorno, camera e cucina → <em>44,28 m²</em>",
+      "kw": "metri quadri calcolo mq stanza casa superficie pavimento piastrelle sfrido costo al metro quadro area"
+    },
+    {
+      "key": "carb",
+      "cta": "Calcola il costo",
+      "cat": "auto",
+      "live": true,
+      "url": "/calcolo-consumo-benzina/",
+      "name": "Calcolo consumo benzina",
+      "short": "Consumo benzina",
+      "desc": "Costo del viaggio e consumo reale in l/100 km",
+      "ex": "600 km a 6,5 l/100 km → <em>68,25 €</em>",
+      "kw": "consumo benzina calcolo costo viaggio auto carburante gasolio gpl litri 100 km km litro pieno dividere spese"
     },
     {
       "key": "bollo",

@@ -1,0 +1,83 @@
+<!--meta {
+  "title": "Calcolo metri quadri di stanze e casa, con sfrido e costo",
+  "description": "Calcola i metri quadri di una stanza o di tutta la casa: lunghezza per larghezza, somma delle stanze, sfrido per pavimenti e piastrelle e costo totale dal prezzo al metro quadro.",
+  "section": "matematica",
+  "crumbs": [["Matematica", "/matematica/"], ["Calcolo metri quadri", "/calcolo-metri-quadri/"]],
+  "app": "Calcolo metri quadri",
+  "updated": "2026-12-10",
+  "scripts": ["/assets/js/metri.js"],
+  "related": ["percentuale", "proporzioni", "imu"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo metri quadri</h1>
+<p class="lead">Scrivi lunghezza e larghezza di ogni stanza in metri. Ti mostro i metri quadri di ciascuna e il totale. Se devi comprare pavimento, piastrelle o pittura, aggiungi lo sfrido e il prezzo al metro quadro per sapere quanto spendi.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-mq" aria-label="Calcolo metri quadri">
+  <form class="calc-in" id="f" novalidate>
+    <div class="lines-h" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 32px"><span class="lbl">Stanza</span><span class="lbl">Lungh. (m)</span><span class="lbl">Largh. (m)</span><span></span></div>
+    <div id="stanze" class="lines"></div>
+    <button type="button" class="btn" id="add" style="justify-self:start">+ Aggiungi stanza</button>
+    <p class="hint">Misure in metri: 4,20 vuol dire 4 metri e 20 centimetri.</p>
+    <div class="mini">
+      <div><label class="lbl" for="sfr">Sfrido</label><div class="fld sm"><input id="sfr" inputmode="decimal" autocomplete="off" placeholder="0"><span>%</span></div></div>
+      <div><label class="lbl" for="prezzo">Prezzo al m²</label><div class="fld sm"><input id="prezzo" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+    </div>
+    <p class="hint">Per pavimenti e piastrelle di solito si aggiunge il 10% di sfrido, il 15% per la posa in diagonale.</p>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Superficie totale</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>I metri quadri di una stanza rettangolare sono lunghezza per larghezza, in metri. Una stanza di 4 × 3,5 m misura 14 m². Per tutta la casa sommi le stanze. Per comprare pavimenti o piastrelle aggiungi il 10% di sfrido.</p></div>
+
+<h2 id="formula">Come si calcolano i metri quadri</h2>
+<p class="formula">Metri quadri = lunghezza (m) × larghezza (m)</p>
+<p>Misura i due lati della stanza in metri e moltiplicali. Se misuri in centimetri, dividi prima per 100: 420 cm sono 4,20 m. Un errore frequente è moltiplicare i centimetri e poi dividere per 100: bisogna dividere per 10.000.</p>
+
+<h2 id="forme">Stanze a L e forme irregolari</h2>
+<p>Una stanza a L si divide in due rettangoli: calcoli i metri quadri di ciascuno e li sommi. Nel calcolatore basta aggiungere due righe. Per le altre forme servono formule diverse.</p>
+<div class="tw"><table>
+<thead><tr><th>Forma</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Rettangolo e quadrato</td><td>lato × lato</td></tr>
+<tr><td>Triangolo</td><td>base × altezza ÷ 2</td></tr>
+<tr><td>Trapezio</td><td>(base maggiore + base minore) × altezza ÷ 2</td></tr>
+<tr><td>Cerchio</td><td>raggio × raggio × 3,14</td></tr>
+</tbody></table></div>
+
+<h2 id="esempio">Un esempio: i metri quadri di casa</h2>
+<div class="tw"><table>
+<thead><tr><th>Stanza</th><th class="r">Misure</th><th class="r">Superficie</th></tr></thead>
+<tbody>
+<tr><td>Soggiorno</td><td class="r">5,20 × 4,10 m</td><td class="r">21,32 m²</td></tr>
+<tr><td>Camera</td><td class="r">4,00 × 3,50 m</td><td class="r">14,00 m²</td></tr>
+<tr><td>Cucina</td><td class="r">3,20 × 2,80 m</td><td class="r">8,96 m²</td></tr>
+<tr><td><b>Totale</b></td><td class="r"></td><td class="r"><b>44,28 m²</b></td></tr>
+</tbody></table></div>
+<p>Questi sono i metri quadri calpestabili, cioè il pavimento che vedi. La superficie commerciale usata negli annunci è più grande, perché comprende anche i muri e una parte di balconi e cantine.</p>
+
+<h2 id="pittura">Metri quadri delle pareti per la pittura</h2>
+<p>Per imbiancare conti le pareti, non il pavimento. Somma i lati della stanza e moltiplica per l’altezza: una stanza di 4 × 3,5 m alta 2,70 m ha 15 m di perimetro e circa 40,5 m² di pareti. Togli porte e finestre e aggiungi il soffitto, che misura come il pavimento.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Come si calcolano i metri quadri di una stanza?</summary><div><p>Moltiplica la lunghezza per la larghezza, entrambe in metri. Una stanza di 5 × 4 m misura 20 m².</p></div></details>
+<details><summary>Come si passa da centimetri a metri quadri?</summary><div><p>Moltiplica i due lati in centimetri e dividi per 10.000. Per esempio 420 × 350 cm = 147.000 cm², cioè 14,7 m².</p></div></details>
+<details><summary>Quanto sfrido aggiungere per le piastrelle?</summary><div><p>Di solito il 10% con la posa dritta e il 15% con la posa in diagonale o con formati grandi. Tieni anche qualche piastrella di scorta per riparazioni future.</p></div></details>
+<details><summary>Che differenza c’è tra metri quadri calpestabili e commerciali?</summary><div><p>I calpestabili sono solo il pavimento interno. I commerciali includono i muri interni ed esterni e una quota di balconi, terrazzi e pertinenze, quindi sono di solito il 10-20% in più.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>
