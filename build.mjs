@@ -114,7 +114,7 @@ function footerEn(p) {
 <div><h2>Calculators</h2><ul>${EN.tools.map(c => `<li><a href="${c.url}">${c.name}</a></li>`).join('')}</ul></div>
 <div><h2>About</h2><ul><li><a href="/en/">All calculators</a></li><li><a href="/en/privacy/">Privacy and cookies</a></li><li><a href="mailto:${site.email}">Contact</a></li><li><a href="${it}" hreflang="it" lang="it">Versione italiana</a></li></ul></div>
 </div>
-<div class="id"><p>© ${site.year} ${site.owner} · VAT IT${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Results are estimates for information only and are not financial, tax or legal advice.</p></div>
+<div class="id"><p>© ${site.year} ${site.owner} · VAT IT${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Results are estimates for information only and are not financial, tax or legal advice.</p><p>Created with ❤️ in Brescia by <a href="https://fabiofregoni.com/">Fabio Fregoni</a></p></div>
 </div></footer>`;
 }
 function footer(p) {
@@ -127,7 +127,7 @@ ${cats}
 <div><h2>Il sito</h2><ul><li><a href="/calcolatori/">Tutti gli strumenti</a></li><li><a href="/metodologia/">Metodologia e fonti</a></li><li><a href="/incorpora/">Calcolatori per il tuo sito</a></li><li><a href="/contatti/">Contatti</a></li></ul></div>
 <div><h2>Legale</h2><ul><li><a href="/note-legali/">Note legali</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li></ul></div>
 </div>
-<div class="id"><p>© ${site.year} ${site.owner} · P.IVA ${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p></div>
+<div class="id"><p>© ${site.year} ${site.owner} · P.IVA ${site.vat} · <a href="mailto:${site.email}">${site.email}</a></p><p>Risultati indicativi, non costituiscono consulenza fiscale o legale.</p><p>Created with ❤️ in Brescia by <a href="https://fabiofregoni.com/">Fabio Fregoni</a></p></div>
 </div></footer>`;
 }
 
