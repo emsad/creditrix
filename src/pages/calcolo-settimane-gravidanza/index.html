@@ -1,0 +1,79 @@
+<!--meta {
+  "title": "Calcolo settimane di gravidanza e data presunta del parto",
+  "description": "Calcola a quante settimane di gravidanza sei dall’ultima mestruazione o dal concepimento, il trimestre e la data presunta del parto, anche con un ciclo diverso da 28 giorni.",
+  "section": "date",
+  "crumbs": [["Date e calendari", "/date/"], ["Calcolo settimane di gravidanza", "/calcolo-settimane-gravidanza/"]],
+  "app": "Calcolo settimane di gravidanza",
+  "updated": "2026-12-11",
+  "scripts": ["/assets/js/gravidanza.js"],
+  "related": ["giorni", "eta", "auu"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo settimane di gravidanza</h1>
+<p class="lead">Scegli il primo giorno dell’ultima mestruazione: ti dico a quante settimane sei oggi, in che trimestre e la data presunta del parto. Funziona anche dalla data del concepimento.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="calc-grav" aria-label="Calcolo settimane di gravidanza">
+  <form class="calc-in" id="f" novalidate>
+    <div>
+      <span class="lbl" id="mode-l">Parti da</span>
+      <div class="seg" id="mode" role="group" aria-labelledby="mode-l">
+        <button type="button" data-v="um" aria-pressed="true">Ultima mestruazione</button>
+        <button type="button" data-v="conc" aria-pressed="false">Concepimento</button>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="d" id="d-l">Primo giorno dell’ultima mestruazione</label>
+      <div class="fld"><input id="d" type="date" min="2020-01-01"></div>
+    </div>
+    <div data-m="um">
+      <label class="lbl" for="ciclo">Durata del ciclo</label>
+      <div class="fld sm" id="ciclo-f"><input id="ciclo" inputmode="numeric" autocomplete="off" value="28"><span>giorni</span></div>
+      <p class="hint">Se non la conosci lascia 28. I dati restano sul tuo dispositivo: non li salvo e non li invio.</p>
+    </div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Settimane + giorni</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Le settimane di gravidanza si contano dal primo giorno dell’ultima mestruazione, non dal concepimento. La data presunta del parto è quel giorno più 280 giorni, cioè 40 settimane. Se l’ultima mestruazione è iniziata il 1° marzo 2026, il parto presunto è il 6 dicembre 2026.</p></div>
+
+<h2 id="come-si-contano">Come si contano le settimane di gravidanza</h2>
+<p>Medici e ostetriche contano l’età gestazionale dal primo giorno dell’ultima mestruazione. Per questo a 2 settimane il concepimento di solito non è ancora avvenuto: con un ciclo di 28 giorni l’ovulazione cade intorno al 14° giorno.</p>
+<p>Si scrive in settimane compiute più giorni: 10+3 vuol dire 10 settimane e 3 giorni.</p>
+
+<h2 id="data-parto">Come si calcola la data presunta del parto</h2>
+<p class="formula">Data presunta del parto = primo giorno dell’ultima mestruazione + 280 giorni</p>
+<p>È la regola di Naegele. Un modo rapido per farla a mano: aggiungi 7 giorni, togli 3 mesi e aggiungi un anno. Può venire un giorno o due diverso dai 280 giorni esatti, perché i mesi non sono tutti uguali. Con un ciclo più lungo o più corto di 28 giorni sposta la data di altrettanti giorni: con un ciclo di 32 giorni il parto presunto arriva 4 giorni dopo. Se parti dal concepimento, aggiungi 266 giorni.</p>
+<p>Solo una piccola parte dei bambini nasce proprio nella data presunta. La gravidanza si considera a termine tra 37 e 42 settimane. L’ecografia del primo trimestre misura il feto e può correggere la data.</p>
+
+<h2 id="trimestri">I trimestri di gravidanza</h2>
+<div class="tw"><table>
+<thead><tr><th>Trimestre</th><th class="r">Settimane</th></tr></thead>
+<tbody>
+<tr><td>Primo</td><td class="r">da 0+0 a 13+6</td></tr>
+<tr><td>Secondo</td><td class="r">da 14+0 a 27+6</td></tr>
+<tr><td>Terzo</td><td class="r">da 28+0 al parto</td></tr>
+</tbody></table></div>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Le settimane si contano dal concepimento?</summary><div><p>No, dal primo giorno dell’ultima mestruazione. Dal concepimento ci sono circa 2 settimane in meno.</p></div></details>
+<details><summary>Quante settimane dura una gravidanza?</summary><div><p>In media 40 settimane dall’ultima mestruazione, cioè 280 giorni. È a termine tra 37 e 42 settimane.</p></div></details>
+<details><summary>Cosa vuol dire 12+4?</summary><div><p>12 settimane compiute e 4 giorni. Sei nella tredicesima settimana.</p></div></details>
+<details><summary>Il calcolo vale se il ciclo è irregolare?</summary><div><p>Meno. Con cicli irregolari la data più affidabile è quella dell’ecografia del primo trimestre.</p></div></details>
+</div>
+{{disclaimer}}
+</article>
+{{side}}
+</div>
+<div class="slot" aria-hidden="true"></div>

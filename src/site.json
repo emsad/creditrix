@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "67",
+  "version": "68",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -648,6 +648,18 @@
       "desc": "Festività, ponti, Pasqua e cambio dell’ora, da stampare",
       "ex": "Pasqua 2027 → <em>28 marzo</em>",
       "kw": "calendario 2027 festività ponti pasqua ora legale stampare festivi weekend lunghi ferie"
+    },
+    {
+      "key": "gravidanza",
+      "cta": "Calcola le settimane",
+      "cat": "date",
+      "live": true,
+      "url": "/calcolo-settimane-gravidanza/",
+      "name": "Calcolo settimane di gravidanza",
+      "short": "Settimane gravidanza",
+      "desc": "Settimane, trimestre e data presunta del parto",
+      "ex": "Ultima mestruazione 1/3/2026 → parto <em>6/12/2026</em>",
+      "kw": "settimane di gravidanza calcolo data presunta del parto dpp ultima mestruazione concepimento trimestre età gestazionale incinta"
     },
     {
       "key": "eta",
