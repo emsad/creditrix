@@ -1,0 +1,86 @@
+<!--meta {
+  "title": "Calcolo voto di laurea 2026: dalla media al voto finale in 110",
+  "description": "Calcola il voto di laurea: media ponderata con i CFU, voto di partenza in 110, punti della tesi e bonus. Scopri quanti punti ti servono per arrivare a 110 e lode.",
+  "section": "matematica",
+  "crumbs": [
+    ["Percentuali e matematica", "/matematica/"],
+    ["Voto di laurea", "/calcolo-voto-di-laurea/"]
+  ],
+  "app": "Calcolo voto di laurea",
+  "appCat": "EducationalApplication",
+  "updated": "2026-12-14",
+  "scripts": ["/assets/js/mate.js"],
+  "related": ["media", "percentuale", "proporzioni"]
+} -->
+<div class="phead">{{crumbs}}
+<h1>Calcolo voto di laurea</h1>
+<p class="lead">Scrivi voti e crediti degli esami, poi i punti che può darti la tesi. Ti calcolo la media ponderata, il voto di partenza in 110 e il voto finale che puoi aspettarti.</p>
+<p class="upd">Aggiornato il {{updated}}</p>
+</div>
+
+<section class="calc" id="mate" data-mode="media" aria-label="Calcolo voto di laurea">
+  <form class="calc-in" id="f" novalidate>
+    <div class="lines-h" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px"><span class="lbl">Voto</span><span class="lbl">CFU</span><span></span></div>
+    <div id="esami"></div>
+    <button type="button" class="btn" id="add" style="justify-self:start">+ Aggiungi esame</button>
+    <p class="hint">Per la lode scrivi 30L. Gli esami con sola idoneità non vanno inseriti.</p>
+    <input type="hidden" id="scala" value="30">
+    <div class="row2">
+      <div><label class="lbl" for="lode">La lode vale</label><div class="fld sm"><select id="lode"><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option></select></div></div>
+      <div><label class="lbl" for="tesi">Punti della tesi</label><div class="fld sm"><input id="tesi" inputmode="decimal" value="5"><span class="u">punti</span></div></div>
+    </div>
+    <div><label class="lbl" for="bonus">Punti bonus</label><div class="fld sm"><input id="bonus" inputmode="decimal" value="0"><span class="u">punti</span></div><p class="hint">Lodi, laurea in corso, Erasmus: dipende dal regolamento del tuo corso. Se non ne hai lascia 0.</p></div>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div class="calc-out" aria-live="polite">
+    <span class="chip">Voto di laurea stimato</span>
+    <div class="big" id="r-big">–</div>
+    <dl class="rows" id="rows"></dl>
+    <p class="say" id="r-say"></p>
+    <div class="acts">{{copy}}</div>
+  </div>
+</section>
+{{trust}}
+
+<div class="page"><article class="article">
+<div class="tldr" id="in-breve"><b>In breve</b><p>Il voto di partenza della laurea si ottiene moltiplicando la media ponderata degli esami per 110 e dividendo per 30. Con media 27 parti da 99. Poi la commissione aggiunge i punti della tesi ed eventuali bonus previsti dal tuo ateneo.</p></div>
+<h2 id="come">Come si calcola il voto di laurea</h2>
+<p>Il calcolo ha tre passaggi. Prima la media ponderata degli esami, dove ogni voto pesa quanto i suoi crediti formativi (CFU). Poi la trasformazione della media da trentesimi a centodecimi. Infine si sommano i punti assegnati alla tesi e gli eventuali bonus.</p>
+<p class="formula">Media ponderata = Σ (voto × CFU) / Σ CFU<br>Voto di partenza = media ponderata × 110 / 30<br>Voto finale = voto di partenza + punti tesi + bonus</p>
+
+<h3>Esempio pratico</h3>
+<p>Ho 28 in un esame da 6 CFU, 30 in uno da 9 CFU e 26 in uno da 6 CFU. La media ponderata è (28 × 6 + 30 × 9 + 26 × 6) / 21 = 594 / 21 = 28,29. Il voto di partenza è 28,29 × 110 / 30 = 103,71. Con 5 punti di tesi arrivo a 108,71, cioè 109/110.</p>
+
+<h2 id="tabella">Tabella dalla media al voto di partenza</h2>
+<div class="tw"><table><thead><tr><th>Media ponderata</th><th class="r">Voto di partenza</th><th class="r">Punti per arrivare a 110</th></tr></thead><tbody>
+<tr><td>22</td><td class="r">80,67</td><td class="r">29,33</td></tr>
+<tr><td>23</td><td class="r">84,33</td><td class="r">25,67</td></tr>
+<tr><td>24</td><td class="r">88,00</td><td class="r">22,00</td></tr>
+<tr><td>25</td><td class="r">91,67</td><td class="r">18,33</td></tr>
+<tr><td>26</td><td class="r">95,33</td><td class="r">14,67</td></tr>
+<tr><td>27</td><td class="r">99,00</td><td class="r">11,00</td></tr>
+<tr><td>28</td><td class="r">102,67</td><td class="r">7,33</td></tr>
+<tr><td>29</td><td class="r">106,33</td><td class="r">3,67</td></tr>
+<tr><td>30</td><td class="r">110,00</td><td class="r">0</td></tr>
+</tbody></table></div>
+<p>Il voto finale si arrotonda all’intero, di solito per eccesso da 0,5 in su. Controlla come fa il tuo ateneo, perché alcuni arrotondano in modo diverso.</p>
+
+<h2 id="tesi">Quanti punti vale la tesi</h2>
+<p>Non esiste una regola unica nazionale. Ogni corso di laurea fissa nel suo regolamento il punteggio massimo per la prova finale. Il massimo cambia molto da un corso all’altro e tra triennale e magistrale. Per questo nel calcolatore scegli tu i punti, leggendoli sul regolamento del tuo corso.</p>
+<p>Lo stesso vale per i bonus. Alcuni atenei danno punti in più per la laurea in corso, per le lodi o per un periodo di studio all’estero, altri no.</p>
+
+<h2 id="lode">Quando si prende 110 e lode</h2>
+<p>La lode la decide la commissione, di solito all’unanimità, quando il totale arriva a 110 o lo supera. Molti regolamenti la consentono solo se il punteggio supera 110 di una certa soglia o se la media di partenza è alta. Il calcolatore ti dice se superi 110, la decisione finale resta alla commissione.</p>
+
+<h2 id="faq">Domande frequenti</h2>
+<div class="faq">
+<details><summary>Che media serve per laurearsi con 110?</summary><div><p>Dipende dai punti della tesi. Con 7 punti ti serve un voto di partenza di 103, cioè una media di circa 28,1. Con 11 punti basta partire da 99, cioè media 27.</p></div></details>
+<details><summary>La lode conta come 30 nella media?</summary><div><p>In molti atenei sì, in altri vale 31, 32 o 33. Puoi scegliere il valore nel calcolatore.</p></div></details>
+<details><summary>Gli esami con idoneità entrano nella media?</summary><div><p>No. Danno crediti ma non hanno voto, quindi non vanno inseriti nel calcolo.</p></div></details>
+<details><summary>Si usa la media ponderata o quella aritmetica?</summary><div><p>Quasi tutti gli atenei usano la media ponderata sui CFU. Se ti serve anche la media aritmetica la trovi nel <a href="/calcolo-media-ponderata/">calcolo della media ponderata</a>.</p></div></details>
+<details><summary>Il voto di partenza si arrotonda?</summary><div><p>Di solito si arrotonda solo il voto finale, dopo aver sommato tesi e bonus. Alcuni regolamenti arrotondano già la media. Verifica sul regolamento del tuo corso.</p></div></details>
+</div>
+<p class="small muted">I risultati sono stime: punti della tesi, bonus, valore della lode e arrotondamenti dipendono dal regolamento didattico del tuo corso di laurea. Controllato il {{updated}}.</p>
+</article>
+{{side}}
+</div>

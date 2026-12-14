@@ -26,6 +26,17 @@
       var mp = s / sw, ma = sa / n, base = $('#scala').value === '30' ? mp * 110 / 30 : null;
       $('#r-big').textContent = fmt(mp, 2);
       var R = [['Media ponderata', fmt(mp, 2), 'c1'], ['Media aritmetica', fmt(ma, 2)], ['Esami o voti', n], ['Pesi totali', fmt(sw, 2)]];
+      var T = $('#tesi');
+      if (T && base !== null) {
+        var tp = C.parse(T.value), bp = C.parse($('#bonus').value); if (!(tp >= 0)) tp = 0; if (!(bp >= 0)) bp = 0;
+        var fin = base + tp + bp, fr = Math.round(fin);
+        $('#r-big').textContent = (fr > 110 ? '110' : fr) + '/110';
+        R = [['Media ponderata', fmt(mp, 2), 'c1'], ['Voto di partenza', fmt(base, 2)], ['Punti tesi', '+ ' + fmt(tp, 2)], ['Punti bonus', '+ ' + fmt(bp, 2)], ['Totale', fmt(fin, 2), 'tot'], ['Voto di laurea', (fr > 110 ? '110' : fr) + '/110' + (fin >= 110.5 ? ', puoi puntare alla lode' : '')]];
+        rows(R);
+        $('#r-say').textContent = 'Parti da ' + fmt(base, 2) + ' (media ' + fmt(mp, 2) + ' × 110 / 30), aggiungi ' + fmt(tp + bp, 2) + ' punti e arrivi a ' + fmt(fin, 2) + '. ' + (fin >= 110.5 ? 'Superi 110: la lode la decide la commissione secondo il regolamento del tuo ateneo.' : fr >= 110 ? 'Arrivi a 110.' : 'Per arrivare a 110 ti mancano ' + fmt(Math.max(0, 109.5 - fin), 2) + ' punti.');
+        last = 'Voto di laurea stimato ' + (fr > 110 ? 110 : fr) + '/110 (media ' + fmt(mp, 2) + ', partenza ' + fmt(base, 2) + ', +' + fmt(tp + bp, 2) + ' punti)';
+        return;
+      }
       if (base !== null) R.push(['Voto di partenza in 110', fmt(base, 2), 'tot'], ['Arrotondato', Math.round(base) + '/110']);
       rows(R);
       $('#r-say').textContent = base !== null ? 'Il voto di partenza è la media ponderata × 110 / 30. Alla discussione la commissione aggiunge i punti della tesi secondo il regolamento del tuo corso.' : 'La media ponderata pesa ogni voto per il suo peso.';
@@ -34,7 +45,7 @@
     tb.addEventListener('input', calc);
     tb.addEventListener('click', function (e) { var b = e.target.closest('.mx'); if (b) { b.parentNode.remove(); calc(); } });
     $('#add').addEventListener('click', function () { addRow(); tb.lastChild.querySelector('.mv').focus(); });
-    $('#f').addEventListener('change', calc);
+    $('#f').addEventListener('change', calc); $('#f').addEventListener('input', function (e) { if (!e.target.closest('#esami')) calc(); });
     [[28, 6], [30, 9], [26, 6], ['30L', 12], [27, 6]].forEach(function (x) { addRow(x[0], x[1]); });
     calc();
   }

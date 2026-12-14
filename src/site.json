@@ -4,7 +4,7 @@
   "vat": "04573400985",
   "email": "info@creditrix.it",
   "year": "2026",
-  "version": "68",
+  "version": "69",
   "amazon": {
     "tag": "creditrix-21"
   },
@@ -1008,6 +1008,18 @@
       "desc": "Media degli esami con i CFU e voto di laurea",
       "ex": "Media 27 → <em>99/110</em>",
       "kw": "media ponderata calcolo esami cfu voto di laurea 110 università lode media aritmetica"
+    },
+    {
+      "key": "laurea",
+      "cta": "Calcola il voto",
+      "cat": "matematica",
+      "live": true,
+      "url": "/calcolo-voto-di-laurea/",
+      "name": "Calcolo voto di laurea",
+      "short": "Voto di laurea",
+      "desc": "Dalla media degli esami al voto finale in 110",
+      "ex": "Media 28 + 5 punti → <em>108/110</em>",
+      "kw": "voto di laurea calcolo 110 lode media ponderata cfu tesi punti voto di partenza"
     },
     {
       "key": "frazioni",
