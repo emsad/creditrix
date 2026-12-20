@@ -31,6 +31,10 @@ const pages = walk(join(SRC, 'pages')).filter(f => f.endsWith('.html')).map(file
   const url = rel === 'index.html' ? '/' : rel === '404.html' ? '/404.html' : '/' + rel.replace(/index\.html$/, '');
   return { lang: 'it', ...meta, url, out: rel, body: raw.slice(m[0].length) };
 });
+/* Pagine tolte da Google (flag "noindex" in site.json, più l'hub /sorteggi/): noindex,follow e fuori da sitemap e llms.txt.
+   Restano raggiungibili dagli utenti da hub, menu e ricerca interna. */
+const NOINDEX = new Set([...site.calculators.filter(c => c.noindex).map(c => c.url), '/sorteggi/']);
+for (const p of pages) if (NOINDEX.has(p.url)) p.index = false;
 /* Coppie di lingua per hreflang: la pagina inglese indica in "alt" l'URL della pagina italiana equivalente */
 const ALT = {};
 for (const p of pages) if (p.alt) { ALT[p.url] = { it: p.alt, en: p.url }; ALT[p.alt] = { it: p.alt, en: p.url }; }
@@ -292,7 +296,7 @@ function side(p, body) {
     const relEn = (p.related || []).map(k => EN.tools.find(x => x.key === k)).filter(Boolean).map(c => `<li><a href="${c.url}">${c.name}</a></li>`).join('');
     return `<aside class="side">${toc ? `<h2>On this page</h2><ul class="toc">${toc}</ul>` : ''}${relEn ? `<h2>Related calculators</h2><ul>${relEn}</ul>` : ''}</aside>`;
   }
-  const rel = (p.related || []).map(k => site.calculators.find(x => x.key === k)).map(c =>
+  const rel = (p.related || []).map(k => site.calculators.find(x => x.key === k)).filter(c => NOINDEX.has(p.url) || !c.noindex).map(c =>
     c.live ? `<li><a href="${c.url}">${c.name}</a></li>` : `<li><span>${c.name} · in arrivo</span></li>`).join('');
   return `<aside class="side">${toc ? `<h2>In questa pagina</h2><ul class="toc">${toc}</ul>` : ''}${rel ? `<h2>Calcolatori correlati</h2><ul>${rel}</ul>` : ''}</aside>`;
 }
@@ -513,7 +517,7 @@ function promo(key, p) {
   return '';
 }
 /* Widget incorporabili: /embed/<pagina>/ mostra solo il calcolatore, da mettere in un iframe su altri siti con link di credito */
-const canEmbed = p => !isEn(p) && p.app && p.body.includes('{{trust}}') && !p.noembed && p.index !== false;
+const canEmbed = p => !isEn(p) && p.app && p.body.includes('{{trust}}') && !p.noembed && (p.index !== false || NOINDEX.has(p.url));
 const slugOf = p => p.url.replace(/^\/|\/$/g, '');
 function embedCode(p) {
   const s = slugOf(p), id = 'crx-' + s;
@@ -677,7 +681,7 @@ console.log(`Creato dist/ con ${pages.length} pagine, ${urls.length} in sitemap.
 /* llms.txt per assistenti AI (GEO): elenco dei calcolatori con la risposta in breve di ogni pagina */
 {
   const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-  const lines = site.calculators.filter(c => c.live).map(c => {
+  const lines = site.calculators.filter(c => c.live && !c.noindex).map(c => {
     let tl = '';
     try { const h = readFileSync(join(OUT, c.url, 'index.html'), 'utf8'); const m = h.match(/<div class="tldr"[^>]*><b>In breve<\/b><p>([\s\S]*?)<\/p>/); if (m) tl = ' ' + strip(m[1]); } catch (e) {}
     return `- [${c.name}](${site.url}${c.url}): ${strip(c.desc)}.${tl}`;

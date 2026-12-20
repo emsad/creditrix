@@ -479,7 +479,8 @@
       "short": "Calcolo BMI",
       "desc": "Indice di massa corporea, classe OMS e peso nella norma",
       "ex": "70 kg e 175 cm → <em>BMI 22,9</em>, normopeso",
-      "kw": "bmi calcolo indice di massa corporea imc peso ideale altezza normopeso sovrappeso obesità sottopeso oms"
+      "kw": "bmi calcolo indice di massa corporea imc peso ideale altezza normopeso sovrappeso obesità sottopeso oms",
+      "noindex": true
     },
     {
       "key": "mq",
@@ -659,7 +660,8 @@
       "short": "Settimane gravidanza",
       "desc": "Settimane, trimestre e data presunta del parto",
       "ex": "Ultima mestruazione 1/3/2026 → parto <em>6/12/2026</em>",
-      "kw": "settimane di gravidanza calcolo data presunta del parto dpp ultima mestruazione concepimento trimestre età gestazionale incinta"
+      "kw": "settimane di gravidanza calcolo data presunta del parto dpp ultima mestruazione concepimento trimestre età gestazionale incinta",
+      "noindex": true
     },
     {
       "key": "eta",
@@ -695,7 +697,8 @@
       "short": "Quanto manca a Natale",
       "desc": "Conto alla rovescia per Natale in giorni, ore e minuti",
       "ex": "Natale 2026 → <em>venerdì 25 dicembre</em>",
-      "kw": "natale quanto manca conto alla rovescia countdown giorni 25 dicembre vigilia"
+      "kw": "natale quanto manca conto alla rovescia countdown giorni 25 dicembre vigilia",
+      "noindex": true
     },
     {
       "key": "capodanno",
@@ -707,7 +710,8 @@
       "short": "Quanto manca a Capodanno",
       "desc": "Conto alla rovescia per la mezzanotte del 31 dicembre",
       "ex": "Capodanno 2027 → <em>venerdì 1 gennaio</em>",
-      "kw": "capodanno quanto manca conto alla rovescia countdown mezzanotte 31 dicembre san silvestro 2027"
+      "kw": "capodanno quanto manca conto alla rovescia countdown mezzanotte 31 dicembre san silvestro 2027",
+      "noindex": true
     },
     {
       "key": "pasqua",
@@ -755,7 +759,8 @@
       "short": "Numeri romani",
       "desc": "Da numeri a romani e viceversa, anche le date",
       "ex": "2026 → <em>MMXXVI</em>",
-      "kw": "numeri romani convertitore traduttore date anni tatuaggio tabella 1 100 1000 mcmxciv"
+      "kw": "numeri romani convertitore traduttore date anni tatuaggio tabella 1 100 1000 mcmxciv",
+      "noindex": true
     },
     {
       "key": "pollici",
@@ -815,7 +820,8 @@
       "short": "Ruota della fortuna",
       "desc": "Gira la ruota e scegli un nome a caso",
       "ex": "8 nomi → <em>uno a caso</em>",
-      "kw": "ruota della fortuna online gira ruota nomi sorteggio casuale classe premi"
+      "kw": "ruota della fortuna online gira ruota nomi sorteggio casuale classe premi",
+      "noindex": true
     },
     {
       "key": "moneta",
@@ -827,7 +833,8 @@
       "short": "Testa o croce",
       "desc": "Lancia una moneta virtuale",
       "ex": "Un clic → <em>testa o croce</em>",
-      "kw": "testa o croce moneta lancio online casuale"
+      "kw": "testa o croce moneta lancio online casuale",
+      "noindex": true
     },
     {
       "key": "dado",
@@ -839,7 +846,8 @@
       "short": "Dado online",
       "desc": "Da 1 a 10 dadi, da 4 a 100 facce",
       "ex": "2 dadi → <em>la somma</em>",
-      "kw": "dado online dadi lancio virtuale d20 d6 gioco"
+      "kw": "dado online dadi lancio virtuale d20 d6 gioco",
+      "noindex": true
     },
     {
       "key": "numero",
@@ -851,7 +859,8 @@
       "short": "Numero casuale",
       "desc": "Uno o più numeri in un intervallo",
       "ex": "Da 1 a 90 → <em>un numero</em>",
-      "kw": "numero casuale generatore numeri random estrazione intervallo"
+      "kw": "numero casuale generatore numeri random estrazione intervallo",
+      "noindex": true
     },
     {
       "key": "sino",
@@ -863,7 +872,8 @@
       "short": "Sì o no",
       "desc": "Risposta casuale alla tua domanda",
       "ex": "Esco stasera? → <em>sì</em>",
-      "kw": "si o no risposta casuale domanda decidere"
+      "kw": "si o no risposta casuale domanda decidere",
+      "noindex": true
     },
     {
       "key": "sorteggio",
@@ -875,7 +885,8 @@
       "short": "Sorteggio nomi",
       "desc": "Estrai vincitori, crea squadre",
       "ex": "10 nomi → <em>un vincitore</em>",
-      "kw": "sorteggio nomi online estrazione vincitore giveaway squadre casuali"
+      "kw": "sorteggio nomi online estrazione vincitore giveaway squadre casuali",
+      "noindex": true
     },
     {
       "key": "santa",
@@ -887,7 +898,8 @@
       "short": "Secret Santa",
       "desc": "Sorteggio del Babbo Natale segreto",
       "ex": "6 amici → <em>chi regala a chi</em>",
-      "kw": "secret santa babbo natale segreto amico segreto sorteggio regali online"
+      "kw": "secret santa babbo natale segreto amico segreto sorteggio regali online",
+      "noindex": true
     },
     {
       "key": "contatore",
@@ -911,7 +923,8 @@
       "short": "Caratteri speciali",
       "desc": "Simboli da copiare e codici Alt",
       "ex": "È maiuscola → <em>Alt+0200</em>",
-      "kw": "caratteri speciali simboli copia incolla e maiuscola accentata chiocciola codici alt tastiera"
+      "kw": "caratteri speciali simboli copia incolla e maiuscola accentata chiocciola codici alt tastiera",
+      "noindex": true
     },
     {
       "key": "lorem",
@@ -923,7 +936,8 @@
       "short": "Lorem ipsum",
       "desc": "Testo segnaposto per i layout",
       "ex": "3 paragrafi → <em>pronti da copiare</em>",
-      "kw": "lorem ipsum generatore testo segnaposto finto"
+      "kw": "lorem ipsum generatore testo segnaposto finto",
+      "noindex": true
     },
     {
       "key": "morse",
@@ -935,7 +949,8 @@
       "short": "Codice morse",
       "desc": "Da testo a morse e viceversa, con audio",
       "ex": "SOS → <em>... --- ...</em>",
-      "kw": "codice morse traduttore alfabeto morse sos punti linee"
+      "kw": "codice morse traduttore alfabeto morse sos punti linee",
+      "noindex": true
     },
     {
       "key": "password",
@@ -947,7 +962,8 @@
       "short": "Generatore password",
       "desc": "Password sicure e casuali",
       "ex": "16 caratteri → <em>fortissima</em>",
-      "kw": "generatore password sicura casuale online robustezza"
+      "kw": "generatore password sicura casuale online robustezza",
+      "noindex": true
     },
     {
       "key": "webp2jpg",
@@ -1055,7 +1071,8 @@
       "short": "Radice quadrata",
       "desc": "Radice quadrata, cubica e n-esima",
       "ex": "√72 → <em>6√2</em>",
-      "kw": "radice quadrata calcolo radice cubica semplificare radicale"
+      "kw": "radice quadrata calcolo radice cubica semplificare radicale",
+      "noindex": true
     },
     {
       "key": "cal2026",
@@ -1079,7 +1096,8 @@
       "short": "Tombola online",
       "desc": "Tabellone con estrazione a voce, smorfia e cartelle da stampare",
       "ex": "Estrai → <em>25, Natale</em>",
-      "kw": "tombola online tabellone cartelle stampare estrazione numeri natale smorfia napoletana ambo terno cinquina tombolino bingo gioco"
+      "kw": "tombola online tabellone cartelle stampare estrazione numeri natale smorfia napoletana ambo terno cinquina tombolino bingo gioco",
+      "noindex": true
     },
     {
       "key": "pdfmerge",
