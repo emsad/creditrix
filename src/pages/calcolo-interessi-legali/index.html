@@ -1,17 +1,17 @@
 <!--meta {
-  "title": "Calcolo interessi legali 2026 tra due date, con tassi storici",
-  "description": "Calcola gli interessi legali su una somma tra due date, con il tasso legale 2026 all’1,6% e tutti i tassi dal 1942. Dettaglio tratto per tratto e capitalizzazione annua.",
+  "title": "Calcolo interessi legali 2027 (3,40%) e 2026 tra due date",
+  "description": "Calcola gli interessi legali su una somma tra due date, con il tasso legale 2027 al 3,40%, il 2026 all’1,6% e tutti i tassi dal 1942. Dettaglio tratto per tratto.",
   "section": "risparmio",
   "crumbs": [["Soldi, banca e valute", "/risparmio/"], ["Calcolo interessi legali", "/calcolo-interessi-legali/"]],
   "app": "Calcolo interessi legali",
-  "updated": "2026-12-06",
+  "updated": "2026-12-21",
   "scripts": ["/assets/js/interessi.js"],
   "related": ["mora", "giorni", "interessi"]
 } -->
 <div class="phead">{{crumbs}}
-<h1>Calcolo interessi legali 2026</h1>
+<h1>Calcolo interessi legali 2027</h1>
 <p class="lead">Scrivi la somma e le due date. Divido il periodo nei tratti in cui è rimasto in vigore lo stesso tasso legale e ti mostro gli interessi di ognuno, dal 1942 a oggi.</p>
-<p class="upd">Aggiornato il {{updated}} con il tasso legale 2026 all’1,6%</p>
+<p class="upd">Aggiornato il {{updated}} con il tasso legale 2027 al 3,40%</p>
 </div>
 
 <section class="calc" id="calc-int" data-only="legal" aria-label="Calcolatore interessi legali tra due date">
@@ -34,7 +34,7 @@
       <div>
         <label class="lbl" for="rate">Tasso annuo</label>
         <div class="fld"><input id="rate" data-range="0|15|0.1" inputmode="decimal" autocomplete="off" value="3"><span>%</span></div>
-        <p class="hint"><button type="button" class="linkbtn" id="legal">Usa il tasso legale 2026, 1,6%</button></p>
+        <p class="hint"><button type="button" class="linkbtn" id="legal">Usa il tasso legale in vigore oggi</button></p>
       </div>
       <div>
         <span class="lbl" id="d-l">Durata</span>
@@ -110,7 +110,7 @@
 {{trust}}
 
 <div class="page"><article class="article">
-<div class="tldr" id="in-breve"><b>In breve</b><p>Il tasso di interesse legale nel 2026 è l’1,6% annuo. Su 10.000 € per un anno intero gli interessi legali sono 160 €. Per periodi a cavallo di più anni applico a ogni tratto il tasso in vigore in quei giorni.</p></div>
+<div class="tldr" id="in-breve"><b>In breve</b><p>Dal 1° gennaio 2027 il tasso di interesse legale sale al 3,40% annuo, dall’1,6% del 2026. Su 10.000 € per tutto il 2027 gli interessi legali sono 340 €, contro i 160 € del 2026. Per periodi a cavallo di più anni applico a ogni tratto il tasso in vigore in quei giorni.</p></div>
 <h2 id="come">Come si calcolano gli interessi legali</h2>
 <p>Gli interessi legali sono interessi semplici. Si calcolano sulla somma dovuta, per i giorni effettivi, con il tasso fissato ogni anno dal Ministero dell’Economia. Se il periodo attraversa più anni divido il calcolo in tratti, uno per ogni tasso.</p>
 <p class="formula">Interessi del tratto = somma × tasso ÷ 100 × giorni ÷ 365<br>Interessi totali = somma degli interessi di tutti i tratti</p>
@@ -120,13 +120,14 @@
 <div class="tw"><table>
 <thead><tr><th>Caso</th><th>Calcolo</th><th class="r">Interessi</th></tr></thead>
 <tbody>
+<tr><td>10.000 € per tutto il 2027</td><td>10.000 × 3,40% × 365 ÷ 365</td><td class="r">340,00 €</td></tr>
 <tr><td>10.000 € per tutto il 2026</td><td>10.000 × 1,6% × 365 ÷ 365</td><td class="r">160,00 €</td></tr>
 <tr><td>5.000 € per 90 giorni nel 2026</td><td>5.000 × 1,6% × 90 ÷ 365</td><td class="r">19,73 €</td></tr>
-<tr><td>10.000 € dal 01/01/2025 al 01/01/2027</td><td>365 giorni al 2% + 365 giorni all’1,6%</td><td class="r">360,00 €</td></tr>
+<tr><td>10.000 € dal 01/01/2025 al 01/01/2027</td><td>364 giorni al 2% + 365 giorni all’1,6% + 1 giorno al 3,40%</td><td class="r">360,38 €</td></tr>
 </tbody></table></div>
 
-<h2 id="tasso">Il tasso di interesse legale 2026</h2>
-<p>Dal 1° gennaio 2026 il tasso legale è l’1,6% annuo, fissato con decreto del Ministero dell’Economia e delle Finanze del 10 dicembre 2025. Nel 2025 era il 2%. Il Ministero lo aggiorna ogni anno entro il 15 dicembre, in base al rendimento dei titoli di Stato e all’inflazione, come prevede l’art. 1284 del codice civile.</p>
+<h2 id="tasso">Il tasso di interesse legale 2027</h2>
+<p>Dal 1° gennaio 2027 il tasso legale è il 3,40% annuo, fissato con decreto del Ministero dell’Economia e delle Finanze del 14 dicembre 2026. Più che raddoppia rispetto all’1,6% del 2026, che resta valido per i giorni fino al 31 dicembre 2026. Il Ministero lo aggiorna ogni anno entro il 15 dicembre, in base al rendimento dei titoli di Stato e all’inflazione, come prevede l’art. 1284 del codice civile.</p>
 
 <h2 id="quando">Quando si applicano gli interessi legali</h2>
 <p>Si applicano quando una somma è dovuta e il contratto non prevede un tasso diverso. I casi più comuni sono rimborsi, risarcimenti, restituzione del deposito cauzionale dell’affitto, assegni di mantenimento pagati in ritardo e debiti tra privati. Si usano anche nel ravvedimento operoso, per regolarizzare un F24 pagato in ritardo.</p>
@@ -138,6 +139,7 @@
 <h2 id="storico">Tutti i tassi legali dal 1942 a oggi</h2>
 
 <div class="tw"><table><thead><tr><th>In vigore</th><th class="r">Tasso annuo</th></tr></thead><tbody>
+<tr><td>dal 01/01/2027</td><td class="r">3,40%</td></tr>
 <tr><td>dal 01/01/2026</td><td class="r">1,6%</td></tr>
 <tr><td>dal 01/01/2025</td><td class="r">2%</td></tr>
 <tr><td>dal 01/01/2024</td><td class="r">2,5%</td></tr>
@@ -169,9 +171,10 @@
 
 <h2 id="faq">Domande frequenti</h2>
 <div class="faq">
-<details><summary>Qual è il tasso di interesse legale 2026?</summary><div><p>L’1,6% annuo, in vigore dal 1° gennaio 2026. Nel 2025 era il 2% e nel 2024 il 2,5%.</p></div></details>
+<details><summary>Qual è il tasso di interesse legale 2027?</summary><div><p>Il 3,40% annuo, in vigore dal 1° gennaio 2027 con il decreto MEF del 14 dicembre 2026.</p></div></details>
+<details><summary>Qual è il tasso di interesse legale 2026?</summary><div><p>L’1,6% annuo, in vigore dal 1° gennaio al 31 dicembre 2026. Nel 2025 era il 2% e nel 2024 il 2,5%.</p></div></details>
 <details><summary>Come si calcolano gli interessi legali tra due date?</summary><div><p>Divido il periodo nei tratti in cui è rimasto in vigore lo stesso tasso. Per ogni tratto moltiplico la somma per il tasso e per i giorni e divido per 365, poi sommo i risultati. Il calcolatore mostra il dettaglio di ogni tratto.</p></div></details>
-<details><summary>Come si calcolano gli interessi legali giornalieri?</summary><div><p>Divido l’interesse annuo per 365. Nel 2026 su 10.000 € l’interesse legale è di circa 0,44 € al giorno.</p></div></details>
+<details><summary>Come si calcolano gli interessi legali giornalieri?</summary><div><p>Divido l’interesse annuo per 365. Nel 2027 su 10.000 € l’interesse legale è di circa 0,93 € al giorno, nel 2026 era di circa 0,44 €.</p></div></details>
 <details><summary>Gli interessi legali sul deposito cauzionale spettano all’inquilino?</summary><div><p>Sì. L’art. 11 della Legge 392/1978 prevede che il deposito produca interessi legali, da corrispondere all’inquilino alla fine di ogni anno.</p></div></details>
 <details><summary>Che differenza c’è tra interessi legali e interessi di mora?</summary><div><p>Gli interessi legali valgono tra privati e quando il contratto non dice nulla. Gli interessi di mora del D.Lgs. 231/2002 valgono per le fatture tra imprese e verso la pubblica amministrazione e sono pari al tasso BCE più 8 punti.</p></div></details>
 </div>
@@ -179,6 +182,7 @@
 <ul class="src">
 <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1284" rel="noopener"><span><b>Codice civile, art. 1284</b><span>saggio degli interessi legali, su Normattiva</span></span></a></li>
 <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1283" rel="noopener"><span><b>Codice civile, art. 1283</b><span>anatocismo</span></span></a></li>
+<li><a href="https://www.gazzettaufficiale.it/eli/id/2026/12/15/26A06595/sg" rel="noopener"><span><b>D.M. MEF 14 dicembre 2026</b><span>tasso legale 3,40% dal 1° gennaio 2027, Gazzetta Ufficiale n. 291 del 15 dicembre 2026</span></span></a></li>
 <li><a href="https://www.gazzettaufficiale.it/" rel="noopener"><span><b>D.M. MEF 10 dicembre 2025</b><span>tasso legale 1,6% dal 1° gennaio 2026, Gazzetta Ufficiale n. 289 del 13 dicembre 2025</span></span></a></li>
 <li><a href="https://www.rivaluta.it/tabellasaggiolegale.asp" rel="noopener"><span><b>Tabella storica del saggio legale</b><span>tassi dal 1942 a oggi, su rivaluta.it</span></span></a></li>
 </ul>
