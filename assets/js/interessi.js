@@ -12,7 +12,7 @@
   var LEGAL = [['1942-04-19', 5], ['1990-12-16', 10], ['1997-01-01', 5], ['1999-01-01', 2.5], ['2001-01-01', 3.5], ['2002-01-01', 3],
     ['2004-01-01', 2.5], ['2008-01-01', 3], ['2010-01-01', 1], ['2011-01-01', 1.5], ['2012-01-01', 2.5], ['2014-01-01', 1],
     ['2015-01-01', 0.5], ['2016-01-01', 0.2], ['2017-01-01', 0.1], ['2018-01-01', 0.3], ['2019-01-01', 0.8], ['2020-01-01', 0.05],
-    ['2021-01-01', 0.01], ['2022-01-01', 1.25], ['2023-01-01', 5], ['2024-01-01', 2.5], ['2025-01-01', 2], ['2026-01-01', 1.6]];
+    ['2021-01-01', 0.01], ['2022-01-01', 1.25], ['2023-01-01', 5], ['2024-01-01', 2.5], ['2025-01-01', 2], ['2026-01-01', 1.6], ['2027-01-01', 3.4]];
   var DAY = 864e5;
 
   function setPressed(el, v) { el.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); }); }
@@ -70,14 +70,14 @@
     if (b <= a) return fail('La seconda data deve essere successiva alla prima.');
     fail('');
     var anat = $('#anat').checked;
-    /* punti di cambio: tassi e, se capitalizzo, anniversari */
-    var cuts = LEGAL.map(function (x) { return d(x[0]); }).filter(function (t) { return t > a && t < b; });
+    /* punti di cambio: tassi e, se capitalizzo, anniversari. Il giorno iniziale non si conta: un tratto (from, to] usa il tasso del giorno from+1 */
+    var cuts = LEGAL.map(function (x) { return d(x[0]) - DAY; }).filter(function (t) { return t > a && t < b; });
     if (anat) for (var t = addYear(a); t < b; t = addYear(t)) cuts.push(t);
     cuts = cuts.concat([a, b]).sort(function (x, y) { return x - y; }).filter(function (t, i, arr) { return i === 0 || t !== arr[i - 1]; });
     var base = cap, acc = 0, tot = 0, segs = [], nextCap = anat ? addYear(a) : Infinity;
     for (var i = 0; i < cuts.length - 1; i++) {
       var from = cuts[i], to = cuts[i + 1], days = Math.round((to - from) / DAY), r = 0;
-      for (var j = LEGAL.length - 1; j >= 0; j--) if (d(LEGAL[j][0]) <= from) { r = LEGAL[j][1]; break; }
+      for (var j = LEGAL.length - 1; j >= 0; j--) if (d(LEGAL[j][0]) <= from + DAY) { r = LEGAL[j][1]; break; }
       var it = base * r / 100 * days / 365;
       acc += it; tot += it;
       segs.push([from, to, days, r, base, it]);
@@ -199,7 +199,7 @@
   C.group($('#kind'), setKind);
   C.group($('#mode'), function (v) { mode = v; $('#cap-w').hidden = v === 'simple'; calc(); });
   C.group($('#tax'), function (v) { tax = Number(v); calc(); });
-  $('#legal').addEventListener('click', function () { $('#rate').value = '1,6'; calc(); });
+  $('#legal').addEventListener('click', function () { var t = Date.now(), r = 0; LEGAL.forEach(function (x) { if (Date.parse(x[0]) <= t) r = x[1]; }); $('#rate').value = String(r).replace('.', ','); calc(); });
   ['#cap', '#rate', '#yy', '#mm', '#dd', '#cap-n', '#d1', '#d2', '#anat', '#dep', '#prate', '#pyy', '#infl'].forEach(function (s) { $(s).addEventListener('input', calc); $(s).addEventListener('change', calc); });
   $('#f').addEventListener('submit', function (e) { e.preventDefault(); });
   C.copyBtn($('#cp'), function () { return last; });

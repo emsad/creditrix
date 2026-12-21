@@ -2,7 +2,7 @@
    Procedura ISTAT (nota "Indice dei prezzi per le rivalutazioni monetarie", gennaio 2026): coefficiente = indice finale ÷ indice iniziale × coefficienti di raccordo
    tra le basi attraversate (1995→2010 1,373; 2010→2015 1,071; 2015→2025 1,214), arrotondato a 3 decimali; variazione arrotondata a 1 decimale.
    Indici mensili 2000-2026 dalle tavole ISTAT (ripubblicate dalla CCIAA di Genova), agosto e settembre 2026 ricavati dai coefficienti TFR ISTAT e coerenti.
-   AGGIORNARE ogni mese con il nuovo indice (esce verso metà mese successivo). Ultimo: ottobre 2026 = 105,4 base 2025. */
+   AGGIORNARE ogni mese con il nuovo indice (esce verso metà mese successivo). Ultimo: novembre 2026 = 105,1 base 2025 (dicembre esce il 15/1/2027). */
 (function () {
   'use strict';
   var C = window.CX, $ = function (s) { return document.querySelector(s); };
@@ -34,7 +34,7 @@
     2023: [2015, [118.3,118.5,118.0,118.4,118.6,118.6,118.7,119.1,119.3,119.2,118.7,118.9]],
     2024: [2015, [119.3,119.3,119.4,119.3,119.5,119.5,120.0,120.1,120.0,120.1,120.1,120.2]],
     2025: [2015, [120.9,121.1,121.4,121.3,121.2,121.3,121.8,121.8,121.7,121.4,121.3,121.5]],
-    2026: [2025, [100.4,100.9,101.5,102.5,102.8,102.8,103.1,103.7,104.3,105.4]]
+    2026: [2025, [100.4,100.9,101.5,102.5,102.8,102.8,103.1,103.7,104.3,105.4,105.1]]
   };
   var CH = { 1995: 1.373 * 1.071 * 1.214, 2010: 1.071 * 1.214, 2015: 1.214, 2025: 1 };
   var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
